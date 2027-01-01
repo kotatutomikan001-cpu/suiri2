@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>氷室うつろ推理劇場 ～消えたご主人様～</title>
+<meta name="description" content="誰も死なない推理アドベンチャー。消えたごしゅぬいを探せ！">
+<meta property="og:type" content="website">
+<meta property="og:title" content="氷室うつろ推理劇場 ～消えたご主人様～">
+<meta property="og:description" content="周年記念配信の前夜、「ごしゅぬい」が消えた。ごしゅ探偵と相棒うつろの捜査が始まる。">
+<meta property="og:url" content="https://kotatutomikan001-cpu.github.io/suiri/">
+<meta property="og:image" content="https://kotatutomikan001-cpu.github.io/suiri/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="氷室うつろ推理劇場 ～消えたご主人様～">
+<meta name="twitter:description" content="周年記念配信の前夜、「ごしゅぬい」が消えた。ごしゅ探偵と相棒うつろの捜査が始まる。">
+<meta name="twitter:image" content="https://kotatutomikan001-cpu.github.io/suiri/ogp.jpg">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="preload" href="bgm/title.mp3" as="audio" type="audio/mpeg">
+<meta name="apple-mobile-web-app-title" content="うつろ推理劇場">
+<meta name="theme-color" content="#26305e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+html,body{margin:0;padding:0;background:#05070f;color:#fff;font-family:"DotGothic16","Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overscroll-behavior:none}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wrap{position:relative;width:min(980px,100vw);height:min(650px,100dvh);padding:8px}
+#screen{height:100%;border:4px double #fff;padding:12px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1.5fr 1fr;gap:12px;background:#000}
+#visual{position:relative;border:3px solid #fff;background:#111;overflow:hidden;min-height:0}
+#bg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#locName{position:absolute;left:8px;top:8px;background:rgba(0,0,30,.78);border:2px solid #fff;padding:3px 10px;font-size:15px;letter-spacing:1px;z-index:3}
+#cmdWin{border:3px solid #fff;padding:10px;display:flex;flex-direction:column;min-height:0;background:#000}
+#cmdHead{font-size:14px;color:#9fd8ff;border-bottom:1px solid #445;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+#cmdList{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+button.cmd{background:none;border:none;color:#fff;font-family:inherit;font-size:19px;text-align:left;cursor:pointer;padding:7px 6px;letter-spacing:1px;line-height:1.25}
+button.cmd::before{content:"▷ ";color:#556}
+button.cmd.sel{background:#12306e}
+button.cmd.sel::before{content:"▶ ";color:#ffe66d}
+button.cmd:active{background:#1d4a9e}
+#msg{border:3px solid #fff;grid-column:1/span 2;padding:12px 16px;font-size:20px;line-height:1.65;letter-spacing:1px;background:#000;position:relative;cursor:pointer;min-height:0;overflow:hidden}
+#msgName{color:#ffe66d;font-size:16px;margin-bottom:2px;min-height:1.2em}
+#msgText{white-space:pre-wrap;overflow-wrap:anywhere}
+#msgNext{position:absolute;right:14px;bottom:8px;color:#ffe66d;animation:blink 1s steps(2) infinite;display:none}
+@keyframes blink{50%{opacity:0}}
+@keyframes staffRollScroll{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--staffRollDistance,100%)))}}
+.overlay{position:absolute;inset:8px;background:radial-gradient(circle at 84% 14%,rgba(255,244,190,.95) 0 34px,rgba(255,244,190,.28) 58px,rgba(255,244,190,0) 92px),radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 2px,rgba(255,255,255,0) 3px),radial-gradient(circle at 24% 9%,rgba(255,255,255,.75) 0 1.5px,rgba(255,255,255,0) 2.5px),radial-gradient(circle at 42% 16%,rgba(255,255,255,.65) 0 1.5px,rgba(255,255,255,0) 2.5px),radial-gradient(circle at 63% 8%,rgba(255,255,255,.8) 0 2px,rgba(255,255,255,0) 3px),radial-gradient(circle at 72% 28%,rgba(255,255,255,.55) 0 1.5px,rgba(255,255,255,0) 2.5px),radial-gradient(circle at 18% 72%,rgba(255,214,232,.20) 0 70px,rgba(255,214,232,0) 130px),linear-gradient(180deg,#101a3d 0%,#26305e 38%,#4a2b55 72%,#6b3a52 100%);color:#eef3ff;border:4px double #8fb7e8;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(10px,3dvh,20px) 16px;gap:clamp(6px,2dvh,14px)}
+.overlay h1{margin:0;font-size:clamp(22px,min(5.2vw,9dvh),44px);line-height:1.35;color:#ffd9e8;text-shadow:2px 2px 0 #2a1838,4px 4px 0 rgba(255,209,102,.55);letter-spacing:2px}
+.overlay .sub{color:#bfe3ff;font-size:clamp(13px,min(2.6vw,4.6dvh),20px);font-weight:bold;letter-spacing:2px;text-shadow:1px 1px 0 rgba(5,10,30,.8)}
+.overlay p{margin:0;line-height:1.65;font-size:clamp(13px,min(2.6vw,4.4dvh),18px);color:#eef3ff;text-shadow:1px 1px 0 rgba(5,10,30,.75)}
+.bigBtn{display:flex;align-items:center;justify-content:center;width:min(380px,92%);min-height:clamp(42px,8dvh,54px);background:rgba(18,28,58,.88);color:#f2f6ff;border:3px solid #9fc4ee;font-family:inherit;font-size:clamp(15px,min(4.8vw,4.8dvh),20px);padding:clamp(6px,1.9dvh,12px) 16px;line-height:1.3;cursor:pointer;letter-spacing:2px;box-shadow:4px 4px 0 rgba(5,10,30,.55)}
+.bigBtn.sel,.bigBtn:hover{background:#ffe58a;color:#6b3557}
+.bigBtn:active{background:#ffd166;color:#6b3557;transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(5,10,30,.55)}
+.overlay{cursor:pointer;overflow-y:auto}
+.hidden{display:none!important}
+#soundPanel{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;font-size:12px;color:#eef3ff;background:rgba(10,16,38,.62);border:2px solid rgba(159,196,238,.55);padding:4px 8px;max-width:96%}
+#soundPanel button{background:rgba(18,28,58,.9);color:#f2f6ff;border:2px solid #9fc4ee;font-family:inherit;font-size:12px;padding:2px 8px;cursor:pointer}
+#soundPanel button.off{background:rgba(70,80,110,.75);color:#aebbd6}
+#soundPanel input[type=range]{width:76px;accent-color:#ffd166}
+#soundPanel label{display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border:2px solid transparent}
+#soundPanel button.sel,#soundPanel label.sel{background:#ffe58a;color:#6b3557;border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,229,138,.55)}
+#soundPanel input[type=range].sel{outline:3px solid #6b3557;outline-offset:2px}
+#soundPanel button:focus-visible,#soundPanel input[type=range]:focus-visible{outline:3px solid #ffe58a;outline-offset:2px}
+#creditOv{cursor:default;gap:clamp(4px,1.4dvh,10px)}
+#creditList{text-align:left;font-size:clamp(11px,min(2.4vw,3.4dvh),15px);line-height:1.55;color:#eef3ff;background:rgba(10,16,38,.72);border:2px solid rgba(159,196,238,.55);padding:8px 14px;max-width:96%;max-height:72dvh;overflow-y:auto}
+#creditList b{color:#ffd9e8}
+#staffOv{background:#05070f;color:#fff;border-color:#fff;cursor:pointer;overflow:hidden;padding:0;gap:0;z-index:20;opacity:1;transition:opacity 2s ease}
+#staffOv.fading{opacity:0;pointer-events:none}
+#staffOv.fadingFast{transition-duration:.45s}
+#staffRoll{position:absolute;left:0;right:0;top:100%;padding:0 18px;text-align:center;font-size:clamp(15px,min(3.4vw,3.6dvh),20px);line-height:1.9;letter-spacing:1px;will-change:transform;transition:opacity .45s ease}
+#staffRoll .rollTitle{font-size:clamp(22px,min(5vw,6dvh),34px);line-height:1.5;color:#ffe66d;letter-spacing:3px;margin-bottom:1.6em}
+#staffRoll h2{font-size:1.15em;line-height:1.5;color:#9fd8ff;letter-spacing:3px;margin:1.8em 0 .7em}
+#staffRoll p{margin:0;color:#fff;font-size:1em;line-height:1.9;text-shadow:none}
+#staffRoll .rollThanks{margin-top:2.4em;color:#ffe66d}
+#staffSkip{position:absolute;right:12px;bottom:10px;z-index:2;color:#aab;font-size:clamp(11px,min(2.4vw,2.8dvh),14px);letter-spacing:1px;pointer-events:none}
+#staffEnd{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(48px,min(14vw,18dvh),96px);line-height:1.2;letter-spacing:.18em;text-indent:.18em;opacity:0;visibility:hidden;transition:opacity .8s ease;pointer-events:none}
+#staffEnd.show{opacity:1;visibility:visible}
+#fictionOv{position:absolute;inset:8px;background:#000;color:#fff;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;opacity:1;transition:opacity 1.2s ease}
+#fictionOv.fading{opacity:0}
+#fictionText{margin:0;font-size:clamp(15px,min(3.6vw,4.2dvh),21px);line-height:2.1;letter-spacing:2px;color:#fff;text-shadow:none;animation:fictionFadeIn .9s ease both}
+@keyframes fictionFadeIn{from{opacity:0}to{opacity:1}}
+#fictionSkip{position:absolute;right:12px;bottom:10px;color:#888;font-size:clamp(11px,min(2.4vw,2.8dvh),14px);letter-spacing:1px;pointer-events:none}
+.slotList{display:flex;flex-direction:column;gap:10px;width:min(560px,92%)}
+.slotRow{display:flex;gap:8px;align-items:stretch}
+.slotBtn{flex:1;background:rgba(18,28,58,.88);color:#f2f6ff;border:3px solid #9fc4ee;font-family:inherit;font-size:16px;padding:10px 14px;cursor:pointer;letter-spacing:1px;text-align:left;line-height:1.5;box-shadow:4px 4px 0 rgba(5,10,30,.5)}
+.slotBtn .info{display:block;color:#bcd6f5;font-size:13px}
+.slotBtn.sel,.slotBtn:hover{background:#ffe58a;color:#6b3557}
+.slotBtn:disabled{background:rgba(70,80,110,.55);color:#aebbd6;border-color:#7183a8;cursor:default;box-shadow:none}
+.delBtn{background:rgba(58,22,42,.88);color:#ffd9e8;border:3px solid #d98bb0;font-family:inherit;font-size:14px;padding:10px 12px;cursor:pointer;letter-spacing:1px;box-shadow:4px 4px 0 rgba(5,10,30,.5)}
+.delBtn.sel,.delBtn:hover{background:#ffd6e0;color:#7c1d3a}
+.delBtn.armed{background:#c92a42;color:#fff}
+@media (max-width:700px) and (orientation:portrait){
+ #wrap{padding:4px;height:100dvh}
+ #screen{grid-template-columns:1fr;grid-template-rows:34dvh auto 1fr;gap:8px;padding:8px}
+ #cmdList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+ button.cmd{font-size:16px;padding:9px 4px;text-align:center}
+ button.cmd::before{content:""}
+ button.cmd.sel::before{content:"▶"}
+ #msg{grid-column:1;font-size:17px;padding:10px 12px}
+ #cmdHead{font-size:12px}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #wrap{padding:4px;height:100dvh}
+ #screen{gap:8px;padding:8px}
+ /* コマンド8つを2列にして、スクロールなしで全部見えるようにする */
+ #cmdList{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;align-content:start}
+ button.cmd{font-size:15px;padding:5px 4px}
+ #msg{font-size:15px;padding:8px 12px;line-height:1.5}
+ #cmdHead{font-size:11px;padding-bottom:3px;margin-bottom:4px}
+ .overlay{inset:4px}
+ #fictionOv{inset:4px}
+ /* ロード画面はスロット4行＋もどるを一画面に収める */
+ #loadOv h1{font-size:24px!important}
+ #loadOv p{font-size:14px;line-height:1.45}
+ .slotList{gap:6px;width:min(720px,96%)}
+ .slotBtn{font-size:14px;padding:5px 12px;line-height:1.35}
+ .slotBtn .info{display:inline;margin-left:10px;font-size:12px}
+ .delBtn{font-size:12px;padding:5px 10px}
+ /* タイトルはクレジット・音量パネル込みで一画面に収める */
+ #titleOv{gap:4px;padding:6px 10px}
+ #titleOv h1{font-size:26px}
+ #titleOv .sub{font-size:14px}
+ #titleOv p{font-size:12px;line-height:1.4}
+ #titleOv .bigBtn{font-size:15px;padding:4px 16px;min-height:36px}
+ #soundPanel{font-size:11px;padding:2px 6px}
+ #soundPanel input[type=range]{width:56px}
+ #creditList{font-size:12px;line-height:1.45}
+}
+@media (max-width:700px) and (orientation:portrait){
+ /* ロード画面も縦画面一画面に収める */
+ .slotList{gap:7px}
+ .slotBtn{font-size:15px;padding:7px 12px}
+ .delBtn{padding:7px 10px}
+}
+</style>
+</head>
+<body>
+<!-- PCで開いた時点からタイトル曲が鳴るよう、HTML側で先読みと自動再生を指定する。
+     保存済みの音量・ON/OFFは、鳴り出す前にここで反映する -->
+<audio id="titleBgm" src="bgm/title.mp3" preload="auto" autoplay loop></audio>
+<script>
+(function(){try{var a=document.getElementById("titleBgm"),v=JSON.parse(localStorage.getItem("utsuro-suiri-sound-v1")||"null")||{};
+a.volume=typeof v.bgmVol==="number"?Math.min(1,Math.max(0,v.bgmVol)):0.55;
+if(v.bgmOn===false){a.removeAttribute("autoplay");a.pause();}}catch(e){}})();
+</script>
+<div id="wrap">
+ <div id="screen">
+  <div id="visual">
+   <canvas id="bg" width="480" height="320"></canvas>
+   <div id="locName">うつろの配信部屋</div>
+  </div>
+  <div id="cmdWin">
+   <div id="cmdHead"><span id="cmdTitle">コマンド</span><span id="evDisp">証拠</span></div>
+   <div id="cmdList"></div>
+  </div>
+  <div id="msg"><div id="msgName"></div><div id="msgText"></div><div id="msgNext">▼</div></div>
+ </div>
+ <div id="fictionOv" aria-label="フィクション表示">
+  <p id="fictionText">この物語はフィクションです。<br>実際の団体、人物、VTuberさんとは関係や設定が異なります。</p>
+  <div id="fictionSkip">タップ／クリック・キー・ゲームパッドでスキップ</div>
+ </div>
+ <noscript><style>#fictionOv{display:none}</style></noscript>
+ <div class="overlay" id="titleOv">
+  <h1 id="titleLogo">氷室うつろ推理劇場</h1>
+  <div class="sub" id="epSub">～消えたご主人様～</div>
+  <p id="epDesc">周年記念配信の前夜、「ごしゅぬい」が消えた。<br>ごしゅ探偵と相棒うつろの捜査が始まる。</p>
+  <button type="button" class="bigBtn" id="epBtn">編を選ぶ：本編「消えたご主人様」</button>
+  <button type="button" class="bigBtn" id="startBtn">捜査開始</button>
+  <button type="button" class="bigBtn hidden" id="contBtn">つづきから（オートセーブ）</button>
+  <button type="button" class="bigBtn" id="loadBtn">ロード（セーブデータ）</button>
+  <button type="button" class="bigBtn" id="creditBtn">クレジット</button>
+  <div id="soundPanel">
+   <button type="button" id="bgmToggle">BGM ON</button>
+   <label>BGM音量 <input type="range" id="bgmVol" min="0" max="100" value="55"></label>
+   <button type="button" id="seToggle">効果音 ON</button>
+   <label>効果音音量 <input type="range" id="seVol" min="0" max="100" value="70"></label>
+  </div>
+  <p style="color:#c7d7f5;font-size:13px">タップ／クリック・矢印キー・ゲームパッド対応（音量は左右）</p>
+   <noscript><p style="color:#b42318">JavaScriptが無効だと捜査を開始できません。ブラウザでこのファイルを開いてください。</p></noscript>
+ </div>
+ <div class="overlay hidden" id="loadOv" style="cursor:default">
+  <h1 style="font-size:clamp(20px,4vw,32px)">セーブデータ</h1>
+  <p>再開したいデータを選んでください。<br>ゲーム中の「セーブ」コマンドで、スロット1〜3に記録できます。</p>
+  <div class="slotList" id="slotList"></div>
+  <button type="button" class="bigBtn" id="loadCloseBtn">もどる</button>
+ </div>
+ <div class="overlay hidden" id="creditOv" style="cursor:default">
+  <h1 style="font-size:clamp(20px,4vw,32px)">クレジット</h1>
+  <div id="creditList">
+   <b>制作</b><br>
+   製作総指揮　hiro-pon<br>
+   プロデューサー　hiro-pon<br>
+   企画　hiro-pon<br>
+   脚本　hiro-pon<br>
+   監督　hiro-pon<br>
+   グラフィッカー　ミニうつろ<br>
+   メインプログラマー　ミニうつろ<br>
+   <b>使用曲</b><br>
+   タイトル「たびだちのむら」／森田交一（魔王魂）<br>
+   配信部屋「子猫のもんたのクッキー屋さん」／森田交一（魔王魂）<br>
+   廊下「のどかなみどり」／森田交一（魔王魂）<br>
+   ワビスケの店「Bustling Port Town」／ノザワ音楽工房<br>
+   メイド控室「Afternoon Bossa」／ノザワ音楽工房<br>
+   理事長室「Peaceful Palace」／ノザワ音楽工房<br>
+   周年記念配信ホール・新年配信ホール「Tropical Festival」／ノザワ音楽工房<br>
+   洗面所「Dancing Water」／ノザワ音楽工房<br>
+   つきつけ「アジト」／森田交一（魔王魂）<br>
+   エンディング「こうだいなせかい」／森田交一（魔王魂）<br>
+   効果音：効果音ラボ<br>
+   <b>スペシャルサンクス</b><br>
+   星めぐり学園
+  </div>
+  <button type="button" class="bigBtn" id="creditCloseBtn">もどる</button>
+ </div>
+ <div class="overlay hidden" id="staffOv" aria-label="スタッフロール">
+  <div id="staffRoll">
+   <div class="rollTitle">スタッフロール</div>
+   <h2>登場人物</h2>
+   <p>ごしゅ</p>
+   <p>氷室うつろ</p>
+   <p>繰言かたる</p>
+   <p>トモコ</p>
+   <p>ワビスケ</p>
+   <p>ミニうつろ</p>
+   <p>理事長</p>
+   <p>メイド長</p>
+   <p>スタッフ</p>
+   <h2>制作</h2>
+   <p>製作総指揮　hiro-pon</p>
+   <p>プロデューサー　hiro-pon</p>
+   <p>企画　hiro-pon</p>
+   <p>脚本　hiro-pon</p>
+   <p>監督　hiro-pon</p>
+   <p>グラフィッカー　ミニうつろ</p>
+   <p>メインプログラマー　ミニうつろ</p>
+   <h2>使用曲</h2>
+   <p>タイトル「たびだちのむら」／森田交一（魔王魂）</p>
+   <p>配信部屋「子猫のもんたのクッキー屋さん」／森田交一（魔王魂）</p>
+   <p>廊下「のどかなみどり」／森田交一（魔王魂）</p>
+   <p>ワビスケの店「Bustling Port Town」／ノザワ音楽工房</p>
+   <p>メイド控室「Afternoon Bossa」／ノザワ音楽工房</p>
+   <p>理事長室「Peaceful Palace」／ノザワ音楽工房</p>
+   <p>周年記念配信ホール・新年配信ホール「Tropical Festival」／ノザワ音楽工房</p>
+   <p>洗面所「Dancing Water」／ノザワ音楽工房</p>
+   <p>つきつけ「アジト」／森田交一（魔王魂）</p>
+   <p>エンディング「こうだいなせかい」／森田交一（魔王魂）</p>
+   <h2>効果音</h2>
+   <p>効果音：効果音ラボ</p>
+   <h2>スペシャルサンクス</h2>
+   <p>星めぐり学園</p>
+   <p class="rollThanks">プレイしてくれてありがとうございました。</p>
+  </div>
+  <div id="staffEnd" aria-hidden="true">おしまい</div>
+  <div id="staffSkip">タップ／クリック・キー・ゲームパッドでスキップ</div>
+ </div>
+ <div class="overlay hidden" id="endOv">
+  <div class="sub">― 事件解決 ―</div>
+  <h1>ごしゅぬい、発見！</h1>
+  <p id="endText"></p>
+  <button type="button" class="bigBtn" id="againBtn">もう一度捜査する</button>
+ </div>
+</div>
+<script>
+"use strict";
+/* 立ち絵は一律なしで確定（2026-12-30ユーザー決定）。
+   うつろの公式絵は加工できず、かたるの差分を用意するのも難しいため、
+   うつろ・かたる・トモコ・ワビスケ・ミニうつろ・理事長・メイド長とも立ち絵なし。
+   背景のドット絵のみで表示する。 */
+const $=id=>document.getElementById(id);
+/* ---------- 音源（BGMは場所ごと、つきつけ・真相・エンディングで切り替え） ---------- */
+const BGM_FILES={title:"bgm/title.mp3",room:"bgm/room.mp3",corridor:"bgm/corridor.mp3",
+ shop:"bgm/shop.mp3",maid:"bgm/maid.mp3",director:"bgm/director.mp3",hall:"bgm/hall.mp3",
+ wash:"bgm/wash.mp3",confront:"bgm/confront.mp3",ending:"bgm/ending.mp3"};
+const SE_FILES={cursor:"se/cursor.mp3",decide:"se/decide.mp3",message:"se/message.mp3",
+ evidence:"se/evidence.mp3",wrong:"se/wrong.mp3",confront:"se/confront.mp3"};
+const SOUND_KEY="utsuro-suiri-sound-v1";
+let soundSet={bgmOn:true,seOn:true,bgmVol:0.55,seVol:0.7};
+try{const v=JSON.parse(localStorage.getItem(SOUND_KEY)||"null");if(v)soundSet={...soundSet,...v};}catch(e){}
+function saveSound(){try{localStorage.setItem(SOUND_KEY,JSON.stringify(soundSet));}catch(e){}}
+let audioUnlocked=false,desiredBgm="title",currentBgmKey=null,bgmAudio=null,fadeTimer=null,confrontBgm=false,bgmPending=null,bgmFading=[];
+const titleBgmEl=$("titleBgm");
+function bgmTargetVol(){return soundSet.bgmOn?soundSet.bgmVol:0;}
+function playBgm(key,attempt,instant){
+ if(!BGM_FILES[key])return;
+ desiredBgm=key;
+ if((!audioUnlocked&&!attempt)||!soundSet.bgmOn)return;
+ if(currentBgmKey===key&&bgmAudio&&(!bgmAudio.paused||bgmPending===bgmAudio))return;
+ const old=bgmAudio;
+ if(old)bgmFading.push(old);
+ /* タイトル曲はHTML側で先読み済みの要素をそのまま使う（新規Audioを作ると読み込みからやり直しになる） */
+ const a=(key==="title"&&titleBgmEl)?titleBgmEl:new Audio(BGM_FILES[key]);
+ bgmFading=bgmFading.filter(o=>o!==a); /* フェードアウト途中のタイトル曲へ戻る時に止めてしまわない */
+ a.loop=true;a.preload="auto";if(key==="title")a.autoplay=true;
+ bgmAudio=a;currentBgmKey=key;bgmPending=a;
+ const target=bgmTargetVol();let step=0;a.volume=instant?target:0;
+ let pr=null;try{pr=a.play();}catch(e){pr=null;}
+ if(pr&&pr.then)pr.then(()=>{audioUnlocked=true;if(bgmPending===a)bgmPending=null;},()=>{
+  /* 自動再生制限等で拒否されたら未再生に戻し、次のユーザー操作で再試行する */
+  if(bgmPending===a)bgmPending=null;
+  if(bgmAudio===a){bgmAudio=null;currentBgmKey=null;clearInterval(fadeTimer);
+   /* 起動直後の試行が拒否されても、その間に操作があればその場で再試行する */
+   if(attempt&&audioUnlocked&&soundSet.bgmOn&&desiredBgm===key)playBgm(key);}
+ });
+ else if(bgmPending===a)bgmPending=null;
+ clearInterval(fadeTimer);
+ fadeTimer=setInterval(()=>{step++;
+  if(bgmAudio!==a){clearInterval(fadeTimer);return;}
+  a.volume=instant?target:Math.min(target,target*step/8);
+  bgmFading.forEach(o=>{o.volume=Math.max(0,o.volume-target/8);});
+  if(step>=8){clearInterval(fadeTimer);bgmFading.forEach(o=>{o.pause();if(o===titleBgmEl){try{o.currentTime=0;}catch(e){}}else o.src="";});bgmFading=[];a.volume=bgmTargetVol();}
+ },45);
+}
+function stopBgm(){clearInterval(fadeTimer);if(bgmAudio){bgmAudio.pause();}
+ bgmFading.forEach(o=>{o.pause();if(o!==titleBgmEl)o.src="";});bgmFading=[];
+ bgmAudio=null;bgmPending=null;currentBgmKey=null;}
+function unlockAudio(){
+ audioUnlocked=true;
+ /* 既に鳴っている時はplayBgm側で何もしない。拒否されて止まっている場合はここで再試行する */
+ if(soundSet.bgmOn)playBgm(desiredBgm,false,desiredBgm==="title");
+}
+/* キャプチャ段階で受ける。タイトル画面やボタン側のstopPropagationで
+   音声解除まで届かなくなるのを防ぐ（タイトルで鳴らなかった原因） */
+["pointerdown","touchstart","click","keydown"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
+/* PCで開いた時点から鳴るよう、読み込み完了・ページ表示の各時点でもタイトル曲の再生を試みる。
+   自動再生ポリシーで拒否された場合は未再生のまま残り、最初の操作で鳴り始める */
+function tryTitleAutoplay(){if(desiredBgm==="title"&&soundSet.bgmOn)playBgm("title",true,true);}
+if(titleBgmEl)["loadeddata","canplay","canplaythrough"].forEach(ev=>titleBgmEl.addEventListener(ev,tryTitleAutoplay));
+document.addEventListener("DOMContentLoaded",tryTitleAutoplay);
+window.addEventListener("load",tryTitleAutoplay);
+window.addEventListener("pageshow",tryTitleAutoplay);
+window.addEventListener("focus",tryTitleAutoplay);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tryTitleAutoplay();});
+function playSe(name){
+ if(!audioUnlocked||!soundSet.seOn||!SE_FILES[name])return;
+ try{const a=new Audio(SE_FILES[name]);a.volume=soundSet.seVol;a.play().catch(()=>{});}catch(e){}
+}
+function refreshSoundUI(){
+ const bt=$("bgmToggle"),st=$("seToggle");
+ if(bt){bt.textContent="BGM "+(soundSet.bgmOn?"ON":"OFF");bt.classList.toggle("off",!soundSet.bgmOn);}
+ if(st){st.textContent="効果音 "+(soundSet.seOn?"ON":"OFF");st.classList.toggle("off",!soundSet.seOn);}
+ if($("bgmVol"))$("bgmVol").value=Math.round(soundSet.bgmVol*100);
+ if($("seVol"))$("seVol").value=Math.round(soundSet.seVol*100);
+}
+/* ---------- 冒頭のフィクション表示 ---------- */
+/* 起動直後に黒背景で一文を出し、黒くフェードアウトしてからタイトル画面へ行く。
+   タップ／クリック・キー・ゲームパッドでスキップできる（急な切り替わりにはしない）。
+   ?staffroll の試し表示では出さない。タイトルへ戻ってきた時も再表示しない */
+let fictionTimer=null,fictionFadeTimer=null,fictionDone=false,fictionFading=false;
+function fictionOpen(){return !fictionDone&&!$("fictionOv").classList.contains("hidden");}
+function finishFiction(){
+ if(fictionDone||fictionFading)return;
+ fictionFading=true;
+ clearTimeout(fictionTimer);fictionTimer=null;
+ const ov=$("fictionOv");
+ void ov.offsetHeight; /* フェード開始前の状態を確定させる */
+ ov.classList.add("fading");
+ clearTimeout(fictionFadeTimer);
+ fictionFadeTimer=setTimeout(()=>{
+  fictionFadeTimer=null;fictionFading=false;fictionDone=true;
+  ov.classList.add("hidden");ov.classList.remove("fading");
+ },1200);
+}
+function skipFiction(){
+ if(!fictionOpen()||fictionFading)return false;
+ finishFiction();return true;
+}
+$("fictionOv").addEventListener("pointerdown",e=>{e.stopPropagation();skipFiction();});
+$("fictionOv").addEventListener("click",e=>{e.stopPropagation();skipFiction();});
+const LOCS={
+ room:{name:"うつろの配信部屋"},
+ corridor:{name:"星めぐり学園の廊下"},
+ shop:{name:"ワビスケの店"},
+ maid:{name:"メイド控室"},
+ director:{name:"理事長室"},
+ hall:{name:"周年記念配信ホール"},
+ wash:{name:"うつろの部屋・洗面所"}
+};
+const EV_NAMES={song:"鼻歌の証言",patrol:"メイド長の巡回証言",camera:"防犯カメラの明かり",thread:"金色の糸",voice:"アーカイブの小声"};
+const EV_NAMES_NY={pen:"金色のペンの注文票",camera:"防犯カメラの映像",roster:"メイド長の巡回・清掃予定表",staff:"スタッフの証言",memo:"かたるからのメモの返事"};
+function evNames(ep){return ep==="newyear"?EV_NAMES_NY:EV_NAMES;}
+function locName(loc,ep){if(loc==="hall"&&ep==="newyear")return"新年配信ホール";return (LOCS[loc]||{}).name||"";}
+let selectedEp="main";
+let S=null;
+function newState(ep){return{ep:ep||"main",loc:"room",flags:{},ev:{},met:{},chat:0,cleared:false}}
+let started=false;
+const SLOT_N=3;
+/* セーブは編ごとに分ける。本編は従来のキーそのままで、既存セーブを壊さない */
+function autoKey(ep){return ep==="newyear"?"utsuro-suiri-newyear-save-v1":"utsuro-suiri-save-v1";}
+function slotKey(ep){return ep==="newyear"?"utsuro-suiri-newyear-slots-v1":"utsuro-suiri-slots-v1";}
+/* 新規開始・ロード直後は、その状態のままではオートセーブを上書きしない。
+   実際に進行（場所・フラグ・証拠）が変わってから初めて書き込むので、
+   誤って「捜査開始」を選んでも前の続きがすぐには消えない。 */
+let autoBaseline=null;
+function coreOf(st){return st?JSON.stringify({loc:st.loc,flags:st.flags||{},ev:st.ev||{},cleared:!!st.cleared}):null;}
+function save(){try{if(started&&S&&!S.cleared&&hasProgress(S)&&coreOf(S)!==autoBaseline)
+ localStorage.setItem(autoKey(S.ep),JSON.stringify({state:S,savedAt:Date.now()}));}catch(e){}}
+function parseEntry(raw){try{const v=JSON.parse(raw);if(!v)return null;
+ if(v.state)return{state:v.state,savedAt:v.savedAt||null};
+ return{state:v,savedAt:null};}catch(e){return null}}
+function loadAutoEntry(ep){try{const r=localStorage.getItem(autoKey(ep||selectedEp));return r?parseEntry(r):null}catch(e){return null}}
+function loadSave(ep){const e=loadAutoEntry(ep);return e?e.state:null}
+function clearSave(ep){try{localStorage.removeItem(autoKey(ep||(S&&S.ep)||selectedEp))}catch(e){}}
+function loadSlots(ep){try{const v=JSON.parse(localStorage.getItem(slotKey(ep||(S&&S.ep)||selectedEp))||"[]");
+ const a=[];for(let i=0;i<SLOT_N;i++)a.push(v[i]&&v[i].state?v[i]:null);return a;}
+ catch(e){return[null,null,null]}}
+function storeSlots(a,ep){try{localStorage.setItem(slotKey(ep||(S&&S.ep)||selectedEp),JSON.stringify(a));}catch(e){}}
+function entryInfo(e){
+ if(!e||!e.state)return"空き";
+ const st=e.state;
+ const d=e.savedAt?new Date(e.savedAt):null;
+ const when=d?((d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")):"日時不明";
+ const loc=locName(st.loc,st.ep);
+ const evn=Object.keys(evNames(st.ep)).filter(k=>st.ev&&st.ev[k]).length;
+ return when+" ・ "+loc+" ・ 証拠"+(evn?" "+"●".repeat(evn):" なし");
+}
+function hasProgress(s){return !!(s&&!s.cleared&&(s.loc!=="room"||Object.keys(s.flags||{}).length>0||Object.keys(s.ev||{}).length>0));}
+const F=()=>S.flags, evCount=()=>Object.keys(evNames(S.ep)).filter(k=>S.ev[k]).length;
+function gainEv(k){if(!S.ev[k]){S.ev[k]=true;updateEv();playSe("evidence");}}
+function updateEv(){const n=evCount();$("evDisp").textContent=n?"証拠 "+"●".repeat(n):"証拠";}
+/* ---------- 会話 ---------- */
+const NAMES={utsuro:"うつろ",kataru:"繰言かたる",tomoko:"トモコ",wabisuke:"ワビスケ",mini:"ミニうつろ",rijicho:"理事長",maidcho:"メイド長",staff:"スタッフ",narr:"",goshu:"ごしゅ"};
+const COLORS={utsuro:"#ffe66d",kataru:"#f0c8ff",tomoko:"#ffb3d9",wabisuke:"#9fe8a8",mini:"#ffd9a0",rijicho:"#9fd8ff",maidcho:"#c9b8ff",staff:"#a8d8c8",narr:"#aab",goshu:"#b6ff9f"};
+let queue=[],afterQueue=null,typing=false,typeTimer=null,curText="",msgMeasure=null;
+function L(who,text,name,slow){return{who,text,name,slow:!!slow}}
+/* かたるの話者名は、真相で本人が名乗るまでは「？？？」に伏せる。
+   ワビスケから名前を聞いた後も、一瞬の声や姿がその人物だと確定させず、
+   「かたるっぽいな？ けど出てくるの？」くらいの伏線に留める。 */
+function knownKataruName(){return !!(typeof S!=="undefined"&&S&&(S.ep==="newyear"||(S.flags&&S.flags.truth)));}
+function speakerName(line){
+ if(line.name)return line.name;
+ if(line.who==="kataru"&&!knownKataruName())return "？？？";
+ return NAMES[line.who]||"";
+}
+/* 句点（。／半角カタカナ用の｡）で改行する。
+   引用の中の句点や「……。」の途中では切らず、閉じ括弧の後ろで切る。
+   「…」と続く引用は文の途中なので、その後ろでは切らない。 */
+function formatMsgText(text){
+ text=String(text||"");
+ const closers="」』）】",quoteClosers="」』）";
+ const quoteStack=[];let out="";
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];out+=ch;
+  if("「『（".includes(ch)){quoteStack.push(false);continue;}
+  if(quoteClosers.includes(ch)){
+   const hadPeriod=quoteStack.pop();
+   const rest=text.slice(i+1),next=rest.replace(/^[ 　]+/,"");
+   if(hadPeriod&&!quoteStack.length&&next&&next[0]!=="\n"
+    &&!"とにをはがもへでやかねよ、。｡？！【".includes(next[0])){
+    out+="\n";i+=(rest.length-next.length);
+   }
+   continue;
+  }
+  if(ch!=="。"&&ch!=="｡")continue;
+  for(let k=0;k<quoteStack.length;k++)quoteStack[k]=true;
+  const depth=quoteStack.length;
+  let j=i+1;
+  while(j<text.length&&closers.includes(text[j]))j++;
+  const rest=text.slice(j),next=rest.replace(/^[ 　]+/,"");
+  if(!next||next[0]==="\n")continue;
+  if(depth>0&&j===i+1)continue; /* 引用の中 */
+  if(depth-(j-i-1)>0)continue;
+  if(j>i+1&&"とにをはがもへでやかねよ、".includes(next[0]))continue;
+  if("。｡？！【".includes(next[0]))continue;
+  if(/[0-9０-９]/.test(text[i-1]||"")&&/[0-9０-９]/.test(next[0]))continue;
+  out+=text.slice(i+1,j)+"\n";
+  for(let k=i+1;k<j;k++)if(quoteClosers.includes(text[k]))quoteStack.pop();
+  i=j+(rest.length-next.length)-1; /* 文頭の空白は落とす */
+ }
+ return out;
+}
+function msgLineHeightPx(cs){
+ const fs=parseFloat(cs.fontSize)||20;
+ let lh=parseFloat(cs.lineHeight);
+ if(!lh)lh=fs*1.65;
+ else if(lh<5)lh*=fs;
+ return lh;
+}
+function msgLineCapacity(){
+ const msg=$("msg"),name=$("msgName");
+ if(msg&&msg.clientHeight){
+  const cs=getComputedStyle(msg),ns=getComputedStyle(name);
+  const avail=msg.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)
+   -name.offsetHeight-(parseFloat(ns.marginBottom)||0);
+  return Math.max(1,Math.floor((avail-1)/msgLineHeightPx(getComputedStyle($("msgText")))));
+ }
+ /* レイアウトが取れない環境向けの概算 */
+ if(window.innerHeight<=350)return 3;
+ if(window.innerHeight<=500)return 4;
+ if(window.innerWidth<=700)return 8;
+ return 6;
+}
+function msgVisualLines(text){
+ if(!text)return 0;
+ const src=$("msgText");
+ if(src&&src.clientWidth){
+  if(!msgMeasure){
+   msgMeasure=document.createElement("div");
+   msgMeasure.setAttribute("aria-hidden","true");
+   msgMeasure.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;margin:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere";
+   document.body.appendChild(msgMeasure);
+  }
+  const cs=getComputedStyle(src);
+  msgMeasure.style.width=src.clientWidth+"px";
+  msgMeasure.style.fontFamily=cs.fontFamily;
+  msgMeasure.style.fontSize=cs.fontSize;
+  msgMeasure.style.fontWeight=cs.fontWeight;
+  msgMeasure.style.lineHeight=cs.lineHeight;
+  msgMeasure.style.letterSpacing=cs.letterSpacing;
+  msgMeasure.textContent=text;
+  const h=msgMeasure.scrollHeight;
+  if(h)return Math.max(1,Math.ceil((h-1)/msgLineHeightPx(cs)));
+ }
+ const per=window.innerHeight<=500?Math.max(24,Math.floor((window.innerWidth-40)/16))
+  :window.innerWidth<=700?Math.max(16,Math.floor((window.innerWidth-40)/18)):44;
+ return text.split("\n").reduce((sum,line)=>{
+  let w=0;
+  for(const ch of line)w+=ch.charCodeAt(0)<128||(ch>="｡"&&ch<="ﾟ")?0.5:1;
+  return sum+Math.max(1,Math.ceil(w/per));
+ },0);
+}
+function fitMsgCut(text,cap){
+ let lo=1,hi=text.length,best=1;
+ while(lo<=hi){
+  const mid=(lo+hi)>>1;
+  if(msgVisualLines(text.slice(0,mid))<=cap){best=mid;lo=mid+1;}
+  else hi=mid-1;
+ }
+ let cut=best;
+ const head=text.slice(0,cut);
+ const clause=Math.max(head.lastIndexOf("、"),head.lastIndexOf(" "),head.lastIndexOf("　"));
+ if(clause>=Math.floor(cut*0.55)&&clause>0)cut=clause+1;
+ while(cut>1&&"ﾞﾟゃゅょっぁぃぅぇぉャュョッァィゥェォー、。｡？！」』）】".includes(text[cut]))cut--;
+ if(cut>1&&text[cut-1]==="…"&&text[cut]==="…")cut--;
+ return Math.max(1,cut);
+}
+/* 句点改行で増えた行数が枠に入り切らない時は、文の切れ目でページ送りにする。
+   一文自体が長い時だけ、その文の中で折り返して次ページへ送る。 */
+function splitMsgPages(text){
+ const cap=msgLineCapacity();
+ if(msgVisualLines(text)<=cap)return[text];
+ const pages=[];let cur="";
+ for(const unit of text.split("\n")){
+  const joined=cur?cur+"\n"+unit:unit;
+  if(msgVisualLines(joined)<=cap){cur=joined;continue;}
+  if(cur){pages.push(cur);cur="";}
+  if(msgVisualLines(unit)<=cap){cur=unit;continue;}
+  let rest=unit;
+  while(msgVisualLines(rest)>cap){
+   const cut=fitMsgCut(rest,cap);
+   pages.push(rest.slice(0,cut).replace(/[ 　]+$/,""));
+   rest=rest.slice(cut).replace(/^[ 　]+/,"");
+  }
+  cur=rest;
+ }
+ if(cur)pages.push(cur);
+ return pages.length?pages:[text];
+}
+function say(lines,after){
+ $("cmdList").innerHTML="";menuItems=[];
+ queue=lines.map(x=>typeof x==="string"?L("utsuro",x):x);
+ afterQueue=after||null;showNext();
+}
+function showNext(){
+ if(!queue.length){$("msgNext").style.display="none";const a=afterQueue;afterQueue=null;save();if(a)a();else mainMenu();return;}
+ const line=queue.shift();
+ if(line.se)playSe(line.se);
+ $("msgName").textContent=speakerName(line);
+ $("msgName").style.color=COLORS[line.who]||"#ffe66d";
+ const pages=splitMsgPages(formatMsgText(line.text));
+ curText=pages[0]||"";
+ if(pages.length>1)queue.unshift(...pages.slice(1).map(t=>L(line.who,t,line.name,line.slow)));
+ typing=true;$("msgNext").style.display="none";
+ let i=0;$("msgText").textContent="";
+ clearInterval(typeTimer);
+ /* 最終ナレーションだけ、余韻を持たせて1文字ずつゆっくり表示する */
+ typeTimer=setInterval(()=>{i++;$("msgText").textContent=curText.slice(0,i);
+  if(i>=curText.length){clearInterval(typeTimer);typing=false;
+   if(queue.length||afterQueue)$("msgNext").style.display="block";else mainMenu();}},line.slow?130:16);
+}
+function advance(){
+ if($("titleOv").classList.contains("hidden")===false||!$("staffOv").classList.contains("hidden")||!$("endOv").classList.contains("hidden"))return;
+ /* 送るメッセージが無い時のタップでは音を鳴らさない */
+ if(typing){playSe("message");clearInterval(typeTimer);typing=false;$("msgText").textContent=curText;
+  if(queue.length||afterQueue)$("msgNext").style.display="block";else mainMenu();return;}
+ if(queue.length||afterQueue!==null||$("msgNext").style.display==="block"){playSe("message");showNext();}
+}
+$("msg").addEventListener("click",advance);
+$("visual").addEventListener("click",advance);
+/* ---------- メニュー ---------- */
+let menuItems=[],menuSel=0,menuBack=null;
+function renderMenu(title,items,back){
+ $("cmdTitle").textContent=title;menuItems=items;menuSel=0;menuBack=back||null;
+ const list=$("cmdList");list.innerHTML="";
+ items.forEach((it,i)=>{const b=document.createElement("button");b.className="cmd"+(i===0?" sel":"");b.textContent=it.label;
+  b.addEventListener("click",()=>{menuSel=i;paintSel();choose();});list.appendChild(b);});
+}
+function paintSel(){[...$("cmdList").children].forEach((b,i)=>b.classList.toggle("sel",i===menuSel));
+ const el=$("cmdList").children[menuSel];if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}
+function choose(){const it=menuItems[menuSel];if(it&&it.fn){if(!/犯人だと言う/.test(it.label))playSe("decide");it.fn();}}
+function moveSel(d){if(menuItems.length<2)return;menuSel=(menuSel+d+menuItems.length)%menuItems.length;paintSel();playSe("cursor");}
+function mainMenu(){
+ renderMenu("コマンド",[
+  {label:"しらべろ",fn:examineMenu},{label:"きけ",fn:askMenu},
+  {label:"いどうしろ",fn:moveMenu},{label:"とれ",fn:takeMenu},
+  {label:"なにか いえ",fn:chat},{label:"つきつけろ",fn:confrontMenu},
+  {label:"セーブ",fn:saveMenu},{label:"そうさやめる",fn:quitMenu}]);
+}
+function subMenu(title,items){renderMenu(title,[...items,{label:"もどる",fn:mainMenu}],mainMenu);}
+/* ---------- セーブ（手動スロット） ---------- */
+function saveMenu(){
+ const slots=loadSlots();
+ const items=slots.map((e,i)=>({label:"スロット"+(i+1)+"に記録"+(e?"（上書き）":""),fn:()=>{
+  if(e)renderMenu("上書きしますか？",[
+   {label:"はい、上書きする",fn:()=>doSaveSlot(i)},
+   {label:"いいえ",fn:saveMenu}],saveMenu);
+  else doSaveSlot(i);
+ }}));
+ if(slots.some(e=>e))items.push({label:"セーブデータを消す",fn:deleteMenu});
+ subMenu("セーブ",items);
+ $("msgName").textContent="";$("msgName").style.color="#aab";
+ $("msgText").textContent=formatMsgText("捜査手帳に記録する場所を選んでください。")+(slots.some(e=>e)?"\n"+slots.map((e,i)=>"スロット"+(i+1)+"："+entryInfo(e)).join("\n"):"");
+ $("msgNext").style.display="none";
+}
+function doSaveSlot(i){
+ const slots=loadSlots();
+ slots[i]={state:JSON.parse(JSON.stringify(S)),savedAt:Date.now()};
+ storeSlots(slots);
+ say(["スロット"+(i+1)+"に記録しました、ごしゅ。これでいつでもここから再開できます。"]);
+}
+function deleteMenu(){
+ const slots=loadSlots();
+ const items=slots.map((e,i)=>e?{label:"スロット"+(i+1)+"を消す（"+entryInfo(e)+"）",fn:()=>{
+  renderMenu("本当に消しますか？",[
+   {label:"はい、消す",fn:()=>{const a=loadSlots();a[i]=null;storeSlots(a);
+     say(["スロット"+(i+1)+"の記録を消しました、ごしゅ。"]);}},
+   {label:"いいえ",fn:deleteMenu}],deleteMenu);
+ }}:null).filter(Boolean);
+ subMenu("セーブデータを消す",items);
+}
+/* ---------- そうさやめる（終了） ---------- */
+function quitMenu(){
+ renderMenu("そうさやめますか？",[
+  {label:"はい、タイトルに戻る",fn:doQuit},
+  {label:"いいえ",fn:mainMenu}],mainMenu);
+ $("msgName").textContent="うつろ";$("msgName").style.color=COLORS.utsuro;
+ $("msgText").textContent=formatMsgText("捜査をやめてタイトルに戻りますか、ごしゅ？\n"+((hasProgress(S)||hasProgress(loadSave(S.ep)))
+  ?"オートセーブは残るので、「つづきから」で再開できます。"
+  :"まだ捜査の記録はありません。"));
+ $("msgNext").style.display="none";
+}
+function doQuit(){
+ /* 進行がある時は今の状態をオートセーブに残す（スロットは消えない）。
+    進行が無い新規開始直後は、前のオートセーブを上書きしない。 */
+ try{if(S&&!S.cleared&&hasProgress(S)){
+  localStorage.setItem(autoKey(S.ep),JSON.stringify({state:S,savedAt:Date.now()}));
+  autoBaseline=coreOf(S);}}catch(e){}
+ started=false;
+ clearInterval(typeTimer);typing=false;queue=[];afterQueue=null;menuItems=[];menuBack=null;
+ $("cmdList").innerHTML="";$("msgNext").style.display="none";
+ $("endOv").classList.add("hidden");$("loadOv").classList.add("hidden");
+ $("titleOv").classList.remove("hidden");
+ confrontBgm=false;playBgm("title");
+ refreshTitle();
+}
+/* ---------- 背景ドット絵 ---------- */
+const cv=$("bg");let ctx=null;try{ctx=cv.getContext("2d");}catch(e){ctx=null;}
+function R(x,y,w,h,c){if(!ctx)return;ctx.fillStyle=c;ctx.fillRect(x|0,y|0,w|0,h|0);}
+function sceneBase(wall,floor){R(0,0,480,320,wall);R(0,232,480,88,floor);
+ for(let i=0;i<12;i++)R(i*44-20,232,3,88,"rgba(0,0,0,.18)");R(0,228,480,5,"rgba(0,0,0,.35)");}
+function win(x,y,w,h){R(x,y,w,h,"#2b3a67");R(x+4,y+4,w-8,h-8,"#a8d8f0");R(x+w/2-2,y,4,h,"#2b3a67");R(x,y+h/2-2,w,4,"#2b3a67");
+ R(x+10,y+12,18,8,"#fff");R(x+w-34,y+26,22,8,"#fff");}
+function door(x,y,w,h,c){R(x,y,w,h,c);R(x+6,y+6,w-12,h-12,"rgba(255,255,255,.14)");R(x+w-16,y+h/2,7,7,"#e8c85a");}
+function shelf(x,y,w,rows){for(let r=0;r<rows;r++){R(x,y+r*44,w,6,"#7a5230");
+ for(let i=0;i<w/16-1;i++){const cols=["#c94f4f","#4f7ac9","#57b06a","#e0b84f","#9a6ac9","#e8e3d5"];R(x+6+i*16,y+r*44-30,11,30,cols[(i+r*2)%6]);}}}
+function frogPlush(x,y,s,crown,cheeks,sheep){R(x,y+8*s,26*s,18*s,"#69b84a");R(x+3*s,y,8*s,10*s,"#69b84a");R(x+15*s,y,8*s,10*s,"#69b84a");
+ R(x+5*s,y+2*s,4*s,4*s,"#111");R(x+17*s,y+2*s,4*s,4*s,"#111");R(x+7*s,y+15*s,12*s,8*s,"#eaf5c8");
+ /* 修繕された両方のほっぺたはピンク色 */
+ if(cheeks){R(x+1*s,y+13*s,5*s,5*s,"#f49ac1");R(x+20*s,y+13*s,5*s,5*s,"#f49ac1");}
+ if(sheep){R(x-2*s,y-8*s,30*s,10*s,"#fff");R(x+2*s,y-12*s,8*s,7*s,"#fff");R(x+11*s,y-13*s,8*s,7*s,"#fff");R(x+19*s,y-11*s,7*s,6*s,"#fff");R(x-5*s,y-4*s,6*s,5*s,"#f2d8e8");R(x+25*s,y-4*s,6*s,5*s,"#f2d8e8");}
+ if(crown){R(x+8*s,y-9*s,10*s,7*s,"#f2c93c");R(x+8*s,y-13*s,3*s,5*s,"#f2c93c");R(x+12*s,y-14*s,3*s,6*s,"#f2c93c");R(x+16*s,y-13*s,3*s,5*s,"#f2c93c");}}
+function drawRoom(){
+ /* 廊下と同じ480x320のフラットなドット絵で、うつろの配信部屋を描く。
+    調べる対象（本棚の上／モニター／マイクアーム／グリーンバックの裏／
+    本棚の本／ドアの近く／机の引き出し／椅子）が絵で分かる配置。 */
+ sceneBase("#e3c6cf","#8a6a48");
+ /* 天井の照明 */
+ for(let i=0;i<3;i++){const x=86+i*132;R(x,0,6,14,"#8a7a8a");R(x-16,14,38,7,"#f4ecd8");R(x-16,19,38,3,"#c9bda6");}
+ /* 左の壁棚（ごしゅぬいはここにはいない） */
+ R(10,70,90,6,"#7a5230");R(10,118,90,6,"#7a5230");
+ const cols=["#c94f4f","#4f7ac9","#57b06a","#e0b84f","#9a6ac9","#e8e3d5"];
+ for(let i=0;i<5;i++)R(16+i*15,40,11,30,cols[i]);
+ R(16,92,26,26,"#e8d8a8");R(20,96,18,5,"#c94f4f"); /* 小物入れ */
+ R(52,96,34,22,"#8ab4c9");R(52,104,34,4,"#5e8296"); /* 箱 */
+ /* ドア（左寄り） */
+ R(122,46,68,186,"#6e5a66");R(128,52,56,180,"#a89aa2");R(154,52,4,180,"#6e5a66");
+ R(134,62,14,52,"rgba(255,255,255,.25)");R(164,62,14,52,"rgba(255,255,255,.25)");
+ R(148,140,5,5,"#3c343c");R(160,140,5,5,"#3c343c");
+ /* ドアの近くの花束と台本 */
+ R(110,216,7,20,"#57b06a");R(102,202,11,11,"#f2a7c3");R(113,198,11,11,"#f7c3d9");R(107,210,11,11,"#e87aa8");
+ R(126,214,18,22,"#fff");R(129,219,12,2,"#9ab4c9");R(129,224,12,2,"#9ab4c9");R(129,229,9,2,"#9ab4c9");
+ /* 壁の額とリングライト */
+ R(210,30,52,36,"#7a5230");R(215,35,42,26,"#fdf6dd");R(228,42,16,12,"#f2a7c3");R(233,38,6,6,"#e87aa8");
+ R(280,32,38,38,"#5e6478");R(284,36,30,30,"#f4ecd8");R(290,42,18,18,"#e3c6cf");R(296,48,7,7,"#333");R(297,70,5,14,"#555");
+ /* グリーンバック（右寄り、モニターの後ろ） */
+ R(292,64,100,8,"#3c4654");R(296,72,92,158,"#43b45c");
+ for(let i=0;i<4;i++)R(312+i*20,72,4,158,"rgba(0,0,0,.10)");
+ R(292,230,6,26,"#3c4654");R(386,230,6,26,"#3c4654");R(282,254,26,5,"#3c4654");R(376,254,26,5,"#3c4654");
+ /* グリーンバック裏のプリン容器と小さな足跡 */
+ R(388,238,13,10,"#f2d06b");R(388,238,13,4,"#fff3c8");
+ for(let i=0;i<4;i++)R(336+i*17,260+(i%2)*9,10,4,"rgba(60,40,20,.55)");
+ /* 机 */
+ R(146,196,252,14,"#7a5230");R(146,196,252,4,"#96683c");
+ R(156,210,78,46,"#6e4a28"); /* 引き出しユニット */
+ R(162,215,66,17,"#8a5f36");R(188,221,14,4,"#e8c85a"); /* 上の引き出し */
+ R(162,236,66,15,"#7a5230");R(188,241,14,4,"#e8c85a");
+ R(338,210,46,48,"#2c2f3a");for(let i=0;i<4;i++)R(346,218+i*9,30,3,"#4a5064");R(346,214,6,3,"#7ee787"); /* PC */
+ R(240,210,92,46,"rgba(0,0,0,.28)"); /* 膝まわり */
+ /* モニター3画面 */
+ const mon=(x,y,w,h)=>{R(x,y,w,h,"#1c1f2a");R(x+4,y+4,w-8,h-8,"#141c30");
+  R(x+8,y+8,16,5,"rgba(159,216,255,.35)");R(x+w-12,y+h-9,5,3,"#7ee787");
+  R(x+w/2-3,y+h,6,8,"#1c1f2a");R(x+w/2-14,y+h+8,28,4,"#1c1f2a");};
+ mon(154,140,68,46);mon(228,136,74,48);mon(308,140,68,46);
+ R(316,148,7,7,"#c94f4f"); /* 配信中ランプ */
+ /* キーボードとマウス */
+ R(238,190,54,7,"#3c3f52");for(let i=0;i<8;i++)R(242+i*6,192,4,3,"#8a90a8");
+ R(302,189,12,8,"#3c3f52");
+ /* 左のサイドデスクとミキサー */
+ R(4,212,98,12,"#7a5230");R(10,224,10,32,"#5e3f22");R(86,224,10,32,"#5e3f22");
+ R(30,194,58,18,"#2c2f3a");for(let i=0;i<6;i++)R(36+i*9,199,5,5,cols[i]);
+ R(14,186,20,26,"#2c2f3a");R(19,192,10,10,"#4a5064"); /* スピーカー */
+ /* マイクアーム */
+ for(let i=0;i<8;i++)R(26+i*8,199-i*8,13,8,"#2c2f3a");
+ R(86,138,10,10,"#2c2f3a");
+ for(let i=0;i<3;i++)R(94+i*6,144+i*4,11,5,"#2c2f3a");
+ R(104,150,14,34,"#8a90a8");R(104,150,14,9,"#5e6478");R(107,164,8,3,"#3c3f52"); /* マイク */
+ R(122,144,20,32,"rgba(30,30,40,.30)");R(122,144,20,3,"#2c2f3a");R(122,173,20,3,"#2c2f3a");
+ R(122,144,3,32,"#2c2f3a");R(139,144,3,32,"#2c2f3a"); /* ポップフィルター */
+ /* 椅子（中央、手前） */
+ R(234,180,52,9,"#3c3f52");R(228,188,64,52,"#3c3f52");R(236,195,48,40,"#565a73");
+ R(249,195,6,40,"#3c3f52");R(265,195,6,40,"#3c3f52");
+ R(222,240,76,12,"#2c2f3a");R(254,252,10,22,"#2c2f3a");
+ R(224,274,72,6,"#2c2f3a");R(220,278,12,8,"#1c1f2a");R(254,280,12,8,"#1c1f2a");R(288,278,12,8,"#1c1f2a");
+ /* ラグ */
+ R(150,290,220,22,"rgba(122,82,48,.45)");R(150,290,220,4,"rgba(255,230,180,.35)");
+ /* 右端の本棚（床置き）。上はごしゅぬいの定位置だが、今は空 */
+ R(400,104,74,152,"#6e4a28");R(400,104,74,8,"#8a5f36");
+ R(404,146,66,6,"#8a5f36");R(404,188,66,6,"#8a5f36");R(404,230,66,6,"#8a5f36");
+ for(let r=0;r<3;r++)for(let i=0;i<5;i++){
+  if(r===1&&i===3)continue; /* 裁縫の本の場所 */
+  R(408+i*13,118+r*42,10,28,cols[(i+r*2)%6]);}
+ R(447,158,10,30,"#e0b84f");R(447,158,10,5,"#c94f4f"); /* 少し飛び出した裁縫の本 */
+ R(410,82,12,22,"#57b06a");R(402,90,8,12,"#57b06a");R(422,88,8,14,"#57b06a");R(405,102,22,8,"#c97a4f"); /* サボテン */
+ /* ごしゅぬいの丸い跡（ホコリの無い跡） */
+ R(438,96,24,3,"#e8dcc8");R(432,99,6,3,"#e8dcc8");R(462,99,6,3,"#e8dcc8");R(438,102,24,2,"#d8c8ae");
+}
+function drawScene(loc){
+ if(!ctx)return;
+ ctx.clearRect(0,0,480,320);
+ if(loc==="room"){drawRoom();if(S&&S.ep==="newyear"){frogPlush(438,70,1,true,true,true);R(250,176,34,24,"#fff");R(254,180,26,3,"#c94f4f");R(254,186,20,3,"#9ab4c9");R(292,178,34,24,"#fff8e8");R(296,182,26,3,"#e0b84f");R(296,188,20,3,"#c9b8ff");}return;}
+ if(loc==="corridor"){sceneBase("#d9c9a8","#8a6a48");win(330,36,110,110);door(52,66,84,166,"#7a4a2e");door(196,66,84,166,"#7a4a2e");
+  R(56,52,76,12,"#fff");ctx.fillStyle="#333";ctx.font="12px DotGothic16, sans-serif";ctx.fillText("うつろの部屋",62,62);
+  R(392,20,26,16,"#222");R(400,36,10,10,"#c94f4f");R(120,196,54,26,"#e8e3d5");R(128,188,38,12,"#f2a7c3");
+  for(let i=0;i<5;i++){R(150+i*34,262+(i%2)*16,12,5,"rgba(60,40,20,.55)");} }
+ if(loc==="shop"){sceneBase("#f0d9a0","#9a7648");for(let i=0;i<8;i++)R(i*60,26,60,34,i%2?"#c94f4f":"#fff");
+  R(30,120,420,14,"#7a5230");shelf(40,108,180,1);shelf(260,108,180,1);
+  R(60,196,360,20,"#8a5f36");R(60,216,360,54,"#6e4a28");
+  for(let i=0;i<6;i++)frogPlush(84+i*58,176,1,false);
+  R(196,64,88,40,"#fff3c8");ctx.fillStyle="#7a2b00";ctx.font="26px DotGothic16, sans-serif";ctx.fillText("商",226,94);}
+ if(loc==="maid"){sceneBase("#cfd8c8","#7a6a52");win(36,34,100,104);shelf(330,92,120,2);
+  R(150,178,180,14,"#7a5230");R(166,192,14,52,"#5e3f22");R(300,192,14,52,"#5e3f22");
+  R(196,152,34,26,"#fff");R(252,158,22,18,"#e8e3d5");R(282,158,22,18,"#e8e3d5");
+  R(52,150,70,82,"#4a5a6a");for(let i=0;i<3;i++){R(60+i*20,158,14,52,"#222");R(62+i*20,166,10,34,"#fff");}
+  R(214,26,52,52,"#fff");R(218,30,44,44,"#fdf6dd");R(238,36,4,18,"#333");R(238,50,14,4,"#333");}
+ if(loc==="director"){sceneBase("#b8c4d8","#5e4a36");win(340,30,112,118);shelf(26,96,130,2);
+  R(120,190,250,18,"#5e3f22");R(136,208,16,44,"#46301a");R(338,208,16,44,"#46301a");
+  R(176,116,128,74,"#16233c");R(182,122,116,62,"#274a72");R(196,150,88,6,"#9fd8ff");R(210,164,60,6,"#ffe66d");
+  R(404,168,58,72,"#3c4654");R(412,178,42,42,"#2c343f");R(426,192,14,14,"#e8c85a");
+  R(206,196,66,12,"#fff");R(214,190,50,8,"#f2a7c3");}
+ if(loc==="hall"){R(0,0,480,320,"#2a1a3e");for(let i=0;i<10;i++)R(i*48,0,26,190,i%2?"#8e2434":"#a82c40");
+  R(0,190,480,130,"#6e4a28");for(let i=0;i<12;i++)R(i*44-16,190,3,130,"rgba(0,0,0,.25)");
+  R(90,44,300,44,"#fff3c8");ctx.fillStyle="#c94f4f";ctx.font="22px DotGothic16, sans-serif";ctx.textAlign="center";ctx.fillText(S&&S.ep==="newyear"?"あけましておめでとう":"周年記念配信おめでとう",240,73);ctx.textAlign="left";
+  for(let i=0;i<26;i++){const cols=["#ffe66d","#ff9fd0","#9fd8ff","#b6ff9f"];R(30+((i*67)%420),100+((i*41)%90),7,4,cols[i%4]);}
+  for(let r=0;r<3;r++)for(let i=0;i<6-r;i++)frogPlush(330+i*30+r*14,238-r*26,1,false);
+  R(56,214,90,56,"#3c4654");R(66,224,70,10,"#9fd8ff");
+  /* 準備スタッフ（モブ証人）。機材のそばで作業している */
+  R(196,196,10,34,"#3c4654");R(212,196,10,34,"#3c4654"); /* 脚 */
+  R(192,230,16,6,"#222");R(210,230,16,6,"#222"); /* 靴 */
+  R(190,158,38,42,"#2e7d6b");R(190,158,38,8,"#35967f"); /* 作業着 */
+  R(204,166,10,14,"#fff3c8"); /* 名札 */
+  R(178,162,12,32,"#2e7d6b");R(228,162,12,32,"#2e7d6b"); /* 腕 */
+  R(178,194,12,10,"#f2c9a0");R(228,194,12,10,"#f2c9a0"); /* 手 */
+  R(196,128,26,30,"#f2c9a0"); /* 顔 */
+  R(194,120,30,12,"#4a3428");R(194,120,6,22,"#4a3428");R(218,120,6,22,"#4a3428"); /* 髪 */
+  R(202,140,4,5,"#333");R(213,140,4,5,"#333"); /* 目 */
+  R(234,182,34,24,"#e8e3d5");R(240,188,22,4,"#9fd8ff");R(240,196,16,4,"#c9b8ff");} /* 段ボール */
+ if(loc==="wash"){sceneBase("#cfe4e8","#9ab4ba");for(let x=0;x<480;x+=40)R(x,0,2,232,"rgba(255,255,255,.5)");
+  for(let y=0;y<232;y+=40)R(0,y,480,2,"rgba(255,255,255,.5)");
+  win(356,30,92,92);R(40,52,104,128,"#e8f4f8");R(48,60,88,112,"#bfe0ea");
+  R(196,138,104,104,"#e8ecef");R(214,156,68,68,"#9ab4ba");R(226,168,44,44,"#dfe9ec");
+  R(330,196,104,52,"#c9a86a");for(let i=0;i<5;i++)R(336+i*20,196,5,52,"#a8854e");
+  R(340,182,84,20,"#fff");R(356,172,52,16,"#f2d8e8");
+  if(S&&S.ep==="newyear"){R(58,150,68,44,"#fff8e8");R(64,156,56,4,"#e0b84f");R(64,164,44,4,"#c9b8ff");R(64,172,50,4,"#9ab4c9");if(F().found)frogPlush(362,138,2,true,true,true);}
+  else if(S&&F().found)frogPlush(362,138,2,true,true);}
+}
+function setLoc(loc){S.loc=loc;$("locName").textContent=locName(loc,S.ep);try{drawScene(loc);}catch(e){}if(started&&!confrontBgm)playBgm(loc);save();}
+/* ---------- しらべろ ---------- */
+function examineMenu(){
+ if(S.ep==="newyear"){nyExamineMenu();return;}
+ const t={
+ room:[["本棚の上","shelf"],["モニター","monitor"],["マイクアーム","mic"],["グリーンバックの裏","green"],["本棚の本","books"],["ドアの近く","door"],["机の引き出し","drawer"],["衣装棚","wardrobe"],["椅子","chair"]],
+ corridor:[["うつろの部屋のドア","cdoor"],["防犯カメラ","ccam"],["花束の置き場所","cflower"],["床の足跡","cfoot"],["窓","cwin"]],
+ shop:[["商品棚","goods"],["注文票","slip"],["カエルのぬいぐるみ","shopfrog"],["店の奥","shopback"]],
+ maid:[["洗濯台帳","ledger"],["勤務表・巡回記録","roster"],["裁縫道具の棚","sew"],["メイド服の棚","uniform"],["お茶の用意","tea"],["時計","clock"]],
+ director:[["防犯カメラのモニター","camera"],["合鍵の保管庫","keybox"],["周年記念配信の台本","script"],["本棚","dbooks"],["机","ddesk"]],
+ hall:[["ステージ","stage"],["横断幕","banner"],["代替ぬいぐるみの山","mountain"],["紙吹雪の仕掛け","confetti"],["機材","equip"]],
+ wash:[["洗濯かご","basket"],["洗濯機","washer"],["鏡","mirror"],["タオル","towel"]]
+ }[S.loc];
+ subMenu("しらべろ",t.map(([label,id])=>({label,fn:()=>examine(id)})));
+}
+function examine(id){
+ const f=F();
+ switch(id){
+ case "shelf":
+  if(!f.shelf){f.shelf=true;say([L("narr","本棚の上、ごしゅぬいが座っていた場所だけホコリが無く、丸い跡が残っている。"),
+   "無理に奪った跡はありません。そっと持ち上げられたみたいです……。",
+   L("narr","犯人は、ごしゅぬいを大事に扱ったらしい。")]);}
+  else say(["丸い跡だけが残っています。ごしゅぬい、どこへ行ったんでしょう……。"]);break;
+ case "monitor":
+  if(f.thread&&!S.ev.voice){gainEv("voice");say([L("narr","配信アーカイブの最後を再生した。終了後の真っ暗な画面に、うっすら人影が映っている。"),
+   L("narr","モニターの明かりに照らされた髪は、うつろの銀髪ではなく金髪だった。けれど服はメイド服のままだ。"),
+   L("narr","「まあ、ほつれておりますわ。直して差し上げましょう」　小さな声が記録されていた。"),
+   "え……？ 声はわたくしなのに、髪の色も言い方も……？ わたくし、こんな姿になった覚えはありません……。",
+   L("narr","その時、うつろの銀髪がモニターの明かりで一瞬金色に見えた気がした。"),
+   L("kataru","……あら。"),
+   L("narr","気のせいだろうか。うつろは首をかしげている。"),
+   "……あれ？ わたくし、今何か言いましたか、ごしゅ……？",
+   L("narr","証拠「アーカイブの小声」を手帳に記録した。")]);}
+  else if(!f.monitor){f.monitor=true;say([L("narr","昨夜の配信アーカイブ。配信終了は深夜2時。だがPCの電源は3時過ぎまで入っていた。"),
+   "配信が終わった後も、誰か部屋にいたってことですか……？ わたくしは寝てましたけど……。"]);}
+  else if(S.ev.camera&&!f.thread)say(["アーカイブの最後が気になります。でも、その前に机の引き出しも見ておきたいです、ごしゅ。"]);
+  else say(["モニターは3画面とも真っ暗です。周年記念配信の準備画面が映るはずだったのに……。"]);break;
+ case "mic":f.mic=true;say(["マイクアームの位置、昨夜と違います。配信後に誰か動かしたみたいです。",
+  "あ、でも触らないでくださいね。わたくしの宝物ですから。"]);break;
+ case "green":
+  if(!f.green){f.green=true;say([L("narr","グリーンバックの裏に、小さな足跡とプリンの空き容器が落ちている。"),
+   "この足跡……ミニうつろですね。大量にいるあの子たちです。",
+   L("narr","プリンの容器は、きれいに舐め尽くされている。")]);}
+  else say(["小さな足跡とプリンの容器。ミニうつろの仕業っぽいですけど、ごしゅぬいとは関係あるんでしょうか。"]);break;
+ case "books":f.books=true;say([L("narr","本棚の裁縫の本が1冊、少しだけ飛び出している。最近開かれたようだ。"),
+  "裁縫の本……？ わたくし、最近読んだ覚えは無いんですけど。"]);break;
+ case "door":
+  if(!f.flower){f.flower=true;say([L("narr","ドアの近くに、花束と周年記念配信の台本が置いてある。"),
+   "こんなの、昨日の夜には無かったはずです……！ 誰か、鍵を開けて入ったんですか？",
+   L("narr","花束と台本を手帳に記録した。")]);}
+  else say(["花束と台本。早朝に誰かが置いていったみたいです。合鍵を持っているのは……。"]);break;
+ case "drawer":
+  if(f.thread)say(["裁縫セットです。金色の糸が通ったまま……。わたくしの物ですけど、使った覚えが……。"]);
+  else if(S.ev.camera&&f.hall){f.thread=true;gainEv("thread");say([L("narr","机の引き出しに裁縫セットがあった。針に金色の糸が通ったままになっている。綿も少し減っている。"),
+   "金色の糸……？ わたくし、何か縫いましたっけ……。",
+   L("narr","証拠「金色の糸」を手帳に記録した。")]);}
+  else say(["机の引き出しは、わたくしの私物ですよ、ごしゅ。……今はまだ、開ける理由が無いですよね？"]);break;
+ case "wardrobe":
+  if(!f.wardrobe){f.wardrobe=true;say([L("narr","衣装棚には配信で使う衣装が並んでいる。奥には、制服のような服と髪飾りもあった。"),
+   f.wabiGold?"制服のような服……。配信の衣装ですけど、最近着た覚えはありません。髪飾りも、こんな場所に置きましたっけ……。":"制服のような服と髪飾りです。配信の衣装で、最近は着てませんけど……。"]);}
+  else say([f.wabiGold?"制服のような服、やっぱりここにあります。でも、着た覚えが無いんです……。":"衣装棚です。配信の衣装が並んでいます。"]);break;
+ case "chair":say(["椅子に座ってみますか？ ……ごしゅが座ると、王冠だけ見えますね。かわいいです。"]);break;
+ case "cdoor":say([L("narr","うつろの部屋のドア。鍵はかかっていた。窓も閉まっていたという。"),
+  "密室、ってやつですね。ごしゅ、わくわくしてませんか？"]);break;
+ case "ccam":say([L("narr","廊下の天井に防犯カメラがある。中庭にもカメラがあるらしい。映像は理事長室のモニターで確認できるという。"),
+  "理事長にお願いすれば見せてくれるかもしれません。"]);break;
+ case "cflower":say(["花束が置いてあった場所です。早朝、誰かがここを通ったはずです。"]);break;
+ case "cfoot":say([L("narr","床に小さな足跡が続いている。ミニうつろのものだ。何人分もある。"),
+  "大量にいるので、足跡も大量です。"]);break;
+ case "cwin":say(["窓の外はいい天気です。明日は周年記念配信日和ですね。……ごしゅぬいさえ見つかれば。"]);break;
+ case "goods":say([L("narr","金色の布、糸、綿、ボタン。何でも売っている。"),
+  L("wabisuke","何でもあるで。無いのは、うちの店に無いもんだけや。")]);break;
+ case "slip":
+  if(f.wabiGold)say([L("narr","注文票の束。金色の布と糸と綿の注文票の控えには「繰言かたる」と書いてある。理事長名義でカエルのぬいぐるみ大量注文の伝票もある。"),
+   L("wabisuke","理事長はん、えらい気前ええなあ。"),
+   "ワビスケ、注文票はしまってください。お客さんの個人情報ですよ。"]);
+  else say([L("narr","注文伝票の束。ワビスケに聞いた方が早そうだ。")]);break;
+ case "shopfrog":say(["この子たちもかわいいですけど……あの子じゃなきゃダメなんです、ごしゅ。"]);break;
+ case "shopback":say([L("wabisuke","奥は倉庫や。ごしゅぬいはおらんで。おったら高く売……いや、大事に預かるで。")]);break;
+ case "ledger":
+  if(!f.ledger){f.ledger=true;say([L("narr","洗濯台帳。朝の洗濯かごの中身はメイド服3着とタオルだけ。記録は分単位で完璧だ。"),
+   L("maidcho","記録は正確です。ごしゅぬいの洗濯依頼は受けていません。"),
+   "メイド長が運んでいたかごは、メイド服の分だったんですね……。"]);}
+  else say(["洗濯台帳は完璧です。メイド長、すごいです。"]);break;
+ case "roster":
+  if(!S.ev.patrol){gainEv("patrol");f.roster=true;say([L("narr","巡回記録。深夜2時40分、メイド長が廊下を巡回している。"),
+   L("maidcho","うつろさんの部屋に明かりがついていました。声をかけるとドアが少し開き、顔を出したのはうつろさん本人でした。"),
+   L("maidcho","ただし金髪のウィッグを付けていて、いつものメイド服とは違う服を着ていました。ドアが少し開いただけでしたので、詳しくは見えませんでしたが。言い方も普段と違うお嬢様口調で、「きれいにして差し上げますわ」と返事がありました。"),
+   L("maidcho","配信の衣装合わせかと思い、「明日もあります。ほどほどにして休んでください」とだけ伝えて巡回を続けました。私生活まで管理するものではありませんから。"),
+   f.wabiGold?"わたくし本人だったんですか……？ 起きてた覚えも、そんな格好をした覚えもありません……。ワビスケの言ってた金髪のお嬢様と、関係があるんでしょうか……？":"わたくし本人だったんですか……？ 起きてた覚えも、そんな格好をした覚えもありません……。金髪のウィッグに、いつもと違う服って、どういうことですか……？",
+   L("narr","証拠「メイド長の巡回証言」を手帳に記録した。")]);}
+  else say(["巡回記録は分単位で完璧です。深夜2時40分……。"]);break;
+ case "sew":
+  if(!f.sew){f.sew=true;say([L("narr","裁縫道具の棚。小さな飾りの縫い方の見本が並んでいる。"),
+   L("maidcho","うつろさんには私が裁縫を教えました。王冠のような小さな飾りも練習しています。"),
+   L("maidcho","うつろさんは手先が器用で、縫い目の間隔と結び目に癖があります。見れば分かります。"),
+   "王冠の飾り、練習しましたけど……。金色の糸で縫った覚えは無いんです。"]); }
+  else say(["裁縫道具がきれいに並んでいます。メイド長の管理は完璧です。"]);break;
+ case "uniform":say([L("narr","メイド服がきれいに並んでいる。予備もきちんと揃っている。"),
+  L("maidcho","予備は常に3着。不足はありません。"),
+  "予備もきちんと揃ってますね。"]);break;
+ case "tea":say([L("maidcho","お茶を用意しました。捜査の前に15分、休憩してください。"),
+  "えっ、今ですか？ ……はい、メイド長。ごしゅの分もありますって。"]);break;
+ case "clock":say([L("narr","時計は正確に時を刻んでいる。"),
+  L("maidcho","学園の時計は私が毎日合わせています。")]);break;
+ case "camera":
+  if(!f.directorConfess)say([L("rijicho","防犯カメラの映像ですか……。すみませんが、まずは事情を聞かせてもらえますか……。")]);
+  else if(!S.ev.camera){gainEv("camera");say([L("narr","防犯カメラ映像を再生した。中庭と廊下、両方のカメラの映像だ。深夜3時ごろ、中庭のカメラに、うつろの部屋の窓から漏れる明かりが映っている。"),
+   L("narr","窓のカーテンには、部屋の中の人影が映っている。廊下のカメラには、深夜に廊下を通る人の姿も映っているが、うつろの部屋へ入った者はいない。"),
+   "ごしゅ、わたくしの部屋に、誰かいたんですか……？ でも、深夜に入った人はいないのに……。起きてた覚えもありません……。",
+   L("narr","証拠「防犯カメラの明かり」を手帳に記録した。")]);}
+  else say(["深夜3時の明かりと、カーテンの人影……。思い出すと、少し怖いです。深夜に部屋へ入った人はいませんでした。"]);break;
+ case "keybox":say([L("narr","合鍵の保管庫。合鍵は理事長の分だけ。貸し出し記録も無い。"),
+  L("rijicho","合鍵は私が管理しています。貸したことはありません。"),
+  "理事長以外の入室は、不可能だったんですね。"]);break;
+ case "script":say([L("narr","周年記念配信の台本。うつろの部屋に置いてあったものと同じだ。"),
+  L("rijicho","台本は私が用意しました。サプライズのつもりでした……。")]);break;
+ case "dbooks":say(["理事長室の本棚です。学園経営の本が並んでいます。"]);break;
+ case "ddesk":say([L("rijicho","机の上は散らかっていますが、ごしゅぬいはありません……。")]);break;
+ case "stage":
+  if(!f.hall){f.hall=true;
+   if(f.staffWitness){f.hallAlibi=true;say([L("narr","明日の周年記念配信のステージ。紙吹雪と横断幕の仕掛けが準備されている。"),
+    "これは……トモコの仕掛けですね。スタッフの証言通り、前夜はホールで準備してたんだ。",
+    L("narr","トモコのアリバイが裏付けられた。")]);}
+   else say([L("narr","明日の周年記念配信のステージ。紙吹雪と横断幕の仕掛けが準備されている。"),
+    "これは……トモコの仕掛けですね。前夜、ホールで準備してたんだ。でも、これだけではずっとここにいたことまでは分かりませんね。",
+    L("narr","トモコが前夜にホールで準備していた痕跡だ。")]);}
+  else if(f.staffWitness&&!f.hallAlibi){f.hallAlibi=true;say([
+   "スタッフの証言と合わせると、トモコは前夜、深夜3時ごろまでホールにいたんですね。",
+   L("narr","トモコのアリバイが裏付けられた。")]);}
+  else say(["明日のステージです。ごしゅぬいも、ここで見守るはずでした。"]);break;
+ case "banner":say([L("narr","横断幕には「周年記念配信おめでとう」と書かれている。"),
+  "トモコ、字が上手いですね。からかってばかりなのに。"]);break;
+ case "mountain":say([L("narr","代替カエルぬいぐるみの山。理事長が大量に発注したものだ。"),
+  "あの子じゃなきゃダメなんです！ ……でも、この子たちはリスナープレゼントにしましょう。"]);break;
+ case "confetti":say([L("narr","紙吹雪の仕掛け。トモコが前夜に仕込んだものだ。"),
+  "明日、これが舞うんですね。楽しみです、ごしゅ。"]);break;
+ case "equip":say(["配信機材です。明日の準備は万端ですね。"]);break;
+ case "basket":
+  if(f.found)say(["洗濯かごです。ごしゅぬいは、もう本棚の上に戻りました。"]);
+  else if(f.truth)ending();
+  else say(["洗濯かごです。タオルが入っています。"]);break;
+ case "washer":say(["洗濯機です。昨夜、誰か使った形跡があります。"]);break;
+ case "mirror":say(["鏡の中のわたくし、寝不足の顔です……。ごしゅは今日も王冠が似合ってますね。"]);break;
+ case "towel":say(["ふかふかのタオルです。ごしゅぬいが寝るのにちょうど良さそうです。"]);break;
+ default:say(["なにもありません、ごしゅ。"]);
+ }
+ save();
+}
+/* ---------- きけ ---------- */
+/* 各場所に通常いる人物。うつろは相棒として常に一緒にいる。
+   ミニうつろは大量にいるので複数箇所にいる。「きけ」と「つきつけろ」の
+   両方でこの配置を使い、その場にいない人物が突然話さないようにする。 */
+const PRESENT_AT={
+ room:[["うつろ","utsuro"]],
+ corridor:[["トモコ","tomoko"],["ミニうつろ","mini"],["うつろ","utsuro"]],
+ shop:[["ワビスケ","wabisuke"],["ミニうつろ","mini"],["うつろ","utsuro"]],
+ maid:[["メイド長","maidcho"],["うつろ","utsuro"]],
+ director:[["理事長","rijicho"],["うつろ","utsuro"]],
+ hall:[["スタッフ","staff"],["ミニうつろ","mini"],["うつろ","utsuro"]],
+ wash:[["うつろ","utsuro"]]};
+function isPresent(id){return (PRESENT_AT[S.loc]||[]).some(([,pid])=>pid===id);}
+function askMenu(){
+ subMenu("きけ",PRESENT_AT[S.loc].map(([label,id])=>({label,fn:()=>ask(id)})));
+}
+function ask(id){
+ if(S.ep==="newyear"){nyAsk(id);return;}
+ const f=F();S.met[id]=(S.met[id]||0)+1;
+ if(id==="utsuro"){
+  if(f.truth)say([S.loc==="wash"?"洗濯かご……開けるのが怖いですけど、ごしゅが一緒なら大丈夫です。":"洗面所の洗濯かご……見に行くのが怖いですけど、ごしゅが一緒なら大丈夫です。"]);
+  else if(evCount()>=3&&!f.kataruHint){f.kataruHint=true;say([
+   L("narr","うつろの背筋が、ふっとすっと伸びた。銀髪も光の加減か、金色に見えた気がする。"),
+   L("kataru","……王冠、きっとよく似合っておりますわ。"),
+   L("narr","すぐにいつものうつろの様子に戻った。……気のせいかもしれない。"),
+   "……あれ？ わたくし、今何か言いましたか？ ごしゅ、どうしてそんな顔を……？"]); }
+  else if(evCount()>=4)say(["証拠が揃ってきましたね、ごしゅ。……わたくし、犯人じゃありませんからね？ たぶん。"+(f.wabiGold?"繰言かたるさんって、どんな方なんでしょうか……。":"金髪のお嬢様って、どんな方なんでしょうか……。")]);
+  else say(["ごしゅ、わたくしは犯人じゃありませんからね？ ……たぶん。",...hintLines()]);
+ }
+ if(id==="tomoko"){
+  if(!S.ev.song){gainEv("song");f.tomokoSong=true;say([
+   L("tomoko","あら、ごしゅ探偵さん。うつろちゃんの大事なごしゅぬいが消えたんですって？"),
+   "トモコ、前夜は何か気づいたことはありませんか？",
+   L("tomoko","そうね……。ホールの準備の合間に休憩で廊下へ出たの。深夜3時ごろかしら。うつろちゃんの部屋の前を通った時、中から妙に上品な鼻歌が聞こえたのよ。ワルツみたいだったわ。気になって中庭へ回って窓を見たら、明かりのついた部屋の中で、カーテンに人影が映ってたのよ。それからすぐホールへ戻ったわ。うつろちゃん、あんな時間に誰かお客さんでも来てたのかしら？"),
+   "わたくしは寝てました！ ……たぶん。お客さんなんて、来てませんよ……？",
+   L("narr","証拠「鼻歌の証言」を手帳に記録した。")]);}
+  else if(f.hall)say([L("tomoko","ホールの仕掛け、見てくれたかしら？ 明日の周年記念配信、楽しみにしててね。うつろちゃんも喜んでくれるといいんだけど。"),
+   "ありがとう、トモコ。……からかうのはほどほどにしてください。"]);
+  else say([L("tomoko","私はホールで準備してたのよ。疑うなら、ホールを見てきてちょうだいな。")]);
+ }
+ if(id==="wabisuke"){
+  if(!f.wabiGold){f.wabiGold=true;say([
+   L("wabisuke","いらっしゃい、ごしゅはん。ごしゅぬい、高く買い取るで……言うてたんは冗談や。"),
+   "ワビスケ、ごしゅぬいの手がかりを探してるんです。最近、変わったお客さん来ましたか？",
+   L("wabisuke","変わった客言うたら、\n数日前に金色の布と糸と綿を買うていった金髪のお嬢様やな。\n顔立ちはうつろはんによう似てたなあ。\n制服みたいな服で髪型もきっちりしてて、\nお嬢様口調で「王冠にいたしますわ」言うてたで。"),
+   L("wabisuke","金色の布は取り寄せやったから、注文票に名前書いてもらったんや。ちょっと待ってな……控えが、ほら。「繰言かたる」やな。"),
+   L("wabisuke","ついでに理事長はんも、カエルのぬいぐるみを大量に注文しはったで。"),
+   "……ワビスケ、今のご時世、お客さんの個人情報を簡単に見せたらダメですよ。",
+   L("wabisuke","うっ、すまんすまん。ごしゅはんの頼みやから、ついな……。次からは気ぃつけるで。"),
+   "繰言かたるさん……？ わたくしに似た金髪のお嬢様なんて、心当たりありません……。理事長も……？"]); }
+  else say([L("wabisuke","金色の布と糸、ええもん売ったで。注文票の控えの繰言かたるいう金髪のお嬢様は、王冠の材料や言うてたな。"),
+   "ワビスケ、それ個人情報ですよ。",
+   L("wabisuke","おっと、すまんすまん。つい口が滑ってもうたな。")]);
+ }
+ if(id==="mini"){
+  if(!f.pudding){f.pudding=true;say([
+   L("mini","……。"),
+   "ミニうつろ、グリーンバックの裏の足跡とプリン、心当たりありますよね？",
+   L("mini","ｺﾞﾒﾝﾅｻｰｲ! ﾌﾟﾘﾝ､ﾀﾍﾞﾁｬｯﾀﾉ……｡"),
+   L("narr","後ろにも何人も並んで、みんなで謝っている。"),
+   "もういいです。でも、ごしゅぬいは知りませんか？",
+   L("mini","ｼﾗﾅｲ｡ｺﾞｼｭﾇｲ､ｳﾂﾛﾁｬﾝﾉﾀﾞｲｼﾞﾅｺﾀﾞﾓﾝ｡"),
+   L("narr","嘘をつく様子はない。プリンの件は許して終わった。")]);}
+  else say([L("mini","ｺﾞｼｭﾇｲ､ﾐﾂｶﾙﾄｲｲﾈ｡"),L("narr","別の子が答えている。大量にいる。")]);
+ }
+ if(id==="staff"){
+  /* ホールの準備スタッフ（モブ証人）。トモコのアリバイを証言する。
+     真相（入れ替わり）は知らず、金髪のお嬢様の話もしない。容疑者ではない。 */
+  if(!f.staffWitness){f.staffWitness=true;say([
+   L("staff","お疲れさまです。周年記念配信の準備、順調ですよ。"),
+   "前夜、トモコと一緒にホールの準備をしていたんですか？",
+   L("staff","はい。紙吹雪と横断幕の仕掛けを、トモコさんと一緒に準備していました。"),
+   L("staff","トモコさんは深夜3時ごろまでホールにいましたよ。少し休憩に出ましたが、すぐ戻ってきました。"),
+   L("staff","休憩も数分ほどでした。うつろさんの部屋へ行って何かするほどの時間じゃなかったと思います。"),
+   f.hall?"トモコのアリバイ、裏付けられましたね、ごしゅ。":"トモコは前夜、ホールにいたんですね。ありがとうございます。",
+   L("narr","スタッフの証言を手帳に記録した。")]);}
+  else say([L("staff","トモコさんは深夜3時ごろまでホールで準備していました。休憩も数分ほどでしたよ。"),
+   "ありがとうございます。周年記念配信の準備、よろしくお願いします。"]);
+ }
+ if(id==="maidcho"){
+  if(f.thread&&!f.appraise){f.appraise=true;say([
+   L("maidcho","金色の糸ですか。見せてください。……この縫い目は、うつろさんの縫い方ですね。"),
+   "わ、わたくしの……？",
+   L("maidcho","事実です。私が教えた縫い方ですから、間違いありません。")]);}
+  else if(!f.maidAsk){f.maidAsk=true;say([
+   L("maidcho","うつろさん。状況は把握しました。捜査の前に15分、休憩してください。お茶を用意しました。"),
+   "えっ、今ですか？ は、はい、メイド長……。ごしゅの分もありますって。",
+   L("maidcho","前日、ごしゅぬいのほつれに気づき、「周年記念配信までに洗濯と繕いを済ませてください」とお願いしました。私自身は触っていません。"),
+   "……あの、メイド長。わたくし、昨日は準備で手一杯で……。",
+   L("maidcho","そうでしたか。次回からお願いする際は確認します。"),
+   L("narr","反省はしているが、さらっとしている。洗濯台帳と巡回記録も確認しよう。")]);}
+  else if(f.directorConfess&&!f.maidReturn)say([
+   L("maidcho","理事長の代替ぬいぐるみの発注ですか。在庫管理上、置き場所がありません。返品手続きを進めます。"),
+   "メイド長、ありがとうございます。……気持ちの方は聞いてくれないんですね。"]);
+  else say([L("maidcho","捜査は順調ですか。無理はしないでください。休憩は勤務表に入れてあります。")]);
+ }
+ if(id==="rijicho"){
+  if(f.directorConfess)say([L("rijicho","防犯カメラの映像、どうぞ見てください。私の合鍵の件は、どうか内緒にしてください……。")]);
+  else if(f.flower)say([L("rijicho","花束と台本ですか……。私は何も知りません。"),
+   "理事長、嘘はよくないですよ。ごしゅ、「つきつけろ」で聞いてみましょう。"]);
+  else say([L("rijicho","すみません、うつろさんのご主人様。周年記念配信の準備は万端です。ごしゅぬいが見つからなければ、延期も仕方ありませんが……。"),
+   "延期はダメです！ 必ず見つけます！"]);
+ }
+ save();
+}
+/* ---------- いどうしろ ---------- */
+function canGo(loc){
+ if(S.ep==="newyear")return nyCanGo(loc);
+ const f=F();
+ if(loc==="maid")return f.tomokoSong&&f.wabiGold;
+ if(loc==="director"||loc==="hall")return !!S.ev.patrol;
+ if(loc==="wash")return !!f.truth;
+ return true;
+}
+function moveMenu(){
+ const items=Object.keys(LOCS).filter(l=>l!==S.loc).map(l=>({label:locName(l,S.ep),fn:()=>{
+  if(l==="wash"&&S.ep!=="newyear"&&!F().truth){say(["そこは……恥ずかしいのでダメです、ごしゅ。"]);return;}
+  if(!canGo(l)){
+   if(l==="maid"){const f=F();say(!f.tomokoSong&&!f.wabiGold?(S.loc==="corridor"?["メイド控室へ行く前に、ここで聞き込みをして、他の場所も回っておきましょう、ごしゅ。",SHOP_HINT]:S.loc==="shop"?["メイド控室へ行く前に、ここで話を聞いて、他の場所でも聞き込みをしておきましょう、ごしゅ。"]:["メイド控室へ行く前に、他の場所を回って聞き込みをしておきましょう、ごしゅ。",SHOP_HINT]):!f.tomokoSong?[S.loc==="corridor"?"メイド控室へ行く前に、ここで聞き込みをしておきましょう、ごしゅ。":"メイド控室へ行く前に、他の場所でも聞き込みをしておきましょう、ごしゅ。"]:(S.loc==="shop"?["メイド控室へ行く前に、ここで話を聞いておきましょう、ごしゅ。"]:["メイド控室へ行く前に、他の場所を回って聞き込みをしておきましょう、ごしゅ。",SHOP_HINT])); }
+   else say(["まだ行く理由がありません、ごしゅ。メイド長の巡回記録を確認してからにしましょう。"]);
+   return;}
+  setLoc(l);
+  const intro=S.ep==="newyear"?{[l]:nyMoveIntro(l)}:{room:"配信部屋に戻りました。",corridor:"廊下です。トモコとミニうつろがいます。",
+   shop:"ワビスケの店です。何でも売ってます。",maid:"メイド控室です。背筋が伸びます……。",
+   director:"理事長室です。理事長がいます。",hall:"周年記念配信ホールです。明日の会場です。スタッフが準備をしています。",
+   wash:"洗面所です。……洗濯かごがあります。"}[l];
+  say([intro]);
+ }}));
+ subMenu("いどうしろ",items);
+}
+/* ---------- とれ ---------- */
+function takeMenu(){
+ if(S.ep==="newyear"){nyTakeMenu();return;}
+ const items=[{label:"捜査手帳を見る",fn:notebook}];
+ const t={room:[["マイクアーム","mic"],["サボテン","cactus"],["ごしゅぬいの跡","trace"]],
+  corridor:[["花束","flower"]],shop:[["金色の布","cloth"],["カエルのぬいぐるみ","frog"]],
+  maid:[["お茶","tea"],["洗濯台帳","ledger2"]],director:[["合鍵","key"],["台本","script2"]],
+  hall:[["代替ぬいぐるみ","altfrog"],["紙吹雪","conf"]],wash:[["タオル","towel2"]]}[S.loc];
+ t.forEach(([label,id])=>items.push({label,fn:()=>take(id)}));
+ subMenu("とれ",items);
+}
+function notebook(){
+ /* 証拠だけでなく、調べた・聞いた手がかりも「メモ」として残す。
+    既存のフラグから組み立てるので、古いセーブでもそのまま表示される。
+    証拠の必要数は表示しない（集めた分だけ出す）。 */
+ const f=F();
+ const got=Object.keys(EV_NAMES).filter(k=>S.ev[k]).map(k=>"・"+EV_NAMES[k]);
+ const notes=[];
+ if(f.shelf)notes.push("・本棚の上の丸い跡");
+ if(f.monitor)notes.push("・PCは深夜3時過ぎまで起動");
+ if(f.mic)notes.push("・マイクアームの位置が違う");
+ if(f.green)notes.push(f.pudding?"・プリンはミニうつろの仕業":"・小さな足跡とプリンの容器");
+ if(f.books)notes.push("・裁縫の本が飛び出している");
+ if(f.flower)notes.push("・花束と台本（ドアの近く）");
+ if(f.wardrobe)notes.push("・衣装棚の制服のような服と髪飾り");
+ if(f.wabiGold)notes.push("・金色の材料を買った繰言かたる（ワビスケの注文票の控え）");
+ if(f.maidAsk)notes.push("・メイド長の洗濯・繕いのお願い");
+ if(f.ledger)notes.push("・洗濯かごはメイド服とタオルだけ");
+ if(f.sew)notes.push("・うつろの裁縫はメイド長直伝");
+ if(f.directorConfess)notes.push("・理事長が早朝に花束と台本を置いた");
+ if(f.hall)notes.push("・トモコのホールの仕掛け");
+ if(f.staffWitness)notes.push("・スタッフの証言（トモコは深夜3時ごろまでホール）");
+ if(f.appraise)notes.push("・金色の糸の縫い目はうつろの縫い方");
+ if(f.truth)notes.push("・かたるが洗って縫い直した");
+ const pages=[];
+ const chunk=(head,contHead,list,per,first)=>{
+  if(!list.length){if(first)pages.push(head+"\nまだ記録されていない。");return;}
+  for(let i=0;i<list.length;i+=per)
+   pages.push((i===0?head:contHead)+"\n"+list.slice(i,i+per).join("\n"));
+ };
+ if(!got.length&&!notes.length)pages.push("捜査手帳。\nまだ何も記録されていない。");
+ else{
+  /* スマホ横画面でも見切れないよう、1ページは見出し＋3行まで */
+  chunk("捜査手帳。【証拠】","【証拠】（つづき）",got,3,true);
+  chunk("【メモ】","【メモ】（つづき）",notes,3,false);
+ }
+ say(pages.map(p=>L("narr",p)).concat([
+  evCount()>=5?"証拠が揃ってきました。……誰につきつけましょう、ごしゅ？":"まだ手がかりがありそうです、ごしゅ。"]));
+}
+function take(id){
+ const m={mic:"マイクアームは宝物だからダメです、ごしゅ。",
+  cactus:"サボテンは痛いですよ、ごしゅ。",
+  trace:F().shelf?"跡は取れません。手帳に記録済みです。":"跡は取れません。まず本棚の上を調べましょう、ごしゅ。",
+  flower:"花束は明日の周年記念配信に飾りましょう。",
+  cloth:L("wabisuke","金色の布は売りもんやで、ごしゅはん。"),
+  frog:"この子じゃダメなんです。あの子じゃなきゃ。",
+  tea:L("maidcho","休憩時間です。座ってください。どうぞ、ここでお茶を飲んでください。"),
+  ledger2:L("maidcho","台帳は持ち出さないでください。必要な情報は記録してください。"),
+  key:L("rijicho","合鍵だけは勘弁してください……。"),
+  script2:"台本は明日の周年記念配信で使います。",
+  altfrog:"代替の子はリスナープレゼントにしましょう。",
+  conf:"紙吹雪は明日のお楽しみです。",
+  towel2:"タオルはふかふかです。……あれ、何か包まれてませんか？"};
+ say([m[id]||"それは取れません、ごしゅ。"]);
+}
+/* ---------- なにか いえ ---------- */
+/* ワビスケの店は、理由なく名指しせず、ごしゅと話す中でうつろが
+   「そういえば」と思い出す形で案内する（店なら話が集まる、という理由付き）。 */
+const SHOP_HINT="……そういえば、ワビスケの店にも行ってみますか、ごしゅ？ あそこなら、色々な話が聞けそうです。";
+function hintLines(){
+ if(S.ep==="newyear")return nyHintLines();
+ /* 今いる場所に合った案内にする。調べる場所が別の所なら、まず移動を案内する。 */
+ const f=F(),loc=S.loc;
+ if(f.truth)return [loc==="wash"?"洗濯かごを見てみましょう、ごしゅ。":"洗面所の洗濯かごを見に行きましょう、ごしゅ。"];
+ if(evCount()>=5)return ["証拠が揃ってきました。……誰につきつけましょうか。"];
+ if(!f.shelf||!f.monitor||!f.flower){
+  const rest=[!f.shelf&&"本棚の上",!f.monitor&&"モニター",!f.flower&&"ドアの近く"].filter(Boolean).join("、");
+  return [loc==="room"?rest+"。そのあたりから調べると良さそうです、ごしゅ。"
+   :"配信部屋に戻って、"+rest+"を調べましょう、ごしゅ。"];}
+ if(!f.tomokoSong||!f.wabiGold){
+  if(loc==="corridor"&&!f.tomokoSong)return ["トモコに話を聞いてみましょう、ごしゅ。"];
+  if(loc==="shop"&&!f.wabiGold)return ["ワビスケに話を聞いてみましょう、ごしゅ。"];
+  if(!f.wabiGold)return ["他の場所を回って、聞き込みをしましょう、ごしゅ。",SHOP_HINT];
+  return ["他の場所でも聞き込みをしましょう、ごしゅ。"];}
+ if(!S.ev.patrol)return [loc==="maid"?"洗濯台帳と巡回記録を確認しましょう、ごしゅ。"
+  :"メイド控室へ行って、洗濯台帳と巡回記録を確認しましょう、ごしゅ。"];
+ if(!f.directorConfess)return [loc==="director"?"理事長に花束と台本をつきつけてみましょう、ごしゅ。"
+  :"理事長室へ行って、理事長に花束と台本をつきつけてみましょう、ごしゅ。"];
+ if(!S.ev.camera)return [loc==="director"?"防犯カメラのモニターを見ましょう、ごしゅ。"
+  :"理事長室へ行って、防犯カメラのモニターを見ましょう、ごしゅ。"];
+ if(!f.hall)return [loc==="hall"?"ステージを調べて、裏取りをしましょう、ごしゅ。"
+  :"周年記念配信ホールへ行って、裏取りをしましょう、ごしゅ。"];
+ if(!f.thread)return [loc==="room"?"机の引き出しを調べましょう、ごしゅ。"
+  :"配信部屋に戻って、机の引き出しを調べましょう、ごしゅ。"];
+ if(!S.ev.voice)return [loc==="room"?"モニターのアーカイブをもう一度見ましょう、ごしゅ。"
+  :"配信部屋に戻って、モニターのアーカイブをもう一度見ましょう、ごしゅ。"];
+ return ["証拠を集めましょう、ごしゅ。"];
+}
+const CHATS=[
+ "ごしゅ、わたくしは犯人じゃありませんからね？ ……たぶん。",
+ "周年記念配信、ごしゅぬいと一緒に見守ってほしいんです。",
+ "お腹すきました。事件解決したら美味しいもの奢ってください、ごしゅ。",
+ "メイド長のお願いは正しいんですけど、たまに困るんですよね……。",
+ "理事長は優しいんですけど、謝りすぎなんです。",
+ "ミニうつろが大量にいるので、学園はいつも賑やかです。",
+ "トモコはからかってばかりですけど、根は優しいんです。",
+ "ワビスケの店、何でも売ってて便利なんですよ。",
+ "ごしゅの王冠、今日も似合ってますね。",
+ "深夜の配信の後、わたくし何してたんでしょう……覚えてないんです。",
+ L("kataru","……うつろさんは少し休ませて差し上げてくださいまし。"),
+ "……あれ？ わたくし、今何か言いましたか？ ごしゅ、どうしてわたくしの髪を見てるんですか……？"
+];
+function chat(){
+ if(S.ep==="newyear"){nyChat();return;}
+ S.chat++;
+ if(S.chat%2===1)say(hintLines());
+ else{const pool=F().wabiGold?CHATS:CHATS.filter(c=>typeof c!=="string"||c.indexOf("ワビスケの店")<0);say([pool[Math.floor(Math.random()*pool.length)]]);}
+ save();
+}
+/* ---------- つきつけろ ---------- */
+/* つきつける相手の通常いる場所。その場にいない相手は、こちらがその場所へ
+   移動して呼び出し、犯人だと言って反論されたら元の場所へ戻る。
+   移動先がまだ解放されていない場合は、廊下へ呼び出して話す。 */
+const HOME_LOC={tomoko:"corridor",wabisuke:"shop",mini:"corridor",rijicho:"director",maidcho:"maid"};
+const SUMMON={
+ tomoko:{call:"トモコ、ちょっと来てくれませんか？ ごしゅが話を聞きたいそうです。",
+  arrive:L("narr","しばらくして、トモコがやって来た。"),
+  hello:L("tomoko","あら、うつろちゃん。何かしら？ ごしゅ探偵さんも一緒なのね。"),
+  leave:[L("tomoko","じゃあ、私は戻るわね。うつろちゃん、頑張ってちょうだい。")]},
+ wabisuke:{call:"ワビスケ、少し出てきてくれませんか？ ごしゅが話を聞きたいそうです。",
+  arrive:L("narr","ワビスケがカウンターの向こうから顔を出した。"),
+  hello:L("wabisuke","なんや、うつろはん。ごしゅはん、話いうのは何や？"),
+  leave:[L("wabisuke","ほな、店に戻るで。商売の邪魔したらあかんで、ごしゅはん。")]},
+ mini:{call:"ミニうつろ、ちょっと集まってくれませんか？ ごしゅが話を聞きたいそうです。",
+  arrive:L("narr","呼び声を聞いて、ミニうつろが何人も集まってきた。"),
+  hello:L("mini","ﾖﾝﾀﾞ? ﾅﾆｶｱｯﾀﾉ?"),
+  leave:[L("mini","ﾓﾄﾞﾙﾈ｡"),L("narr","何人も並んで戻っていった。")]},
+ rijicho:{call:"理事長、少しお時間いただけますか？ ごしゅがお話ししたいそうです。",
+  arrive:L("narr","しばらくして、理事長がやって来た。"),
+  hello:L("rijicho","すみません、うつろさんのご主人様。私に何か用ですか。"),
+  leave:[L("rijicho","では、私は理事長室へ戻ります。すみません。")]},
+ maidcho:{call:"メイド長、少し来ていただけますか？ ごしゅが確認したいことがあるそうです。",
+  arrive:L("narr","しばらくして、メイド長がやって来た。"),
+  hello:L("maidcho","うつろさん、承知しました。確認事項を聞きましょう。"),
+  leave:[L("maidcho","では、メイド控室へ戻ります。うつろさん、休憩は忘れないでください。")]}
+};
+function summonLines(id){const s=SUMMON[id];return s?[s.call,s.arrive,s.hello]:[];}
+function confrontWithMove(id,body,stayAtDest){
+ const origin=S.loc;
+ confrontBgm=true;playSe("confront");playBgm("confront");
+ const restore=()=>{confrontBgm=false;playBgm(S.loc);};
+ if(isPresent(id)){say(body,()=>{restore();mainMenu();});return;}
+ let dest=HOME_LOC[id],locked=false;
+ if(!canGo(dest)){dest="corridor";locked=true;}
+ const stage=[...summonLines(id),...body,...(locked?SUMMON[id].leave:[])];
+ if(dest===origin){say(stage,()=>{restore();mainMenu();});return;}
+ const short={room:"配信部屋",corridor:"廊下",shop:"ワビスケの店",maid:"メイド控室",
+  director:"理事長室",hall:S.ep==="newyear"?"新年配信ホール":"周年記念配信ホール",wash:"洗面所"};
+ const moveLine=locked
+  ?NAMES[id]+"を廊下へ呼びましょう、ごしゅ。廊下へ行きましょう。"
+  :NAMES[id]+"は"+short[dest]+"にいるはずです。"+short[dest]+"へ行きましょう、ごしゅ。";
+ say([moveLine,L("narr",short[dest]+"へ移動した。")],()=>{
+  setLoc(dest);
+  say(stage,()=>{
+   if(stayAtDest&&!locked){restore();mainMenu();return;}
+   confrontBgm=false;setLoc(origin);
+   say([L("narr",short[origin]+"へ戻った。"),"元の場所に戻りました、ごしゅ。"]);
+  });
+ });
+}
+function confrontMenu(){
+ const people=[["うつろ","utsuro"],...((S.ep==="newyear"||F().wabiGold||F().truth)?[["かたるお嬢様","kataru"]]:[]),["トモコ","tomoko"],["ワビスケ","wabisuke"],["ミニうつろ","mini"],["理事長","rijicho"],["メイド長","maidcho"]];
+ subMenu("つきつけろ",people.map(([label,id])=>({label:label+"を犯人だと言う",fn:()=>confront(id)})));
+}
+function confront(id){
+ if(S.ep==="newyear"){nyConfront(id);return;}
+ const f=F();
+ if(id==="rijicho"&&f.flower&&!f.directorConfess){
+  f.directorConfess=true;
+  /* 理事長室へ移動して告白した場合は、そのままモニターを見られるよう
+     理事長室に残る。廊下へ呼び出した場合だけ元の場所へ戻る。 */
+  confrontWithMove(id,[L("narr","花束と台本を理事長につきつけた。"),
+   L("rijicho","すみません……。早朝、合鍵で部屋に入って、花束と台本を置きました。サプライズのつもりでした。"),
+   L("rijicho","ですが、早朝6時の時点で、もう本棚の上は空でした。うつろさんが移したものだとばかり……。"),
+   "その時点で、もう無かったんですね。消えたのは深夜2時から早朝6時の間……。",
+   L("rijicho","防犯カメラの映像も、どうぞ見てください。"),
+   L("narr","理事長室のモニターが見られるようになった。")],true);
+  save();return;
+ }
+ if(id==="utsuro"||id==="kataru"){
+  if(f.truth){say([S.loc==="wash"?"もう分かってます、ごしゅ。洗濯かごを見てみましょう。":"もう分かってます、ごしゅ。洗面所へ行きましょう。"]);return;}
+  playSe("confront");
+  if(evCount()<5){
+   confrontBgm=true;playBgm("confront");
+   const restoreU=()=>{confrontBgm=false;playBgm(S.loc);mainMenu();};
+   if(id==="kataru")say([L("narr","かたるお嬢様、と呼びかけてみたが、その姿はどこにもない。うつろがきょとんとしている。"),
+    "ごしゅ、今誰を呼んだんですか……？ まだ証拠が足りませんよ。",
+    L("kataru","……まだ、早いですわ。"),
+    L("narr","どこからか小さな声がした気がした。気のせいかもしれない。"),...hintLines()],restoreU);
+   else say(["えっ、わたくしですか！？ まだ証拠が足りませんよ、ごしゅ。",...hintLines()],restoreU);
+   return;}
+  f.truth=true;confrontBgm=false;playBgm("wash");
+  say([L("narr","集めた証拠を、うつろ本人につきつけた。"),
+   "鼻歌、巡回証言、防犯カメラの明かり、金色の糸、アーカイブの小声……。",
+   "深夜3時、部屋の中で起きて何かしていたのは……わたくし？ でも、髪の色も服も髪型も、言い方まで全部お嬢様みたいで……。",
+   L("narr","うつろの銀髪が、ふっと金髪に変わった。変わったのは髪の色だけで、服はメイド服のままだ。背筋が伸び、口調がお嬢様のものになる。"),
+   L("kataru","その通りですわ、ごしゅ様。深夜に目覚めていたのは、わたくし、繰言かたるでございます。","？？？"),
+   L("kataru","うつろさんは入れ替わりに気付いておりませんが、わたくしだけは認識しておりますの。このことを知っておりましたのは、わたくしだけですわ。うつろさんにも、周りの方にも知らせておりませんでしたの。少し席を外して、身なりを整えてまいりますわ。"),
+   L("narr","かたるお嬢様は一度席を外し、制服のような服に着替えて髪型も変えて戻ってきた。金髪のお嬢様の姿だ。"),
+   L("kataru","衣装棚の制服のような服に着替えて髪型を変えれば、別人として振る舞えますの。メイド長様の巡回の時も、金髪のウィッグを付けたうつろさんの衣装合わせだと思っていただけたようですわ。"),
+   L("kataru","うつろさんが眠ってしまった後、ごしゅぬいのほっぺがほつれているのを見つけまして。洗って、縫い直して、小さな王冠まで縫い付けて差し上げましたの。"),
+   L("kataru","洗濯かごのタオルの上に置いた後、メイド服に着替えて髪型も戻し、わたくしの意志でうつろさんと入れ替わりました。驚かせてしまって、ごめんなさいまし。悪気はございませんでしたのよ。"),
+   L("kataru","では、うつろさんと入れ替わりますわ。"),
+   L("narr","かたるお嬢様はメイド服に着替え、髪型も戻してから、自分の意志でうつろへ戻った。金髪が銀髪に変わる。"),
+   "……あれ？ わたくし、今まで何を……？ ごしゅ、どうしてそんな顔をしているんですか……？",
+   L("narr","ごしゅは、かたるお嬢様の話をうつろに説明した。うつろはしばらく言葉を失っていた。"),
+   "えっ……？ わたくしの中に、もう一人……？ そんな、信じられません……。",
+   "かたるさんって、さっきの金髪のお嬢様ですか……？ でも証拠が全部、そう言ってますね……。",
+   "か、かたるさん……！ そういうことは申し送りしてください……！",
+   "ごめんなさい、ごしゅ！ 犯人は、わたくしたちでした……！",
+   L("narr","洗面所へ行けるようになった。")]);
+  save();return;
+ }
+ const rebut={
+  tomoko:[L("tomoko","私が犯人ですって？ 鼻歌の証言をしたのは私なのよ。それに前夜は、うつろちゃんのためにホールで仕掛けをしてたんだから。"+(f.staffWitness?"ホールのスタッフも見てたはずよ。":"")),
+   f.staffWitness?"スタッフの証言とも合ってますね。ちがうみたいです、ごしゅ。":"ちがうみたいです、ごしゅ。"],
+  wabisuke:[L("wabisuke","うちが盗むかいな。ごしゅぬいは売りもんちゃう。金色の布を売ったんは事実やけどな。"),
+   "ちがうみたいです、ごしゅ。"],
+  mini:[L("mini","ｺﾞﾒﾝﾅｻｰｲ! ﾌﾟﾘﾝﾊﾀﾍﾞﾀｹﾄﾞ､ｺﾞｼｭﾇｲﾊｼﾗﾅｲﾉ……｡"),
+   L("narr","何人も並んで謝っている。"),"ちがうみたいです、ごしゅ。"],
+  rijicho:[L("rijicho","申し訳ありません、申し訳ありません……！ 私の管理が行き届いていませんでした……！"),
+   "理事長、謝る前に反論してください……。ちがうみたいです、ごしゅ。"],
+  maidcho:[L("maidcho","洗濯台帳と巡回記録をご確認ください。証拠の確認が不足しています。捜査手順を見直しましょう。"),
+   L("narr","うつろと二人で背筋を伸ばす羽目になった。"),"ちがうみたいです、ごしゅ……。"]
+ };
+ const rb=rebut[id].map((x,i)=>i===0?{...x,se:"wrong"}:x);
+ confrontWithMove(id,[L("narr","ごしゅは、"+NAMES[id]+"を犯人だと言った。"),...rb]);
+}
+/* ---------- 新年編「二通目の年賀状」 ---------- */
+/* 前提: かたるお嬢様の存在はごしゅとうつろだけが知っている。
+   他の人物には明かさず、かたるのメモ・声は洗面所（うつろとごしゅだけ）でのみ出す。
+   かたるとうつろを二人の人物として同じ場面に立たせない。 */
+function nyExamineMenu(){
+ const t={
+ room:[["机の上の年賀状","nycards"],["本棚の上","nyshelf"],["モニター","nymonitor"],["衣装棚","nywardrobe"],["椅子","nychair"]],
+ corridor:[["うつろの部屋のドア","nycdoor"],["郵便受け","nymailbox"],["防犯カメラ","nyccam"],["床の毛糸","nyyarn"],["窓","nycwin"]],
+ shop:[["商品棚","nygoods"],["注文票","nyslip"],["羊の被り物","nysheep"],["店の奥","nyshopback"]],
+ maid:[["巡回・清掃予定表","nyroster"],["洗濯台帳","nyledger"],["裁縫道具の棚","nysew"],["メイド服の棚","nyuniform"],["お茶の用意","nytea"],["時計","nyclock"]],
+ director:[["防犯カメラのモニター","nycamera"],["合鍵の保管庫","nykeybox"],["新年配信の台本","nyscript"],["本棚","nydbooks"],["机","nyddesk"]],
+ hall:[["ステージ","nystage"],["横断幕","nybanner"],["紙吹雪の仕掛け","nyconfetti"],["機材","nyequip"]],
+ wash:[["鏡","nymirror"],["洗濯かご","nybasket"],["洗濯機","nywasher"],["タオル","nytowel"]]
+ }[S.loc];
+ subMenu("しらべろ",t.map(([label,id])=>({label,fn:()=>nyExamine(id)})));
+}
+function nyExamine(id){
+ const f=F();
+ switch(id){
+ case "nycards":
+  if(!f.cards){f.cards=true;say([L("narr","机の上に年賀状が二通ある。一通は郵便受けに入っていた理事長からのもの。もう一通は封筒入りで、差出人の名前が無い。"),
+   L("narr","封筒の中の年賀状には、上品な字で「あけましておめでとうございます。今年も、うつろさんとごしゅ様を見守っておりますわ」と書かれている。"),
+   "この字……かたるさんです。大晦日の夜、わたくしがメモに書いた「かたるさん、今年もよろしくお願いします」への返事みたいです。",
+   "でも、ドアも窓も閉まってました。郵便受けにも入ってなかったのに、どうして机の上に……？",
+   L("narr","二通の年賀状を手帳に記録した。")]);}
+  else say(["理事長からの年賀状と、差出人のない年賀状。かたるさんの字なのは間違いありません。届け方が謎なんです、ごしゅ。"]);break;
+ case "nyshelf":say([L("narr","本棚の上では、王冠をかぶったごしゅぬいが座っている。両ほっぺたはピンク色だ。"),
+  "ごしゅぬいは無事ですよ。今夜の新年配信では、羊の被り物をかぶってもらう予定です。"]);break;
+ case "nymonitor":say([L("narr","モニターには今夜の新年配信の準備画面が映っている。"),
+  "今夜の配信、楽しみですね、ごしゅ。……その前に、年賀状の謎を解きましょう。"]);break;
+ case "nywardrobe":say([L("narr","衣装棚には配信で使う衣装が並んでいる。奥には制服のような服と髪飾りもある。"),
+  "ここは前と同じです。……かたるさんのことは、他の人には内緒ですよ、ごしゅ。"]);break;
+ case "nychair":say(["椅子に座ってみますか？ ……ごしゅが座ると、王冠だけ見えますね。かわいいです。"]);break;
+ case "nycdoor":say([L("narr","うつろの部屋のドア。元日の朝、鍵はかかっていた。窓も閉まっていたという。"),
+  "だから不思議なんです。封筒はどうやって机の上へ行ったんでしょう。"]);break;
+ case "nymailbox":
+  if(!f.mailbox){f.mailbox=true;say([L("narr","郵便受けには理事長からの年賀状が入っていた形跡がある。差出人のない封筒が入っていた形跡は無い。"),
+   "理事長の年賀状は郵便受けから取ってきました。もう一通は、最初から机の上にあったんです。"]);}
+  else say(["郵便受けは空です。差出人のない封筒は、ここを通ってません。"]);break;
+ case "nyccam":say([L("narr","廊下の天井に防犯カメラがある。中庭にもカメラがある。映像のみで、音声は記録されない。映像は理事長室のモニターで確認できる。"),
+  "理事長にお願いすれば見せてくれるかもしれません。"]);break;
+ case "nyyarn":
+  if(!f.yarn){f.yarn=true;say([L("narr","廊下の床に、白い毛糸の切れ端が落ちている。羊の被り物に使う毛糸のようだ。"),
+   "この毛糸……ミニうつろが持ってたのかもしれません。"]);}
+  else say(["白い毛糸の切れ端です。羊の被り物の毛糸ですね。"]);break;
+ case "nycwin":say(["窓の外は元日の朝日です。今夜は新年配信日和ですね。"]);break;
+ case "nygoods":say([L("narr","金色のペン、年賀状用の紙、毛糸、羊の被り物。新年用品が並んでいる。"),
+  L("wabisuke","新年用品、何でもあるで。")]);break;
+ case "nyslip":
+  if(S.ev.pen)say([L("narr","注文票の束。金色のペンの注文票の控えがあるが、名前の欄はワビスケが手で隠している。"),
+   "ワビスケ、個人情報は伏せておいてくださいね。",
+   L("wabisuke","分かってるで、うつろはん。名前は見せへん。")]);
+  else say([L("narr","注文伝票の束。ワビスケに聞いた方が早そうだ。")]);break;
+ case "nysheep":say([L("narr","羊の被り物が並んでいる。ごしゅぬい用に小さなものもある。"),
+  "今夜、ごしゅぬいにこれをかぶってもらいます。かわいいでしょう、ごしゅ？"]);break;
+ case "nyshopback":say([L("wabisuke","奥は倉庫や。年賀状はおらんで。")]);break;
+ case "nyroster":
+  if(!S.ev.roster){gainEv("roster");f.roster=true;say([L("narr","巡回・清掃予定表。元日朝7時ごろ、うつろの部屋の定期清掃が予定されている。予定は前日に掲示済みだった。"),
+   L("maidcho","うつろさんがホールへ行っている間の清掃です。予定は前日に掲示しました。ご確認ください。"),
+   "えっ、わたくし見てませんでした……。定期清掃で部屋へ入ったんですか？",
+   L("maidcho","はい。洗面所の鏡の前に、うつろさん宛ての封筒がありました。宛名だけ確認し、中身は読まずに机へ置きました。"),
+   "封筒を机へ置いたのはメイド長だったんですね。でも、差出人は……？",
+   L("maidcho","差出人は存じません。封筒の中身は読んでいません。"),
+   L("narr","証拠「メイド長の巡回・清掃予定表」を手帳に記録した。")]);}
+  else say(["巡回・清掃予定表です。元日朝の定期清掃、予定は前日に掲示済みでした。"]);break;
+ case "nyledger":say([L("narr","洗濯台帳。記録は分単位で完璧だ。"),
+  L("maidcho","記録は正確です。年賀状の配達は私の業務ではありませんが、封筒は机へ置きました。")]);break;
+ case "nysew":say([L("narr","裁縫道具の棚。羊の被り物の見本も並んでいる。"),
+  L("maidcho","うつろさんには私が裁縫を教えました。羊の被り物も練習しています。")]);break;
+ case "nyuniform":say([L("narr","メイド服がきれいに並んでいる。予備もきちんと揃っている。"),
+  L("maidcho","予備は常に3着。不足はありません。"),
+  "予備もきちんと揃ってますね。"]);break;
+ case "nytea":say([L("maidcho","お茶を用意しました。捜査の前に15分、休憩してください。"),
+  "えっ、今ですか？ ……はい、メイド長。ごしゅの分もありますって。"]);break;
+ case "nyclock":say([L("narr","時計は正確に時を刻んでいる。"),
+  L("maidcho","学園の時計は私が毎日合わせています。")]);break;
+ case "nycamera":
+  if(!f.directorConfess)say([L("rijicho","防犯カメラの映像ですか……。すみませんが、まずは事情を聞かせてもらえますか……。")]);
+  else if(!S.ev.camera){gainEv("camera");say([L("narr","防犯カメラ映像を再生した。廊下と中庭、両方のカメラの映像だ。音声は記録されていない。"),
+   L("narr","元日6時30分ごろ、廊下のカメラに、年賀状を持ってうつろの部屋の前まで来た理事長と、巡回中のメイド長が映っている。理事長は郵便受けへ年賀状を入れ直して戻っていった。"),
+   L("narr","7時ごろには、清掃カートを押すメイド長がうつろの部屋へ入り、封筒を持って机の方へ行く姿が映っている。中庭のカメラには、部屋へ入る他の人の姿は映っていない。"),
+   "理事長は郵便受けへ入れ直して、メイド長は定期清掃で封筒を机へ……。じゃあ、封筒は最初から部屋の中にあったんですね。",
+   L("narr","証拠「防犯カメラの映像」を手帳に記録した。")]);}
+  else say(["廊下と中庭のカメラ映像です。理事長は郵便受けへ入れ直し、メイド長は清掃カートと封筒を運んでいました。"]);break;
+ case "nykeybox":say([L("narr","合鍵の保管庫。合鍵は理事長の分だけ。貸し出し記録も無い。"),
+  L("rijicho","合鍵は私が管理しています。貸したことはありません。")]);break;
+ case "nyscript":say([L("narr","今夜の新年配信の台本。羊の被り物のごしゅぬいが登場する予定だ。"),
+  L("rijicho","台本は私が用意しました。今夜、楽しみにしてください。")]);break;
+ case "nydbooks":say(["理事長室の本棚です。学園経営の本が並んでいます。"]);break;
+ case "nyddesk":say([L("rijicho","机の上は散らかっていますが、年賀状の差出人は分かりません……。")]);break;
+ case "nystage":
+  if(!f.stage){f.stage=true;say([L("narr","今夜の新年配信のステージ。紙吹雪と横断幕の仕掛けが準備されている。"),
+   "これはトモコの仕掛けですね。今夜が楽しみです、ごしゅ。"]);}
+  else say(["今夜のステージです。ごしゅぬいは羊の被り物で見守ります。"]);break;
+ case "nybanner":say([L("narr","横断幕には「あけましておめでとう」と書かれている。"),
+  "トモコ、字が上手いですね。からかってばかりなのに。"]);break;
+ case "nyconfetti":say([L("narr","紙吹雪の仕掛け。トモコが準備したものだ。"),
+  "今夜、これが舞うんですね。楽しみです、ごしゅ。"]);break;
+ case "nyequip":say(["配信機材です。今夜の準備は万端ですね。"]);break;
+ case "nymirror":
+  if(evCount()>=5&&S.ev.memo){nyEnding();break;}
+  if(evCount()>=3&&!S.ev.memo){gainEv("memo");f.memo=true;say([
+   L("narr","洗面所の鏡の前は、うつろとかたるお嬢様のメモの受け渡し場所だ。うつろが質問のメモを置くと、しばらくして返事が置かれている。"),
+   "かたるさん、聞きたいことがあります。年賀状を書いたのは、かたるさんですよね？ 届けたのは誰ですか？",
+   L("narr","うつろの銀髪が、ふっと金髪に変わった。変わったのは髪の色だけで、服はメイド服のままだ。"),
+   L("kataru","私が書いたことは認めますわ、ごしゅ様。けれど、届けたのは私ではありませんの。いつもの場所に置いただけですわ。"),
+   L("narr","金髪はすぐに銀髪へ戻った。洗面所には、うつろとごしゅだけだ。"),
+   "いつもの場所……鏡の前ですね。じゃあ、封筒を机へ運んだのは、別の人です。",
+   L("narr","証拠「かたるからのメモの返事」を手帳に記録した。")]);}
+  else if(S.ev.memo)say(["鏡の前は、かたるさんとのメモの受け渡し場所です。返事は「いつもの場所に置いただけ」でしたね。"]);
+  else say(["鏡の前は、かたるさんとのメモの受け渡し場所です。……何を聞くか、もう少し整理してからにしましょう、ごしゅ。"]);break;
+ case "nybasket":say(["洗濯かごです。タオルが入っています。……今日はごしゅぬいはいませんよ。"]);break;
+ case "nywasher":say(["洗濯機です。定期清掃の後なので、きれいです。"]);break;
+ case "nytowel":say(["ふかふかのタオルです。"]);break;
+ default:say(["なにもありません、ごしゅ。"]);
+ }
+ save();
+}
+function nyAsk(id){
+ const f=F();S.met[id]=(S.met[id]||0)+1;
+ if(id==="utsuro"){
+  if(evCount()>=5)say(["証拠が揃ってきましたね、ごしゅ。洗面所の鏡の前で、かたるさんへ返事を書きましょう。"]);
+  else say(["ごしゅ、年賀状の届け方を調べましょう。かたるさんのことは、他の人には内緒ですよ。",...nyHintLines()]);
+ }
+ if(id==="tomoko"){
+  if(!f.tomokoNY){f.tomokoNY=true;say([
+   L("tomoko","あら、ごしゅ探偵さん。うつろちゃん、年賀状が二通届いたんですって？"),
+   "トモコ、元日の朝は何か気づいたことはありませんか？",
+   L("tomoko","私は新年配信の飾り付けでホールにいたのよ。スタッフも見てたはず。そうそう、廊下でミニうつろが白い毛糸を持って遊んでたわ。羊の被り物の毛糸ね。"),
+   "ミニうつろが毛糸を……。ありがとう、トモコ。"]);}
+  else say([L("tomoko","今夜の新年配信、楽しみにしててね。うつろちゃんも喜んでくれるといいんだけど。"),
+   "ありがとう、トモコ。……からかうのはほどほどにしてください。"]);
+ }
+ if(id==="wabisuke"){
+  if(!S.ev.pen){gainEv("pen");f.wabiNY=true;say([
+   L("wabisuke","いらっしゃい、ごしゅはん。新年用品、何でもあるで。"),
+   "ワビスケ、年賀状の手がかりを探してるんです。金色のペンを買ったお客さん、いましたか？ ……あと、名前は伏せてくださいね。個人情報ですから。",
+   L("wabisuke","分かったで、うつろはん。名前は伏せる。数日前に金色のペンと年賀状用の紙を買うていった金髪のお嬢様がおったな。顔立ちはうつろはんによう似てたなあ。制服みたいな服で髪型もきっちりしてて、お嬢様口調やったで。"),
+   L("wabisuke","注文票の控えはあるけど、名前は見せへん。約束や。"),
+   "ありがとう、ワビスケ。金色のペン……年賀状の字は金色でした。",
+   L("narr","証拠「金色のペンの注文票」を手帳に記録した。")]);}
+  else say([L("wabisuke","金色のペン、ええもん売ったで。買うた人の名前は伏せるで。"),
+   "ありがとう、ワビスケ。個人情報は大事ですからね。"]);
+ }
+ if(id==="mini"){
+  if(!f.miniNY){f.miniNY=true;say([
+   L("mini","ｱｹﾏｼﾃｵﾒﾃﾞﾄｳ!"),
+   "ミニうつろ、廊下の毛糸、心当たりありますよね？",
+   L("mini","ﾖｳﾉｶﾌﾞﾘﾓﾉﾉｹｲﾄ､ｱｿﾝﾃﾞﾀﾉ｡ﾈﾝｶﾞｼﾞｮｳﾊｼﾗﾅｲﾖ｡"),
+   L("narr","後ろにも何人も並んでいる。嘘をつく様子はない。"),
+   "年賀状は知らないんですね。ありがとう。"]);}
+  else say([L("mini","ｺﾝﾔﾉﾊｲｼﾝ､ﾀﾉｼﾐ!"),L("narr","別の子が答えている。大量にいる。")]);
+ }
+ if(id==="staff"){
+  if(!S.ev.staff){gainEv("staff");f.staffNY=true;say([
+   L("staff","お疲れさまです。新年配信の準備、順調ですよ。"),
+   "元日の朝、トモコと一緒に飾り付けをしていたんですか？",
+   L("staff","はい。トモコさんは朝からホールで横断幕と紙吹雪の仕掛けを準備していました。廊下へ出たのは、ミニうつろが毛糸を持って遊んでいるのを見た時だけです。"),
+   L("staff","ミニうつろの毛糸は、羊の被り物の毛糸でした。郵便受けの近くで引っかけていたみたいです。"),
+   "トモコはホールにいて、ミニうつろは毛糸で遊んでただけなんですね。",
+   L("narr","証拠「スタッフの証言」を手帳に記録した。")]);}
+  else say([L("staff","トモコさんは朝からホールで準備していましたよ。"),
+   "ありがとうございます。今夜の準備、よろしくお願いします。"]);
+ }
+ if(id==="maidcho"){
+  if(!f.maidNY){f.maidNY=true;say([
+   L("maidcho","うつろさん。あけましておめでとうございます。捜査の前に15分、休憩してください。お茶を用意しました。"),
+   "えっ、今ですか？ は、はい、メイド長……。ごしゅの分もありますって。",
+   L("maidcho","元日朝の定期清掃は、前日に掲示した予定通りです。洗面所の鏡の前にあった封筒は、宛名だけ確認し、中身は読まずに机へ置きました。"),
+   "封筒の中身は読んでないんですね。差出人も知らない、と。",
+   L("maidcho","はい。差出人は存じません。巡回・清掃予定表をご確認ください。")]);}
+  else say([L("maidcho","捜査は順調ですか。無理はしないでください。休憩は勤務表に入れてあります。")]);
+ }
+ if(id==="rijicho"){
+  if(f.directorConfess)say([L("rijicho","防犯カメラの映像、どうぞ見てください。年賀状を直接届けようとした件は、どうか内緒にしてください……。")]);
+  else say([L("rijicho","あけましておめでとうございます、うつろさんのご主人様。今夜の新年配信の準備は万端です。"),
+   "理事長、年賀状ありがとうございました。……もう一通の方は、心当たりありませんか？",
+   L("rijicho","もう一通ですか……。私は何も知りません。")]);
+ }
+ save();
+}
+function nyCanGo(loc){return true;}
+function nyMoveIntro(l){
+ return {room:"配信部屋に戻りました。",corridor:"廊下です。トモコとミニうつろがいます。",
+ shop:"ワビスケの店です。新年用品が並んでいます。",maid:"メイド控室です。背筋が伸びます……。",
+ director:"理事長室です。理事長がいます。",hall:"新年配信ホールです。今夜の会場です。スタッフが準備をしています。",
+ wash:"洗面所です。鏡の前は、かたるさんとのメモの受け渡し場所です。"}[l];
+}
+function nyTakeMenu(){
+ const items=[{label:"捜査手帳を見る",fn:nyNotebook}];
+ const t={room:[["年賀状","nycard2"],["羊の被り物","nysheep2"]],
+ corridor:[["毛糸","nyyarn2"]],shop:[["金色のペン","nypen2"],["羊の被り物","nysheep3"]],
+ maid:[["お茶","nytea2"],["巡回・清掃予定表","nyroster2"]],director:[["合鍵","nykey2"],["台本","nyscript2"]],
+ hall:[["紙吹雪","nyconf2"]],wash:[["タオル","nytowel2"],["メモ","nymemo2"]]}[S.loc];
+ t.forEach(([label,id])=>items.push({label,fn:()=>nyTake(id)}));
+ subMenu("とれ",items);
+}
+function nyNotebook(){
+ const f=F();
+ const got=Object.keys(EV_NAMES_NY).filter(k=>S.ev[k]).map(k=>"・"+EV_NAMES_NY[k]);
+ const notes=[];
+ if(f.cards)notes.push("・二通の年賀状（机の上）");
+ if(f.mailbox)notes.push("・差出人のない封筒は郵便受けを通っていない");
+ if(f.yarn)notes.push("・廊下の白い毛糸");
+ if(f.tomokoNY)notes.push("・トモコはホールで飾り付け");
+ if(f.miniNY)notes.push("・ミニうつろは毛糸で遊んでいただけ");
+ if(f.maidNY)notes.push("・メイド長は封筒の中身を読んでいない");
+ if(f.directorConfess)notes.push("・理事長は郵便受けへ入れ直した");
+ if(f.maidAdmit)notes.push("・封筒を机へ置いたのはメイド長");
+ if(f.truth)notes.push("・かたるさんは鏡の前に置いただけ");
+ const pages=[];
+ const chunk=(head,contHead,list,per,first)=>{
+  if(!list.length){if(first)pages.push(head+"\nまだ記録されていない。");return;}
+  for(let i=0;i<list.length;i+=per)
+   pages.push((i===0?head:contHead)+"\n"+list.slice(i,i+per).join("\n"));
+ };
+ if(!got.length&&!notes.length)pages.push("捜査手帳。\nまだ何も記録されていない。");
+ else{
+  chunk("捜査手帳。【証拠】","【証拠】（つづき）",got,3,true);
+  chunk("【メモ】","【メモ】（つづき）",notes,3,false);
+ }
+ say(pages.map(p=>L("narr",p)).concat([
+  evCount()>=5?"証拠が揃ってきました。洗面所の鏡の前で、かたるさんへ返事を書きましょう、ごしゅ。":"まだ手がかりがありそうです、ごしゅ。"]));
+}
+function nyTake(id){
+ const m={nycard2:"年賀状は大事に持ってます、ごしゅ。",
+  nysheep2:"羊の被り物は今夜、ごしゅぬいにかぶってもらいます。",
+  nyyarn2:"毛糸はミニうつろの遊び道具みたいです。",
+  nypen2:L("wabisuke","金色のペンは売りもんやで、ごしゅはん。"),
+  nysheep3:"羊の被り物、かわいいですね。今夜が楽しみです。",
+  nytea2:L("maidcho","休憩時間です。座ってください。どうぞ、ここでお茶を飲んでください。"),
+  nyroster2:L("maidcho","予定表は持ち出さないでください。必要な情報は記録してください。"),
+  nykey2:L("rijicho","合鍵だけは勘弁してください……。"),
+  nyscript2:"台本は今夜の新年配信で使います。",
+  nyconf2:"紙吹雪は今夜のお楽しみです。",
+  nytowel2:"タオルはふかふかです。",
+  nymemo2:"メモは鏡の前に置いておきましょう。かたるさんとの受け渡し場所です。"};
+ say([m[id]||"それは取れません、ごしゅ。"]);
+}
+function nyHintLines(){
+ const f=F(),loc=S.loc;
+ if(evCount()>=5)return [loc==="wash"?"鏡の前で、かたるさんへ返事の年賀状を書きましょう、ごしゅ。":"洗面所へ行って、鏡の前でかたるさんへ返事を書きましょう、ごしゅ。"];
+ if(!f.cards)return [loc==="room"?"机の上の年賀状を調べましょう、ごしゅ。":"配信部屋に戻って、机の上の年賀状を調べましょう、ごしゅ。"];
+ if(!S.ev.pen||!S.ev.staff){
+  if(loc==="shop"&&!S.ev.pen)return ["ワビスケに金色のペンのことを聞きましょう、ごしゅ。"];
+  if(loc==="hall"&&!S.ev.staff)return ["スタッフに話を聞きましょう、ごしゅ。"];
+  if(!S.ev.pen)return ["他の場所を回って、聞き込みをしましょう、ごしゅ。",SHOP_HINT];
+  return ["新年配信ホールへ行って、スタッフに話を聞きましょう、ごしゅ。"];}
+ if(!S.ev.roster)return [loc==="maid"?"巡回・清掃予定表を確認しましょう、ごしゅ。":"メイド控室へ行って、巡回・清掃予定表を確認しましょう、ごしゅ。"];
+ if(!f.directorConfess)return ["理事長に年賀状のことをつきつけてみましょう、ごしゅ。"];
+ if(!S.ev.camera)return [loc==="director"?"防犯カメラのモニターを見ましょう、ごしゅ。":"理事長室へ行って、防犯カメラのモニターを見ましょう、ごしゅ。"];
+ if(!S.ev.memo)return [loc==="wash"?"鏡の前で、かたるさんへメモを置きましょう、ごしゅ。":"洗面所へ行って、鏡の前でかたるさんへメモを置きましょう、ごしゅ。"];
+ return ["証拠を集めましょう、ごしゅ。"];
+}
+const NY_CHATS=[
+ "あけましておめでとうございます、ごしゅ。今年もよろしくお願いします。",
+ "今夜の新年配信、ごしゅぬいは羊の被り物で登場します。",
+ "お雑煮、食べたいですね。事件解決したら奢ってください、ごしゅ。",
+ "メイド長のお願いは正しいんですけど、たまに困るんですよね……。",
+ "理事長は優しいんですけど、謝りすぎなんです。",
+ "ミニうつろが大量にいるので、学園はいつも賑やかです。",
+ "トモコはからかってばかりですけど、根は優しいんです。",
+ "ワビスケの店、何でも売ってて便利なんですよ。",
+ "ごしゅの王冠、今日も似合ってますね。",
+ "かたるさんへのメモは、洗面所の鏡の前に置くんです。他の人には内緒ですよ。"
+];
+function nyChat(){
+ S.chat++;
+ if(S.chat%2===1)say(nyHintLines());
+ else say([NY_CHATS[Math.floor(Math.random()*NY_CHATS.length)]]);
+ save();
+}
+function nyConfront(id){
+ const f=F();
+ if(id==="rijicho"&&f.cards&&!f.directorConfess){
+  f.directorConfess=true;
+  confrontWithMove(id,[L("narr","二通の年賀状を理事長につきつけた。"),
+   L("rijicho","すみません……。元日6時30分ごろ、年賀状を直接届けようとして、合鍵で入ろうとしました。巡回中のメイド長に止められて、郵便受けへ入れ直しました。"),
+   L("rijicho","差出人のない封筒のことは知りません。防犯カメラの映像も、どうぞ見てください。"),
+   "理事長は郵便受けへ入れ直したんですね。じゃあ、もう一通は別の届け方です。",
+   L("narr","理事長室のモニターが見られるようになった。")],true);
+  save();return;
+ }
+ if(id==="maidcho"&&S.ev.roster&&!f.maidAdmit){
+  f.maidAdmit=true;
+  confrontWithMove(id,[L("narr","巡回・清掃予定表をメイド長につきつけた。"),
+   L("maidcho","定期清掃で部屋へ入ったのは私です。洗面所の鏡の前にあった封筒は、宛名だけ確認し、中身は読まずに机へ置きました。差出人は存じません。"),
+   "封筒を机へ置いたのはメイド長で、差出人は知らないんですね。……ありがとうございます。",
+   L("maidcho","予定は前日に掲示しました。次回から、清掃の前に確認します。")]);
+  save();return;
+ }
+ if(id==="utsuro"){
+  playSe("confront");
+  say(["えっ、わたくしですか！？ 年賀状を書いたのはわたくしじゃありませんよ、ごしゅ。",...nyHintLines()],
+   ()=>{confrontBgm=false;playBgm(S.loc);mainMenu();});
+  confrontBgm=true;playBgm("confront");return;
+ }
+ if(id==="kataru"){
+  if(S.loc!=="wash"){say(["かたるさんのことは、他の人には内緒です、ごしゅ。洗面所でメモを置きましょう。"]);return;}
+  playSe("confront");confrontBgm=true;playBgm("confront");
+  say([L("narr","洗面所の鏡の前に、かたるお嬢様へのメモを置いた。"),
+   evCount()>=3?"かたるさん、年賀状を届けたのは誰ですか？":"かたるさん、もう少し調べてから聞きますね。",
+   ...nyHintLines()],
+   ()=>{confrontBgm=false;playBgm(S.loc);mainMenu();});
+  return;
+ }
+ const rebut={
+  tomoko:[L("tomoko","私が届けたですって？ 私は朝からホールで飾り付けをしてたのよ。スタッフも見てたはず。"),
+   "ちがうみたいです、ごしゅ。"],
+  wabisuke:[L("wabisuke","うちが届けるかいな。金色のペンを売ったんは事実やけど、名前は伏せるで。"),
+   "ちがうみたいです、ごしゅ。"],
+  mini:[L("mini","ﾈﾝｶﾞｼﾞｮｳﾊｼﾗﾅｲﾖ｡ｹｲﾄﾃﾞｱｿﾝﾃﾞﾀﾀﾞｹ｡"),
+   L("narr","何人も並んで首を振っている。"),"ちがうみたいです、ごしゅ。"],
+  rijicho:[L("rijicho","申し訳ありません、申し訳ありません……！ 私の管理が行き届いていませんでした……！"),
+   "理事長、謝る前に反論してください……。ちがうみたいです、ごしゅ。"],
+  maidcho:[L("maidcho","巡回・清掃予定表をご確認ください。封筒の中身は読んでいません。差出人は存じません。"),
+   "ちがうみたいです、ごしゅ……。"]
+ };
+ const rb=rebut[id].map((x,i)=>i===0?{...x,se:"wrong"}:x);
+ confrontWithMove(id,[L("narr","ごしゅは、"+NAMES[id]+"が年賀状を届けたと言った。"),...rb]);
+}
+function nyEnding(){
+ const f=F();f.truth=true;f.found=true;confrontBgm=false;playBgm("ending");
+ try{drawScene("wash");}catch(e){}
+ say([L("narr","集めた証拠を並べた。金色のペンの注文票、防犯カメラの映像、巡回・清掃予定表、スタッフの証言、かたるからのメモの返事。"),
+  "かたるさんは年賀状を書いて、いつもの場所、洗面所の鏡の前に置いただけでした。",
+  "メイド長は定期清掃で封筒を見つけて、中身を読まずに机へ置いた。理事長は直接届けようとして止められて、郵便受けへ入れ直した。",
+  "トモコはホールで飾り付け、ミニうつろは毛糸で遊んでいただけ。ワビスケは金色のペンを売っただけです。",
+  L("narr","うつろは返事の年賀状を書き、洗面所の鏡の前に置いた。"),
+  "「かたるさん、あけましておめでとうございます。今年もよろしくお願いします」……これでいいですか、ごしゅ？",
+  L("narr","うつろの銀髪が一瞬だけ金髪に変わった。メイド服のままだ。"),
+  L("kataru","ありがとうございますわ、ごしゅ様。うつろさんも、今年もよろしくお願いいたしますわ。"),
+  L("narr","金髪はすぐに銀髪へ戻った。洗面所には、うつろとごしゅだけだ。"),
+  "……かたるさん、届けてくれた人たちにも、ありがとうって伝えておきますね。",
+  L("narr","その夜、新年配信が始まった。本棚の上のごしゅぬいは羊の被り物をかぶり、王冠姿で配信を見守っている。ホールでは紙吹雪が舞った。"),
+  "ごしゅ、今年も見守っていてくださいね。",
+  L("narr","――事件解決。誰も傷つかなかった。誰も悪くなかった。",null,true)],
+  startStaffRoll);
+}
+/* ---------- スタッフロール ---------- */
+let staffRollTimer=null,staffRollFadeTimer=null,staffRollArmedAt=0,staffEndArmedAt=0,staffRollPreview=false,staffRollFading=false,staffRollEnded=false;
+function staffRollOpen(){return !$("staffOv").classList.contains("hidden");}
+function showEndScreen(){
+ $("endText").innerHTML=S&&S.ep==="newyear"
+  ?"年賀状を書いたのはかたるお嬢様、机へ運んだのはメイド長でした。<br>ごしゅぬいは羊の被り物で新年配信を見守りました。<br>このちっちゃこいミステリーはこれでおしまい、星めぐり学園は今日も平和です。"
+  :"犯人は、深夜にうつろと入れ替わっていた繰言かたるお嬢様。<br>ごしゅぬいは王冠姿で周年記念配信を見守りました。<br>このちっちゃこいミステリーはこれでおしまい、星めぐり学園は今日も平和です。";
+ $("endOv").classList.remove("hidden");
+}
+function finishStaffRoll(skipped){
+ if(!staffRollOpen()||staffRollFading)return;
+ staffRollFading=true;
+ clearTimeout(staffRollTimer);staffRollTimer=null;
+ const ov=$("staffOv");
+ /* 「おしまい」で入力を受けたら、次の画面を下に出してから
+    スタッフロールの画面を2秒のゆっくりしたフェードで切り替える。 */
+ if(staffRollPreview){
+  /* 試し表示はセーブ・進行に触れず、タイトルへ戻る */
+  started=false;
+  $("endOv").classList.add("hidden");$("loadOv").classList.add("hidden");$("creditOv").classList.add("hidden");
+  $("titleOv").classList.remove("hidden");
+  refreshTitle();playBgm("title",true,true);
+ }else showEndScreen();
+ if(skipped)ov.classList.add("fadingFast");
+ void ov.offsetHeight; /* フェード開始前の状態を確定させる */
+ ov.classList.add("fading");
+ clearTimeout(staffRollFadeTimer);
+ staffRollFadeTimer=setTimeout(()=>{
+  staffRollFadeTimer=null;staffRollFading=false;staffRollPreview=false;staffRollEnded=false;
+  const roll=$("staffRoll");roll.style.animation="none";roll.style.transform="";roll.style.visibility="";roll.style.opacity="";
+  const end=$("staffEnd");end.classList.remove("show");end.setAttribute("aria-hidden","true");
+  $("staffSkip").style.display="";
+  ov.classList.add("hidden");ov.classList.remove("fading","fadingFast");
+ },skipped?450:2000);
+}
+function showStaffEnd(){
+ if(!staffRollOpen()||staffRollFading||staffRollEnded)return;
+ staffRollEnded=true;
+ clearTimeout(staffRollTimer);staffRollTimer=null;
+ const roll=$("staffRoll");roll.style.animation="none";roll.style.opacity="0";
+ $("staffSkip").style.display="none";
+ const end=$("staffEnd");end.classList.add("show");end.setAttribute("aria-hidden","false");
+ /* 流れ終わり／スキップと同じ入力でそのまま進まないよう、少しだけ待つ */
+ staffEndArmedAt=Date.now()+600;
+}
+function skipStaffRoll(){
+ if(!staffRollOpen()||staffRollFading)return false;
+ if(staffRollEnded){
+  /* 「おしまい」は何か押すまで表示したままにする */
+  if(Date.now()<staffEndArmedAt)return false;
+  playSe("decide");finishStaffRoll(false);return true;
+ }
+ /* 最終ナレーションを送った同じタップ／キー長押しで即スキップしない */
+ if(Date.now()<staffRollArmedAt)return false;
+ playSe("decide");showStaffEnd();return true;
+}
+function startStaffRoll(preview){
+ staffRollPreview=!!preview;
+ if(staffRollPreview){
+  /* 隠し入口からの試し表示。セーブデータや進行には影響しない */
+  started=false;
+  $("titleOv").classList.add("hidden");$("loadOv").classList.add("hidden");
+  $("creditOv").classList.add("hidden");$("endOv").classList.add("hidden");
+  playBgm("ending",true);
+ }else{S.cleared=true;clearSave();}
+ const ov=$("staffOv"),roll=$("staffRoll");
+ clearTimeout(staffRollFadeTimer);staffRollFadeTimer=null;staffRollFading=false;staffRollEnded=false;
+ ov.classList.remove("hidden","fading","fadingFast");
+ const end=$("staffEnd");end.classList.remove("show");end.setAttribute("aria-hidden","true");
+ $("staffSkip").style.display="";
+ roll.style.animation="none";roll.style.transform="translateY(0)";roll.style.visibility="";roll.style.opacity="";
+ void roll.offsetHeight; /* アニメーションを最初から始めるための再計算 */
+ /* 画面の下から入り、最後の行まで画面の上へ流れ切る距離 */
+ const distance=ov.clientHeight+roll.scrollHeight;
+ roll.style.setProperty("--staffRollDistance",distance+"px");
+ /* 読みやすい速さを保ちながら、全部が画面外へ出るまで流す */
+ const duration=Math.min(50,Math.max(30,distance/55));
+ roll.style.animation="staffRollScroll "+duration+"s linear forwards";
+ staffRollArmedAt=Date.now()+700;
+ clearTimeout(staffRollTimer);
+ /* 流れ切ったら真ん中に大きく「おしまい」を出し、入力があるまで待つ */
+ staffRollTimer=setTimeout(showStaffEnd,duration*1000);
+}
+$("staffOv").addEventListener("pointerdown",e=>{e.stopPropagation();skipStaffRoll();});
+$("staffOv").addEventListener("click",e=>{e.stopPropagation();skipStaffRoll();});
+/* ---------- 結末 ---------- */
+function ending(){
+ if(S.ep==="newyear"){nyEnding();return;}
+ const f=F();f.found=true;confrontBgm=false;playBgm("ending");try{drawScene("wash");}catch(e){}
+ say([L("narr","洗濯かごのタオルの上から、ほっぺを縫い直され、小さな王冠をかぶったごしゅぬいが見つかった。"),
+  "いた……！ ごしゅぬい、いた……！",
+  "周年記念配信で、ごしゅにも王冠をかぶってほしくて……。かたるさんが縫ってくれたみたいです。",
+   L("narr","うつろの銀髪が一瞬だけ金髪に変わった。メイド服のままだ。"),
+   L("kataru","よく似合っておりますわ、ごしゅ様。"),
+   L("narr","金髪はすぐに銀髪へ戻った。"),
+   "……あれ？ わたくし、今何か言いましたか？ ……かたるさん、ですよね？ 次からはメモを残してくださいね……。",
+  L("narr","見つかった知らせを聞いて、廊下からメイド長がやって来た。"),
+  L("maidcho","うつろさん。私のお願いの仕方が適切ではありませんでした。申し訳ありません。"),
+  L("narr","メイド長は謝った直後、うつろの勤務表をその場で組み直し、配信後の休みを勝手に入れてしまった。"),
+  "えっ、あの、メイド長……？",
+  L("maidcho","お願いです。休んでください。王冠の角度も直しておきました。お茶をどうぞ。"),
+  "は、はい、メイド長……！",
+  L("narr","理事長やトモコたちも、見つかった知らせを聞いて集まってきた。"),
+  L("rijicho","私の合鍵の件は、どうか内緒にしてください……。本当にすみませんでした。"),
+  "理事長も、サプライズありがとうございました。花束、嬉しかったです。",
+  L("tomoko","じゃあ、うつろちゃん。周年記念配信を始めましょ。紙吹雪の準備はできてるわよ。"),
+  L("wabisuke","代替のぬいぐるみはリスナープレゼントやな。ええ商売や。"),
+  L("mini","ｺﾞｼｭﾇｲ､ﾐﾂｶｯﾃﾖｶｯﾀﾈ!"),
+  L("narr","周年記念配信が始まった。本棚の上のごしゅぬいは王冠姿で配信を見守っている。ホールでは紙吹雪が舞った。"),
+  "ごしゅ、今日も見守っていてくださいね。",
+  L("narr","――事件解決。誰も傷つかなかった。誰も悪くなかった。",null,true)],
+  startStaffRoll);
+}
+/* ---------- 開始 ---------- */
+function startGame(continued,ep){
+ started=true;clearTimeout(staffRollTimer);staffRollTimer=null;
+ clearTimeout(staffRollFadeTimer);staffRollFadeTimer=null;staffRollFading=false;staffRollEnded=false;
+ $("staffEnd").classList.remove("show");$("staffEnd").setAttribute("aria-hidden","true");
+ $("staffSkip").style.display="";$("staffRoll").style.visibility="";$("staffRoll").style.opacity="";
+ $("staffOv").classList.remove("fading","fadingFast");
+ $("titleOv").classList.add("hidden");$("staffOv").classList.add("hidden");$("endOv").classList.add("hidden");
+ if(!continued){S=newState(ep||selectedEp);autoBaseline=coreOf(S);}
+ if(!S.ep)S.ep="main";selectedEp=S.ep;
+ try{updateEv();}catch(e){}
+ confrontBgm=false;try{setLoc(S.loc||"room");}catch(e){}playBgm(S.loc||"room");
+ if(continued){say(["捜査のつづきです、ごしゅ。",...hintLines()]);}
+ else if(S.ep==="newyear")say([
+  L("narr","元日の朝。今夜はうつろの新年配信だ。星めぐり学園を挙げての大仕事である。"),
+  L("narr","大晦日の夜、うつろは洗面所の鏡の前にメモを置いて寝た。鏡の前は、かたるお嬢様とのメモの受け渡し場所だ。"),
+  "「かたるさん、今年もよろしくお願いします」って書いたんです。かたるさんの存在は、ごしゅとわたくしだけの秘密ですよ。",
+  L("narr","新年配信の飾り付けを確認して部屋へ戻ると、机の上に年賀状が二通あった。"),
+  "ごしゅ、大変です！ 年賀状が二通あります。一通は郵便受けに入っていた理事長からで、もう一通は差出人の名前が無いんです……！",
+  "ドアも窓も閉まってました。郵便受けにも入ってなかったのに、どうして机の上に……？",
+  "ごしゅ探偵、一緒に調べてください。コマンドで指示してくださいね。"]);
+ else say([
+  L("narr","明日はうつろの大事な周年記念配信。星めぐり学園を挙げての大仕事だ。"),
+  L("narr","配信部屋の右端、床に置いた本棚の上には、ごしゅの代表として見守ってきた「ごしゅぬい」が座っているはずだった。"),
+  "ごしゅ、大変です！ 本棚の上のごしゅぬいがいなくなってしまいました……！",
+  "部屋の鍵はかかってました。窓も閉まってました。周年記念配信にごしゅぬいがいないなんて考えられません！",
+  L("narr","慌てるうつろの銀髪が、光の加減か、一瞬だけ金色に見えた気がした。"),
+  L("kataru","……落ち着きなさい。"),
+  L("narr","気のせいかもしれない。うつろはいつも通りの様子だ。"),
+  "……あれ？ わたくし、今何か言いましたか、ごしゅ……？",
+  "ごしゅ探偵、一緒に調べてください。コマンドで指示してくださいね。"]);
+}
+function requestStart(continued,ep){
+ if(fictionOpen()||staffRollOpen())return;
+ if($("titleOv").classList.contains("hidden")&&$("staffOv").classList.contains("hidden")&&$("endOv").classList.contains("hidden"))return;
+ const useEp=ep||selectedEp;selectedEp=useEp;
+ if(continued){S=loadSave(useEp)||newState(useEp);if(!S.ep)S.ep=useEp;autoBaseline=coreOf(S);startGame(true,useEp);}
+ else startGame(false,useEp); /* 新規開始でもオートセーブとスロットは消さない */
+}
+function bindPress(el,fn){
+ el.addEventListener("pointerdown",e=>{e.stopPropagation();fn();});
+ el.addEventListener("click",e=>{e.stopPropagation();fn();});
+}
+/* ---------- ロード画面 ---------- */
+let ovSel=0;
+function ovButtons(){
+ const ov=!$("creditOv").classList.contains("hidden")?$("creditOv")
+  :!$("loadOv").classList.contains("hidden")?$("loadOv")
+  :!$("titleOv").classList.contains("hidden")?$("titleOv")
+  :!$("endOv").classList.contains("hidden")?$("endOv"):null;
+ if(!ov)return[];
+ return[...ov.querySelectorAll("button,input[type=range]")].filter(b=>!b.classList.contains("hidden")&&!b.disabled);
+}
+function paintOv(){const bs=ovButtons();if(ovSel>=bs.length)ovSel=Math.max(0,bs.length-1);
+ bs.forEach((b,i)=>{const on=i===ovSel;b.classList.toggle("sel",on);
+  const lab=b.closest?b.closest("label"):null;if(lab)lab.classList.toggle("sel",on);});}
+function ovCurrent(){return ovButtons()[ovSel]||null;}
+function isVolSlider(el){return !!el&&el.tagName==="INPUT"&&el.type==="range";}
+function adjustOvVolume(d){const el=ovCurrent();if(!isVolSlider(el))return false;
+ const cur=Number(el.value)||0,next=Math.max(0,Math.min(100,cur+d*5));
+ if(next!==cur){el.value=next;el.dispatchEvent(new Event("input",{bubbles:true}));playSe("cursor");}
+ return true;}
+function activateOv(){const b=ovCurrent();if(!b)return;
+ if(isVolSlider(b))return; /* 音量は左右で調整。決定では何も起きないので音も鳴らさない */
+ b.click();}
+function moveOv(d){const bs=ovButtons();if(bs.length<2)return;
+ ovSel=(ovSel+d+bs.length)%bs.length;paintOv();playSe("cursor");}
+function refreshTitle(){
+ const ny=selectedEp==="newyear";
+ $("epSub").textContent=ny?"新年編 ～二通目の年賀状～":"～消えたご主人様～";
+ $("epDesc").innerHTML=ny?"元日の朝、差出人のない年賀状がもう一通。<br>ごしゅ探偵と相棒うつろの捜査が始まる。"
+  :"周年記念配信の前夜、「ごしゅぬい」が消えた。<br>ごしゅ探偵と相棒うつろの捜査が始まる。";
+ $("epBtn").textContent=ny?"編を選ぶ：新年編「二通目の年賀状」":"編を選ぶ：本編「消えたご主人様」";
+ const has=hasProgress(loadSave(selectedEp));
+ $("contBtn").classList.toggle("hidden",!has);
+ ovSel=has?2:1;paintOv();
+}
+function loadEntry(e){
+ if(!e||!e.state||$("loadOv").classList.contains("hidden"))return;
+ S=JSON.parse(JSON.stringify(e.state));if(!S.ep)S.ep=selectedEp;selectedEp=S.ep;autoBaseline=coreOf(S);
+ $("loadOv").classList.add("hidden");
+ startGame(true);
+}
+function openLoad(){
+ const list=$("slotList");list.innerHTML="";
+ const ep=selectedEp,epName=ep==="newyear"?"新年編":"本編";
+ const rows=[{name:epName+"・オートセーブ",entry:loadAutoEntry(ep),del:()=>clearSave(ep)}];
+ loadSlots(ep).forEach((e,i)=>rows.push({name:epName+"・スロット"+(i+1),entry:e,
+  del:()=>{const a=loadSlots(ep);a[i]=null;storeSlots(a,ep);}}));
+ rows.forEach(r=>{
+  const row=document.createElement("div");row.className="slotRow";
+  const b=document.createElement("button");b.type="button";b.className="slotBtn";
+  const usable=!!(r.entry&&r.entry.state&&!r.entry.state.cleared);
+  b.innerHTML=r.name+'<span class="info">'+entryInfo(usable?r.entry:null)+"</span>";
+  b.disabled=!usable;
+  b.addEventListener("click",()=>loadEntry(r.entry));
+  row.appendChild(b);
+  if(usable){
+   const d=document.createElement("button");d.type="button";d.className="delBtn";d.textContent="消す";
+   d.addEventListener("click",()=>{
+    if(d.dataset.armed){r.del();refreshTitle();openLoad();}
+    else{d.dataset.armed="1";d.classList.add("armed");d.textContent="本当に消す？";}
+   });
+   row.appendChild(d);
+  }
+  list.appendChild(row);
+ });
+ $("loadOv").classList.remove("hidden");
+ ovSel=0;paintOv();
+}
+function closeLoad(){$("loadOv").classList.add("hidden");refreshTitle();}
+function openCredit(){$("creditOv").classList.remove("hidden");ovSel=0;paintOv();}
+function closeCredit(){$("creditOv").classList.add("hidden");refreshTitle();}
+$("creditBtn").addEventListener("pointerdown",e=>e.stopPropagation());
+$("creditBtn").addEventListener("click",e=>{e.stopPropagation();playSe("decide");openCredit();});
+$("creditCloseBtn").addEventListener("click",e=>{e.stopPropagation();playSe("decide");closeCredit();});
+$("creditOv").addEventListener("pointerdown",e=>e.stopPropagation());
+/* 隠し入口: タイトル文字を10回タップするとスタッフロールを試し表示する。
+   通常のタイトルタップ開始とはぶつからないよう、文字上の操作はここで止める */
+let titleLogoTaps=0,titleLogoTapAt=0;
+$("titleLogo").addEventListener("pointerdown",e=>{
+ e.stopPropagation();
+ const now=Date.now();
+ if(now-titleLogoTapAt>3000)titleLogoTaps=0;
+ titleLogoTapAt=now;titleLogoTaps++;
+ if(titleLogoTaps>=10){titleLogoTaps=0;startStaffRoll(true);}
+});
+$("titleLogo").addEventListener("click",e=>e.stopPropagation());
+$("soundPanel").addEventListener("pointerdown",e=>e.stopPropagation());
+$("soundPanel").addEventListener("click",e=>e.stopPropagation());
+$("bgmToggle").addEventListener("click",()=>{soundSet.bgmOn=!soundSet.bgmOn;saveSound();refreshSoundUI();
+ if(soundSet.bgmOn){audioUnlocked=true;currentBgmKey=null;playBgm(desiredBgm,false,desiredBgm==="title");}else stopBgm();});
+$("seToggle").addEventListener("click",()=>{soundSet.seOn=!soundSet.seOn;saveSound();refreshSoundUI();if(soundSet.seOn)playSe("decide");});
+$("bgmVol").addEventListener("input",e=>{soundSet.bgmVol=e.target.value/100;saveSound();
+ if(bgmAudio&&!bgmAudio.paused)bgmAudio.volume=bgmTargetVol();else unlockAudio();});
+$("seVol").addEventListener("input",e=>{soundSet.seVol=e.target.value/100;saveSound();});
+$("loadBtn").addEventListener("pointerdown",e=>e.stopPropagation());
+$("loadBtn").addEventListener("click",e=>{e.stopPropagation();playSe("decide");openLoad();});
+$("loadCloseBtn").addEventListener("click",()=>{playSe("decide");closeLoad();});
+bindPress($("startBtn"),()=>requestStart(false));
+bindPress($("contBtn"),()=>requestStart(true));
+bindPress($("againBtn"),()=>requestStart(false,S&&S.ep));
+let epToggleAt=0;bindPress($("epBtn"),()=>{const n=Date.now();if(n-epToggleAt<500)return;epToggleAt=n;selectedEp=selectedEp==="newyear"?"main":"newyear";playSe("decide");refreshTitle();});
+/* ボタン以外をタップしても開始できる（つづきがある時は誤って消さないようボタンのみ） */
+bindPress($("titleOv"),()=>{if($("loadOv").classList.contains("hidden")&&$("contBtn").classList.contains("hidden"))requestStart(false);});
+bindPress($("endOv"),()=>requestStart(false));
+/* ---------- 入力 ---------- */
+document.addEventListener("keydown",e=>{
+ if(fictionOpen()){if(!e.repeat){e.preventDefault();skipFiction();}return;}
+ if(e.key==="m"||e.key==="M"){soundSet.bgmOn=!soundSet.bgmOn;saveSound();refreshSoundUI();
+  if(soundSet.bgmOn){audioUnlocked=true;currentBgmKey=null;playBgm(desiredBgm,false,desiredBgm==="title");}else stopBgm();return;}
+ if(staffRollOpen()){if(!e.repeat){e.preventDefault();skipStaffRoll();}return;}
+ if(!$("creditOv").classList.contains("hidden")){
+  if(e.key==="Enter"||e.key===" "||e.key==="x"||e.key==="X"||e.key==="Escape"){e.preventDefault();closeCredit();}
+  return;}
+ if(!$("loadOv").classList.contains("hidden")){
+  if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();moveOv(1);}
+  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();moveOv(-1);}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();activateOv();}
+  else if(e.key==="x"||e.key==="X"||e.key==="Escape"){e.preventDefault();closeLoad();}
+  return;}
+ if(!$("titleOv").classList.contains("hidden")){
+  if(e.key==="ArrowDown"){e.preventDefault();moveOv(1);}
+  else if(e.key==="ArrowUp"){e.preventDefault();moveOv(-1);}
+  else if(e.key==="ArrowRight"){e.preventDefault();if(!adjustOvVolume(1))moveOv(1);}
+  else if(e.key==="ArrowLeft"){e.preventDefault();if(!adjustOvVolume(-1))moveOv(-1);}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();activateOv();}
+  return;}
+ if(!$("endOv").classList.contains("hidden")){
+  if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();requestStart(false);}return;}
+ if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();moveSel(1);}
+ else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();moveSel(-1);}
+ else if(e.key==="Enter"||e.key===" "||e.key==="z"||e.key==="Z"){
+  e.preventDefault();
+  if(typing||queue.length||$("msgNext").style.display==="block")advance();else choose();}
+ else if(e.key==="x"||e.key==="X"||e.key==="Backspace"){e.preventDefault();if(menuBack)menuBack();}
+});
+let padPrev=[],padAxisAt=0,padDirPrev="0,0";
+function padLoop(ts){
+ let gp=null;try{gp=navigator.getGamepads?[...navigator.getGamepads()].find(g=>g&&g.connected):null;}catch(e){gp=null;}
+ if(gp){
+  const b=gp.buttons.map(x=>x.pressed);
+  const press=i=>b[i]&&!padPrev[i];
+  const loadOpen=!$("loadOv").classList.contains("hidden");
+  const creditOpen=!$("creditOv").classList.contains("hidden");
+  const rollOpen=staffRollOpen();
+  const fiction=fictionOpen();
+  const titleOpen=loadOpen||creditOpen||rollOpen||!$("titleOv").classList.contains("hidden")||!$("endOv").classList.contains("hidden");
+  if(fiction){if(b.some((x,i)=>press(i))){unlockAudio();skipFiction();}}
+  else if(rollOpen&&(press(0)||press(1)||press(9))){unlockAudio();skipStaffRoll();}
+  else if(press(0)||press(9)){unlockAudio();
+   if(loadOpen||creditOpen||!$("titleOv").classList.contains("hidden")){activateOv();}
+   else if(titleOpen){requestStart(false);}
+   else if(typing||queue.length||$("msgNext").style.display==="block")advance();
+   else choose();
+  }
+  if(!fiction&&press(1)&&creditOpen)closeCredit();
+  else if(press(1)&&loadOpen)closeLoad();
+  else if(press(1)&&menuBack&&!titleOpen)menuBack();
+  const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
+  let dx=0,dy=0;
+  if(b[14]||ax<-0.6)dx=-1;else if(b[15]||ax>0.6)dx=1;
+  if(b[12]||ay<-0.6)dy=-1;else if(b[13]||ay>0.6)dy=1;
+  const dirKey=dx+","+dy;
+  if(dirKey!=="0,0"&&(dirKey!==padDirPrev||ts-padAxisAt>200)){
+   unlockAudio();
+   if(fiction){/* フィクション表示中は下のタイトル画面のカーソルを動かさない */}
+   else if(dy!==0){if(titleOpen&&!rollOpen)moveOv(dy);else if(!titleOpen)moveSel(dy);}
+   else if(dx!==0){
+    if(titleOpen&&!rollOpen){if(!adjustOvVolume(dx))moveOv(dx);}
+    else if(!titleOpen)moveSel(dx);
+   }
+   padAxisAt=ts;
+  }
+  padDirPrev=dirKey;
+  padPrev=b;
+ }
+ requestAnimationFrame(padLoop);
+}
+requestAnimationFrame(padLoop);
+/* ピンチズーム対策 */
+["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+document.addEventListener("dblclick",e=>e.preventDefault());
+/* ---------- 初期化 ---------- */
+S=newState();
+try{updateEv();}catch(e){}
+try{setLoc("room");}catch(e){}
+try{refreshTitle();}catch(e){}
+try{refreshSoundUI();}catch(e){}
+/* 起動と同時にタイトル曲の再生を試みる。自動再生が許可される環境ではそのまま鳴り、
+   iPhone Safari等の制限がある環境では拒否され、最初のタップ／キー入力で鳴り始める */
+/* 隠し入口: URLに ?staffroll を付けるとタイトルから直接スタッフロールを試し表示する */
+let staffRollPreviewRequested=false;
+try{staffRollPreviewRequested=new URLSearchParams(location.search).has("staffroll");}catch(e){}
+if(staffRollPreviewRequested){
+ fictionDone=true;$("fictionOv").classList.add("hidden");
+ try{startStaffRoll(true);}catch(e){}
+}else{
+ /* フィクション表示を3.6秒出してから、黒くフェードアウトしてタイトル画面へ。
+    タイトル曲は従来通り、PCでは開いた時点から、スマホでは最初のタップから鳴る */
+ fictionTimer=setTimeout(finishFiction,3600);
+ try{playBgm("title",true,true);}catch(e){}
+}
+$("msgName").textContent="うつろ";
+$("msgText").textContent="ごしゅ、捜査開始を押してください。";
+try{mainMenu();}catch(e){}
+</script>
+</body>
+</html>
