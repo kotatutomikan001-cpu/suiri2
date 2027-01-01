@@ -7,12 +7,12 @@
 <meta name="description" content="誰も死なない推理アドベンチャー。元日の朝、差出人のない年賀状がもう一通。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="氷室うつろ推理劇場２ ～二通目の年賀状～">
-<meta property="og:description" content="元日の朝、差出人のない年賀状がもう一通。ごしゅ探偵と相棒うつろの捜査が始まる。">
+<meta property="og:description" content="元日の朝、差出人のない年賀状がもう一通。ごしゅ探偵と相棒うつろの捜査が再び始まる。">
 <meta property="og:url" content="https://kotatutomikan001-cpu.github.io/suiri2/">
 <meta property="og:image" content="https://kotatutomikan001-cpu.github.io/suiri2/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="氷室うつろ推理劇場２ ～二通目の年賀状～">
-<meta name="twitter:description" content="元日の朝、差出人のない年賀状がもう一通。ごしゅ探偵と相棒うつろの捜査が始まる。">
+<meta name="twitter:description" content="元日の朝、差出人のない年賀状がもう一通。ごしゅ探偵と相棒うつろの捜査が再び始まる。">
 <meta name="twitter:image" content="https://kotatutomikan001-cpu.github.io/suiri2/ogp.jpg">
 <link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -165,7 +165,7 @@ if(v.bgmOn===false){a.removeAttribute("autoplay");a.pause();}}catch(e){}})();
  <div class="overlay" id="titleOv">
   <h1 id="titleLogo">氷室うつろ推理劇場２</h1>
   <div class="sub" id="epSub">～二通目の年賀状～</div>
-  <p id="epDesc">元日の朝、差出人のない年賀状がもう一通。<br>ごしゅ探偵と相棒うつろの捜査が始まる。</p>
+  <p id="epDesc">元日の朝、差出人のない年賀状がもう一通。<br>ごしゅ探偵と相棒うつろの捜査が再び始まる。</p>
   <button type="button" class="bigBtn" id="startBtn">捜査開始</button>
   <button type="button" class="bigBtn hidden" id="contBtn">つづきから（オートセーブ）</button>
   <button type="button" class="bigBtn" id="loadBtn">ロード（セーブデータ）</button>
@@ -1843,7 +1843,7 @@ function moveOv(d){const bs=ovButtons();if(bs.length<2)return;
 function refreshTitle(){
  selectedEp="newyear";
  $("epSub").textContent="～二通目の年賀状～";
- $("epDesc").innerHTML="元日の朝、差出人のない年賀状がもう一通。<br>ごしゅ探偵と相棒うつろの捜査が始まる。";
+ $("epDesc").innerHTML="元日の朝、差出人のない年賀状がもう一通。<br>ごしゅ探偵と相棒うつろの捜査が再び始まる。";
  const has=hasProgress(loadSave(selectedEp));
  $("contBtn").classList.toggle("hidden",!has);
  ovSel=has?1:0;paintOv();
