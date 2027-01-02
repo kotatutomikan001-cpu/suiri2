@@ -933,6 +933,12 @@ function confront(id,ev){const f=F();
  }else if(id==="brother"&&ev==="video"&&f.miniConfess&&f.motherConfess&&!f.brotherConfess){
   f.brotherConfess=true;
   confrontWithMove(id,[L("narr","録画ファイルを、弟うつ郎君につきつけた。"),L("brother","……ごめん、あねち。録画の設定、手伝ったのは僕。詳しくないから手探りで、なんとか非公開に設定したんだ。"),L("brother","金髪のお嬢様キャラのサプライズ企画だって聞いてさ。「うつろさんには内緒ですわ」って、\n演技だと思って面白がって約束を守ってた。"),"……そうだったんだ。ありがとう。かたるさんのことは、知られていないみたいですね、ごしゅ。"]);
+ }else if(id==="brother"&&ev==="video"&&!f.brotherConfess){
+  confrontWithMove(id,[L("narr","録画ファイルを、弟うつ郎君につきつけた。"),
+   L("brother","え、ええっと……。その、あねちの企画でしょ？ 僕はよく知らないよ、ほんとほんと。"),
+   L("narr","うつ郎君は目をそらして、ごまかしている。"),
+   "……何か隠してますね。でも、今は他の手がかりを確かめましょう、ごしゅ。",
+   ...hintLines()]);
  }else if((id==="mini"&&ev==="video"&&f.miniConfess)||(id==="mother"&&ev==="costume"&&f.motherConfess)||(id==="brother"&&ev==="video"&&f.brotherConfess)){
   const again={
    mini:[L("narr","真夜中の録画ファイルを、ミニうつろにつきつけた。"),L("mini","ｶｼﾀﾉﾊ､ﾜﾀｼ｡ﾓｳｲｯﾀﾖ｡"),"そうでしたね。ありがとう、ミニうつろ。"],
