@@ -641,7 +641,7 @@ function doQuit(){
   autoBaseline=coreOf(S);}}catch(e){}
  started=false;
  clearInterval(typeTimer);typing=false;queue=[];afterQueue=null;menuItems=[];menuBack=null;
- $("cmdList").innerHTML="";$("msgNext").style.display="none";
+ $("cmdList").innerHTML="";$("cmdTitle").textContent="コマンド";$("msgNext").style.display="none";
  $("endOv").classList.add("hidden");$("loadOv").classList.add("hidden");
  $("titleOv").classList.remove("hidden");
  confrontBgm=false;playBgm("title");
@@ -1103,7 +1103,7 @@ function startGame(continued,ep){
  if(!continued){S=newState(ep||selectedEp);autoBaseline=coreOf(S);}
  S.ep="yokodouga";selectedEp="yokodouga";
  try{updateEv();}catch(e){}
- confrontBgm=false;try{setLoc(S.loc||"room");}catch(e){}playBgm(S.loc||"room");
+ confrontBgm=false;$("cmdTitle").textContent="コマンド";$("cmdList").innerHTML="";try{setLoc(S.loc||"room");}catch(e){}playBgm(S.loc||"room");
  if(continued){say(["捜査のつづきです、ごしゅ。",...hintLines()]);}
  else say([
   L("narr","元日の朝。うつろは実家の豪邸に帰省している。今夜は、父と母が外出している隙に、\n実家の部屋から新年配信を行う予定だ。"),
