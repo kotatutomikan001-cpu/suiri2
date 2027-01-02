@@ -650,6 +650,20 @@ function doQuit(){
  confrontBgm=false;playBgm("title");
  refreshTitle();
 }
+function endToTitle(){
+ /* エンドカードの後：うつろの部屋には戻らず、フィクション注意書き→タイトル画面 */
+ started=false;nightScene=false;
+ clearInterval(typeTimer);typing=false;queue=[];afterQueue=null;menuItems=[];menuBack=null;
+ $("cmdList").innerHTML="";$("cmdTitle").textContent="コマンド";$("msgNext").style.display="none";
+ $("endOv").classList.add("hidden");$("loadOv").classList.add("hidden");$("creditOv").classList.add("hidden");
+ $("titleOv").classList.remove("hidden");
+ confrontBgm=false;playBgm("title");
+ refreshTitle();
+ fictionDone=false;fictionFading=false;
+ const ov=$("fictionOv");ov.classList.remove("hidden","fading");
+ const t=$("fictionText");t.style.animation="none";void t.offsetHeight;t.style.animation="";
+ clearTimeout(fictionTimer);fictionTimer=setTimeout(finishFiction,3600);
+}
 /* ---------- 背景ドット絵 ---------- */
 const cv=$("bg");let ctx=null;try{ctx=cv.getContext("2d");}catch(e){ctx=null;}
 function R(x,y,w,h,c){if(!ctx)return;ctx.fillStyle=c;ctx.fillRect(x|0,y|0,w|0,h|0);}
@@ -1349,10 +1363,10 @@ $("loadBtn").addEventListener("click",e=>{e.stopPropagation();playSe("decide");o
 $("loadCloseBtn").addEventListener("click",()=>{playSe("decide");closeLoad();});
 bindPress($("startBtn"),()=>requestStart(false));
 bindPress($("contBtn"),()=>requestStart(true));
-bindPress($("againBtn"),()=>requestStart(false,S&&S.ep));
+bindPress($("againBtn"),()=>endToTitle());
 /* ボタン以外をタップしても開始できる（つづきがある時は誤って消さないようボタンのみ） */
 bindPress($("titleOv"),()=>{if($("loadOv").classList.contains("hidden")&&$("contBtn").classList.contains("hidden"))requestStart(false);});
-bindPress($("endOv"),()=>requestStart(false));
+bindPress($("endOv"),()=>endToTitle());
 /* ---------- 入力 ---------- */
 document.addEventListener("keydown",e=>{
  if(fictionOpen()){if(!e.repeat){e.preventDefault();skipFiction();}return;}
@@ -1376,7 +1390,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();activateOv();}
   return;}
  if(!$("endOv").classList.contains("hidden")){
-  if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();requestStart(false);}return;}
+  if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();endToTitle();}return;}
  if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();moveSel(1);}
  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();moveSel(-1);}
  else if(e.key==="Enter"||e.key===" "||e.key==="z"||e.key==="Z"){
@@ -1399,7 +1413,7 @@ function padLoop(ts){
   else if(rollOpen&&(press(0)||press(1)||press(9))){unlockAudio();skipStaffRoll();}
   else if(press(0)||press(9)){unlockAudio();
    if(loadOpen||creditOpen||!$("titleOv").classList.contains("hidden")){activateOv();}
-   else if(titleOpen){requestStart(false);}
+   else if(titleOpen){endToTitle();}
    else if(typing||queue.length||$("msgNext").style.display==="block")advance();
    else choose();
   }
