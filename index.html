@@ -406,7 +406,7 @@ function gainEv(k){if(!S.ev[k]){S.ev[k]=true;updateEv();playSe("evidence");}}
 function updateEv(){const n=evCount();$("evDisp").textContent=n?"証拠 "+"●".repeat(n):"証拠";}
 /* ---------- 会話 ---------- */
 const NAMES={utsuro:"うつろ",kataru:"繰言かたる",mini:"ミニうつろ",mother:"うつろ母",brother:"弟うつ郎君",narr:"",goshu:"ごしゅ"};
-const COLORS={utsuro:"#ffe66d",kataru:"#f0c8ff",mini:"#ffd9a0",mother:"#ffb3d9",brother:"#9fe8a8",narr:"#aab",goshu:"#b6ff9f"};
+const COLORS={utsuro:"#ffe66d",kataru:"#f0c8ff",mini:"#ffd9a0",mother:"#ffb3d9",brother:"#8fd8ff",narr:"#aab",goshu:"#b6ff9f"};
 let queue=[],afterQueue=null,typing=false,typeTimer=null,curText="",msgMeasure=null;
 function L(who,text,name,slow){return{who,text,name,slow:!!slow}}
 /* かたるお嬢様の存在は、うつろとごしゅだけが知っている。 */
