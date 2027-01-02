@@ -26,8 +26,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit}
 html,body{margin:0;padding:0;background:#05070f;color:#fff;font-family:"DotGothic16","Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overscroll-behavior:none}
-body{min-height:100dvh;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#wrap{position:relative;width:min(980px,100vw);height:min(650px,100dvh);padding:8px}
+body{height:100svh;overflow:hidden;display:flex;align-items:stretch;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wrap{position:relative;width:min(980px,100vw);height:min(650px,100svh);margin:auto;padding:8px}
 #screen{height:100%;border:4px double #fff;padding:12px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1.5fr 1fr;gap:12px;background:#000}
 #visual{position:relative;border:3px solid #fff;background:#111;overflow:hidden;min-height:0}
 #bg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -102,7 +102,7 @@ button.cmd:active{background:#1d4a9e}
  #cmdHead{font-size:12px}
 }
 @media (max-height:500px) and (orientation:landscape){
- #wrap{padding:4px;height:100dvh}
+ #wrap{padding:4px;height:100svh;width:100vw}
  #screen{gap:8px;padding:8px}
  /* コマンド8つを2列にして、スクロールなしで全部見えるようにする */
  #cmdList{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;align-content:start}
@@ -197,17 +197,17 @@ if(v.bgmOn===false){a.removeAttribute("autoplay");a.pause();}}catch(e){}})();
    グラフィッカー　ミニうつろ<br>
    メインプログラマー　ミニうつろ<br>
    <b>使用曲</b><br>
-   タイトル「ピアノ09 -春の気配-」／森田交一（魔王魂）<br>
-   うつろの部屋「ピアノ10 -ナニゲナイニチジョウ-」／森田交一（魔王魂）<br>
-   廊下「ピアノ02 -星は語る-」／森田交一（魔王魂）<br>
-   居間「ピアノ19 -さよならは告げないままで-」／森田交一（魔王魂）<br>
-   書斎「ピアノ34 -静寂の世界へ-」／森田交一（魔王魂）<br>
+   タイトル「Seeking Crystal」／ノザワ音楽工房<br>
+   うつろの部屋「Life Goes On」／ノザワ音楽工房<br>
+   廊下「Midnight Guitar」／ノザワ音楽工房<br>
+   居間「Royal Castle」／ノザワ音楽工房<br>
+   書斎「A Moment Of Peace」／ノザワ音楽工房<br>
    台所「Tiny Friends」／ノザワ音楽工房<br>
-   庭「民族32 -初詣-」／森田交一（魔王魂）<br>
-   洗面所「ピアノ01 -湖に浮かぶ月-」／森田交一（魔王魂）<br>
-   つきつけ「ピアノ36 -宿命のシナリオ-」／森田交一（魔王魂）<br>
-   エンディング（公開する）「ピアノ31 -To tomorrow-」／森田交一（魔王魂）<br>
-   エンディング（公開しない）「ピアノ14 -また会える日まで-」／森田交一（魔王魂）<br>
+   庭「Now Is The Time To Go」／ノザワ音楽工房<br>
+   洗面所「Gentle Village」／ノザワ音楽工房<br>
+   つきつけ「Battle With Leaders」／ノザワ音楽工房<br>
+   エンディング（公開する）「Journey’s End」／ノザワ音楽工房<br>
+   エンディング（公開しない）「Past And Future」／ノザワ音楽工房<br>
    効果音：効果音ラボ<br>
    <b>スペシャルサンクス</b><br>
    星めぐり学園
@@ -234,17 +234,17 @@ if(v.bgmOn===false){a.removeAttribute("autoplay");a.pause();}}catch(e){}})();
    <p>グラフィッカー　ミニうつろ</p>
    <p>メインプログラマー　ミニうつろ</p>
    <h2>使用曲</h2>
-   <p>タイトル「ピアノ09 -春の気配-」／森田交一（魔王魂）</p>
-<p>   うつろの部屋「ピアノ10 -ナニゲナイニチジョウ-」／森田交一（魔王魂）</p>
-<p>   廊下「ピアノ02 -星は語る-」／森田交一（魔王魂）</p>
-<p>   居間「ピアノ19 -さよならは告げないままで-」／森田交一（魔王魂）</p>
-<p>   書斎「ピアノ34 -静寂の世界へ-」／森田交一（魔王魂）</p>
+   <p>タイトル「Seeking Crystal」／ノザワ音楽工房</p>
+<p>   うつろの部屋「Life Goes On」／ノザワ音楽工房</p>
+<p>   廊下「Midnight Guitar」／ノザワ音楽工房</p>
+<p>   居間「Royal Castle」／ノザワ音楽工房</p>
+<p>   書斎「A Moment Of Peace」／ノザワ音楽工房</p>
 <p>   台所「Tiny Friends」／ノザワ音楽工房</p>
-<p>   庭「民族32 -初詣-」／森田交一（魔王魂）</p>
-<p>   洗面所「ピアノ01 -湖に浮かぶ月-」／森田交一（魔王魂）</p>
-<p>   つきつけ「ピアノ36 -宿命のシナリオ-」／森田交一（魔王魂）</p>
-<p>   エンディング（公開する）「ピアノ31 -To tomorrow-」／森田交一（魔王魂）</p>
-<p>   エンディング（公開しない）「ピアノ14 -また会える日まで-」／森田交一（魔王魂）</p>
+<p>   庭「Now Is The Time To Go」／ノザワ音楽工房</p>
+<p>   洗面所「Gentle Village」／ノザワ音楽工房</p>
+<p>   つきつけ「Battle With Leaders」／ノザワ音楽工房</p>
+<p>   エンディング（公開する）「Journey’s End」／ノザワ音楽工房</p>
+<p>   エンディング（公開しない）「Past And Future」／ノザワ音楽工房</p>
    <h2>効果音</h2>
    <p>効果音：効果音ラボ</p>
    <h2>スペシャルサンクス</h2>
@@ -740,7 +740,7 @@ function drawRoom(){
 }
 function drawScene(loc){
  if(!ctx)return;ctx.clearRect(0,0,480,320);
- if(loc==="room"){sceneBase("#e3c6cf","#8a6a48");win(330,36,110,110);R(40,180,220,18,"#fff");R(40,198,220,44,"#f2d8e8");R(52,158,70,26,"#fff");frogPlush(150,140,2,true,true,true);door(280,66,74,166,"#7a4a2e");R(60,70,90,60,"#fdf6dd");R(70,82,70,6,"#f2a7c3");R(70,96,50,6,"#9ab4c9");return;}
+ if(loc==="room"){sceneBase("#e3c6cf","#8a6a48");win(372,36,92,100);R(40,180,220,18,"#fff");R(40,198,220,44,"#f2d8e8");R(52,158,70,26,"#fff");frogPlush(150,140,2,true,true,true);door(276,66,74,166,"#7a4a2e");R(60,70,90,60,"#fdf6dd");R(70,82,70,6,"#f2a7c3");R(70,96,50,6,"#9ab4c9");return;}
  if(loc==="corridor"){sceneBase("#d9c9a8","#8a6a48");win(350,36,100,104);door(40,66,80,166,"#7a4a2e");door(150,66,80,166,"#7a4a2e");R(258,60,70,90,"#fdf6dd");R(268,72,50,34,"#a8d8f0");R(276,112,34,24,"#f2a7c3");R(258,168,70,64,"#6e4a28");R(266,176,20,40,"#f0d060");R(292,176,30,40,"#3c4a72");return;}
  if(loc==="living"){sceneBase("#e8dcc0","#8a6a48");win(36,30,110,110);for(let i=0;i<8;i++)R(180+i*34,40+((i%2)*10),18,12,["#c94f4f","#e0b84f","#57b06a","#9fd8ff"][i%4]);R(150,150,240,16,"#222");R(170,166,200,60,"#2c2c34");R(186,176,168,18,"#fff");for(let i=0;i<14;i++)R(192+i*12,176,3,18,"#222");R(390,120,70,34,"#fff8e8");R(398,128,54,4,"#333");R(398,138,40,4,"#333");R(40,200,110,36,"#8e5a72");return;}
  if(loc==="study"){sceneBase("#c8b898","#6e5236");shelf(30,96,150,2);R(220,190,220,16,"#5e3f22");R(250,110,150,84,"#16233c");R(258,118,134,68,"#274a72");R(272,132,60,8,"#ffe66d");R(272,148,90,6,"#9fd8ff");R(360,158,16,16,"#c94f4f");win(400,30,64,84);return;}
@@ -807,11 +807,14 @@ function askMenu(){
 }
 function ask(id){const f=F();
  if(id==="brother"){
-  if(!S.ev.testimony){gainEv("testimony");say([L("brother","あねち、あけましておめでとう。昨夜、真夜中に居間からピアノの音が聞こえたよ。廊下で金髪のあねちも見た。衣装合わせだと思ったけど。"),L("brother","深夜に外から入った人はいないよ。……そういえば金髪のあねち、昔の話になると合わせられなかったな。演技に集中してるんだと思ってた。"),"ありがとう。……ねえ、録画のこと、何か知らない？",L("brother","し、知らない知らない。あねちの配信の企画でしょ？"),L("narr","証拠「弟うつ郎君の証言」を手帳に記録した。")]);}
+  if(!S.ev.testimony){gainEv("testimony");say([L("brother","あねち、あけましておめでとう。昨夜、真夜中に居間からピアノの音が聞こえたよ。廊下で金髪のあねちも見た。衣装合わせだと思ったけど。"),L("brother","深夜に外から入った人はいないよ。……そういえば金髪のあねち、昔の話になると合わせられなかったな。演技に集中してるんだと思ってた。"),S.ev.video?"ありがとう。……ねえ、録画のこと、何か知らない？":"ありがとう。……ねえ、昨夜のこと、何か知らない？",S.ev.video?L("brother","し、知らない知らない。あねちの配信の企画でしょ？"):L("brother","し、知らない知らない。"),L("narr","証拠「弟うつ郎君の証言」を手帳に記録した。")]);}
   else say([L("brother","あねち、ごしゅを連れて帰ってくるなんてね。お母さん、喜んでたよ。"),"もう、からかわないで。"]);
  }else if(id==="mother"){
-  say([L("narr","ごしゅはまだ部屋にいる。うつろと母だけだ。"),"お母さん、あけましておめでとう。",L("mother","うつろちゃんも、あけましておめでとう。"),L("narr","そこへ、ごしゅがやって来た。"),L("mother","ごしゅさんも、ゆっくりしていってね。うちの娘がねぇ……ふふ。"),"お母様、からかわないでください……。",L("mother","あら、ごしゅさんの前だと「お母様」なのね。"),"……お母様！",L("narr","お母様は、うつろの顔をじっと見て、小さくうなずいた。"),L("mother","……やっぱり…"),"え？ お母様、今何て……？",L("mother","なんでもないわよ。"),L("mother","衣装のことなら、親戚へ送る新年の挨拶動画のために用意したのよ。飾り付けも私がしたの。")]);
-  if(false)say([L("mother","うつろちゃん、あけましておめでとう。ごしゅさんも、ゆっくりしていってね。うちの娘がねぇ……ふふ。"),"お母様、からかわないでください……。",L("narr","お母様は、うつろの顔をじっと見て、小さくうなずいた。"),L("mother","……やっぱり…"),"え？ お母様、今何て……？",L("mother","なんでもないわよ。"),L("mother","衣装のことなら、親戚へ送る新年の挨拶動画のために用意したのよ。飾り付けも私がしたの。")]);
+  if(!f.motherTalked){f.motherTalked=true;
+   const lines=[L("narr","ごしゅはまだ部屋にいる。うつろと母だけだ。"),"お母さん、あけましておめでとう。",L("mother","うつろちゃんも、あけましておめでとう。"),L("narr","そこへ、ごしゅがやって来た。"),L("mother","ごしゅさんも、ゆっくりしていってね。うちの娘がねぇ……ふふ。"),"お母様、からかわないでください……。",L("mother","あら、ごしゅさんの前だと「お母様」なのね。"),"……お母様！",L("narr","お母様は、うつろの顔をじっと見て、小さくうなずいた。"),L("mother","……やっぱり…"),"え？ お母様、今何て……？",L("mother","なんでもないわよ。")];
+   if(S.ev.costume)lines.push(L("mother","衣装のことなら、親戚へ送る新年の挨拶動画のために用意したのよ。飾り付けも私がしたの。"));
+   say(lines);
+  }else say([L("mother","うつろちゃん、お雑煮、温かいうちに食べてね。ごしゅさんもどうぞ。"),"ありがとうございます、お母様。"]);
  }else if(id==="mini"){
   say([L("mini","ｱｹﾏｼﾃｵﾒﾃﾞﾄｳ｡ﾋﾂｼﾞﾉｶﾌﾞﾘﾓﾉﾉｹｲﾄ､ｱｿﾝﾃﾞﾀﾉ｡"),"昨夜のこと、何か知らない？",L("mini","ｼﾗﾅｲ｡")]);
  }
