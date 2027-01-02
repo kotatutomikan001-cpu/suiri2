@@ -931,10 +931,11 @@ function confront(id,ev){const f=F();
    brother:[L("narr","録画ファイルを、弟うつ郎君につきつけた。"),L("brother","録画の設定、手伝ったのは僕だってば、あねち。"),"そうでしたね。ありがとう。"]}[id];
   confrontWithMove(id,again);
  }else{
-  const rebut={brother:L("brother","あねち、それは違うよ。僕はピアノの音を聞いただけだって。"),
-   mother:L("mother","うつろちゃん、それは違うと思うわよ。"),
+  const rebut={brother:!S.ev.testimony?L("brother","え？ なにそれ、あねち。……あけましておめでとう、じゃないの？"):L("brother","あねち、それは違うよ。僕は関係ないって。"),
+   mother:!f.motherTalked?L("mother","うつろちゃん、あけましておめでとう。……それはなあに？"):L("mother","うつろちゃん、それは違うと思うわよ。"),
    mini:L("mini","ｼﾗﾅｲ｡ﾁｶﾞｳﾖ｡")}[id];
-  const hint=(id==="brother"&&ev==="video"&&!f.miniConfess)?["ミニうつろに、録画ファイルをつきつけてみましょう、ごしゅ。"]
+  const hint=(id==="brother"&&!S.ev.testimony)?["まず弟うつ郎君に、話を聞いてみましょう、ごしゅ。"]
+   :(id==="brother"&&ev==="video"&&!f.miniConfess)?["ミニうつろに、録画ファイルをつきつけてみましょう、ごしゅ。"]
    :(id==="brother"&&ev==="video"&&!f.motherConfess)?["お母様に、衣装とメイク道具をつきつけてみましょう、ごしゅ。"]
    :hintLines();
   const lines=[L("narr",EV_NAMES[ev]+"を、"+CONFRONT_NAMES[id]+"につきつけた。"),{...rebut,se:"wrong"},"ちがうみたいです、ごしゅ。",...hint];
