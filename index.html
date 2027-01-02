@@ -759,7 +759,7 @@ function drawRoom(){
 }
 function drawScene(loc){
  if(!ctx)return;ctx.clearRect(0,0,480,320);
- if(loc==="room"){sceneBase("#e3c6cf","#8a6a48");win(372,36,92,100);R(40,180,220,18,"#fff");R(40,198,220,44,"#f2d8e8");R(52,158,70,26,"#fff");frogPlush(150,140,2,true,true,true);door(276,66,74,166,"#7a4a2e");R(60,70,90,60,"#fdf6dd");R(70,82,70,6,"#f2a7c3");R(70,96,50,6,"#9ab4c9");return;}
+ if(loc==="room"){sceneBase(nightScene?"#b08f9c":"#e3c6cf","#8a6a48");if(nightScene)winNight(372,36,92,100);else win(372,36,92,100);R(40,180,220,18,"#fff");R(40,198,220,44,"#f2d8e8");R(52,158,70,26,"#fff");frogPlush(150,140,2,true,true,true);door(276,66,74,166,"#7a4a2e");R(60,70,90,60,"#fdf6dd");R(70,82,70,6,"#f2a7c3");R(70,96,50,6,"#9ab4c9");return;}
  if(loc==="corridor"){sceneBase(nightScene?"#a89878":"#d9c9a8","#8a6a48");if(nightScene)winNight(350,36,100,104);else win(350,36,100,104);door(40,66,80,166,"#7a4a2e");door(150,66,80,166,"#7a4a2e");R(258,60,70,90,"#fdf6dd");R(268,72,50,34,"#a8d8f0");R(276,112,34,24,"#f2a7c3");R(258,168,70,64,"#6e4a28");R(266,176,20,40,"#f0d060");R(292,176,30,40,"#3c4a72");return;}
  if(loc==="living"){sceneBase("#e8dcc0","#8a6a48");win(36,30,110,110);for(let i=0;i<8;i++)R(180+i*34,40+((i%2)*10),18,12,["#c94f4f","#e0b84f","#57b06a","#9fd8ff"][i%4]);R(150,150,240,16,"#222");R(170,166,200,60,"#2c2c34");R(186,176,168,18,"#fff");for(let i=0;i<14;i++)R(192+i*12,176,3,18,"#222");R(390,120,70,34,"#fff8e8");R(398,128,54,4,"#333");R(398,138,40,4,"#333");R(40,200,110,36,"#8e5a72");return;}
  if(loc==="study"){sceneBase("#c8b898","#6e5236");shelf(30,96,150,2);R(220,190,220,16,"#5e3f22");R(250,110,150,84,"#16233c");R(258,118,134,68,"#274a72");R(272,132,60,8,"#ffe66d");R(272,148,90,6,"#9fd8ff");R(360,158,16,16,"#c94f4f");win(400,30,64,84);return;}
@@ -1124,7 +1124,7 @@ function ending(publish){const f=F();f.ending=publish?"publish":"keep";
   L("narr","その夜、父と母が外出している隙に、\n実家の部屋から新年配信が始まった。"),
   "皆さん、あけましておめでとうございます！ \n今日は特別に、大切な人から預かった歌を歌いますね。",
   L("narr","横動画は公開されなかった。うつろは録画の歌を、自分の声でもう一度歌った。"),
-  L("narr","翌朝、鏡の前にメモがあった。「声が届いて、嬉しかったですわ。ありがとうございます」"),
+  L("narr","その夜遅く、鏡の前にメモがあった。「声が届いて、嬉しかったですわ。ありがとうございます」"),
   "かたるさん……。ごしゅ、あの動画は、わたくしたちだけの宝物ですね。",
   L("narr","配信の後、真夜中の廊下。かたるが、うつろ母と出会った。"),
   L("mother","あら、昨夜の子ね。……最初に見た時から、\nうつろちゃんとは違うって気付いていたのよ。"),
@@ -1141,8 +1141,8 @@ function ending(publish){const f=F();f.ending=publish?"publish":"keep";
  S.cleared=true;clearSave();
  const moveBg=loc=>{S.loc=loc;$("locName").textContent=locName(loc,S.ep);try{drawScene(loc);}catch(e){}};
  const cut=lines.findIndex(l=>l&&l.text&&l.text.includes("真夜中の廊下"));
- moveBg("room");
- say(lines.slice(0,cut),()=>{nightScene=true;moveBg("corridor");say(lines.slice(cut),startStaffRoll);});
+ nightScene=true;moveBg("room");
+ say(lines.slice(0,cut),()=>{moveBg("corridor");say(lines.slice(cut),startStaffRoll);});
 }
 
 /* ---------- スタッフロール ---------- */
