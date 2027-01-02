@@ -584,6 +584,7 @@ function paintSel(){[...$("cmdList").children].forEach((b,i)=>b.classList.toggle
 function choose(){const it=menuItems[menuSel];if(it&&it.fn){if(!/犯人だと言う/.test(it.label))playSe("decide");it.fn();}}
 function moveSel(d){if(menuItems.length<2)return;menuSel=(menuSel+d+menuItems.length)%menuItems.length;paintSel();playSe("cursor");}
 function mainMenu(){
+ if(S&&S.flags&&S.flags.soloPart){soloMenu();return;}
  renderMenu("コマンド",[
   {label:"しらべろ",fn:examineMenu},{label:"きけ",fn:askMenu},
   {label:"いどうしろ",fn:moveMenu},{label:"とれ",fn:takeMenu},
@@ -610,7 +611,8 @@ function doSaveSlot(i){
  const slots=loadSlots();
  slots[i]={state:JSON.parse(JSON.stringify(S)),savedAt:Date.now()};
  storeSlots(slots);
- say(["スロット"+(i+1)+"に記録しました、ごしゅ。これでいつでもここから再開できます。"]);
+ if(S.flags&&S.flags.soloPart)say([L("narr","捜査手帳に記録した。\nこれでいつでもここから再開できる。")]);
+ else say(["スロット"+(i+1)+"に記録しました、ごしゅ。これでいつでもここから再開できます。"]);
 }
 function deleteMenu(){
  const slots=loadSlots();
@@ -627,8 +629,9 @@ function quitMenu(){
  renderMenu("そうさやめますか？",[
   {label:"はい、タイトルに戻る",fn:doQuit},
   {label:"いいえ",fn:mainMenu}],mainMenu);
- $("msgName").textContent="うつろ";$("msgName").style.color=COLORS.utsuro;
- $("msgText").textContent=formatMsgText("捜査をやめてタイトルに戻りますか、ごしゅ？\n"+((hasProgress(S)||hasProgress(loadSave(S.ep)))
+ const solo=!!(S.flags&&S.flags.soloPart);
+ $("msgName").textContent=solo?"":"うつろ";$("msgName").style.color=solo?"#aab":COLORS.utsuro;
+ $("msgText").textContent=formatMsgText((solo?"タイトルに戻りますか？":"捜査をやめてタイトルに戻りますか、ごしゅ？")+"\n"+((hasProgress(S)||hasProgress(loadSave(S.ep)))
   ?"オートセーブは残るので、「つづきから」で再開できます。"
   :"まだ捜査の記録はありません。"));
  $("msgNext").style.display="none";
@@ -971,9 +974,105 @@ function truthScene(){const f=F();f.truth=true;confrontBgm=false;playBgm("wash")
   L("kataru","横動画をリスナーの皆様へ流すかどうかは、\nうつろさんに決めていただきたかったのですわ。では、入れ替わりますわね。"),
   L("narr","金髪が銀髪へ戻った。"),
   "……かたるさん。ありがとうございます。ごしゅ、今夜の新年配信で、\nあの横動画をどうするか決めましょう。"],
-  endingChoice);
+  startSoloPart);
  save();
 }
+/* ---------- ごしゅ一人パート（真相の後、うつろが配信準備中） ---------- */
+const SOLO_LOCS=["room","corridor","living","kitchen","garden"];
+const SOLO_ARRIVE={
+ room:"うつろの部屋だ。中ではうつろが\n新年配信の準備をしている。\nベッドではごしゅぬいが、\n羊の被り物をかぶって座っている。",
+ corridor:"廊下だ。家族写真が飾ってある。",
+ living:"居間だ。弟うつ郎君がいる。\nピアノの蓋は、もう閉まっている。",
+ kitchen:"台所だ。お母様がいる。\nお雑煮のいい匂いがする。",
+ garden:"庭だ。雪が積もっている。\nミニうつろがいる。"};
+function startSoloPart(){const f=F();f.soloPart=true;save();
+ say([L("narr","その後、うつろは今夜の新年配信の準備のため、\n自分の部屋へ戻った。"),
+  "ごしゅ、わたくしは部屋で配信の準備をしますね。\n少し時間がかかりますから、\n家の中を回ってきてください。",
+  "弟もお母様もミニうつろも、\nきっとごしゅと話したいと思いますよ。",
+  L("narr","ごしゅは一人で、実家を回ることにした。")],
+  ()=>{setLoc("corridor");
+   say([L("narr","廊下に出た。居間には弟うつ郎君、\n台所にはお母様、庭にはミニうつろがいるはずだ。")]);});
+}
+function soloMenu(){
+ const items=[];
+ if(S.loc==="room")items.push({label:"うつろの所へ戻る",fn:soloReturn});
+ else if(S.loc==="living")items.push({label:"はなす",fn:()=>soloTalk("brother")});
+ else if(S.loc==="kitchen")items.push({label:"はなす",fn:()=>soloTalk("mother")});
+ else if(S.loc==="garden")items.push({label:"はなす",fn:()=>soloTalk("mini")});
+ items.push({label:"いどう",fn:soloMoveMenu});
+ items.push({label:"セーブ",fn:saveMenu});
+ items.push({label:"タイトルにもどる",fn:quitMenu});
+ renderMenu("コマンド",items);
+}
+function soloMoveMenu(){
+ subMenu("いどう",SOLO_LOCS.filter(l=>l!==S.loc).map(l=>({label:LOCS[l].name,fn:()=>{
+  setLoc(l);say([L("narr",SOLO_ARRIVE[l])]);
+ }})));
+}
+function soloTalk(id){const f=F();
+ const key={brother:"soloBrother",mother:"soloMother",mini:"soloMini"}[id];
+ const first=!f[key];f[key]=true;
+ let lines;
+ if(id==="brother"){
+  lines=first?[
+   L("brother","あ、ごしゅさん。一人？\nあねちは今夜の配信の準備かな。"),
+   L("goshu","うん。うつ郎君、昨夜の録画のこと、\n手伝ってくれてありがとう。"),
+   L("brother","いやいや……。正直、さっきあねちに\n聞かれた時は、すごく後ろめたかったよ。"),
+   L("brother","でもね、「うつろさんには内緒ですわ」って、\n金髪のあねちに真剣に頼まれたんだ。\n約束は守らなきゃって思ってさ。"),
+   L("brother","あねちの企画だと思ってたから、\nサプライズが成功するかどうか、\n僕までドキドキしてたんだよ。"),
+   L("goshu","うつろ、すごく喜んでたよ。"),
+   L("brother","そっか。……よかった。\n約束を守って、正解だったんだね。"),
+   L("brother","あ、お母さんには配信のこと、\n内緒のままでお願いね、ごしゅさん。\n親戚への挨拶動画だと思ってるから。"),
+   L("goshu","分かった。内緒にしておくよ。"),
+   L("brother","ありがとう。あねちのこと、\nこれからもよろしくね、ごしゅさん。")]
+  :[L("brother","ごしゅさん、あねちの配信、\n今夜も楽しみにしてるよ。"),
+    L("goshu","ありがとう。うつろにも伝えておくね。")];
+ }else if(id==="mother"){
+  lines=first?[
+   L("mother","あら、ごしゅさん。一人でどうしたの？\nうつろちゃんは部屋かしら。"),
+   L("goshu","はい。少し家の中を回らせてもらってます。\nお雑煮、いい匂いですね。"),
+   L("mother","ふふ、ありがとう。\nうつろちゃんを連れて帰ってくれて、\n本当に嬉しいのよ。"),
+   L("mother","あの子、ごしゅさんの話になると、\nすぐ顔がほころぶの。\n離れて暮らしてても、安心だわ。"),
+   L("goshu","……ありがとうございます、お母様。"),
+   L("mother","あら、照れてる？ ふふ。\nうつろちゃんのこと、よろしくね。"),
+   L("mother","そうそう、昨夜の歌、\n台所まで聞こえたのよ。"),
+   L("mother","うつろちゃんの声なのに、\nいつもと少し違う気がしてね。\n……でも、とてもいい歌だったわ。"),
+   L("narr","お母様は穏やかに笑っている。\nごしゅは、ふと何かに気付いた気がした。\n……いや、気のせいだろう。"),
+   L("mother","今夜は私たち外出するけど、\nうつろちゃんをよろしくね、ごしゅさん。"),
+   L("goshu","はい。任せてください。")]
+  :[L("mother","ごしゅさん、お雑煮のおかわり、\nいつでも言ってね。"),
+    L("goshu","ありがとうございます、お母様。")];
+ }else{
+  lines=first?[
+   L("mini","ｺﾞｼｭ､ﾋﾄﾘﾅﾉ?"),
+   L("goshu","うん。うつろは部屋で準備中だよ。\nミニうつろ、羊の被り物、\n貸してくれてありがとう。"),
+   L("mini","ｷﾝﾊﾟﾂﾆﾅｯﾀｳﾂﾛｶﾞ､\nﾀｲｾﾂﾅﾋﾄﾆｷｲﾃﾎｼｲｳﾀｶﾞｱﾙｯﾃ｡"),
+   L("mini","ｱﾀﾏｶﾞｻﾑｲﾄｺｴｶﾞﾌﾙｴﾙｶﾗ､\nｶﾌﾞﾘﾓﾉｶｼﾃｯﾃ｡"),
+   L("mini","ﾜﾀｼﾉｶﾌﾞﾘﾓﾉ､ｱｯﾀｶｲﾉ｡\nｼｯﾃﾙｶﾗ､ｶｼﾀﾉ｡"),
+   L("goshu","そうだったんだ。\nおかげで、いい歌が届いたよ。"),
+   L("mini","ｿﾚﾊﾖｶｯﾀ｡\nｺﾞｼｭﾇｲﾆﾓ､ｶﾌﾞｾﾃｱｹﾞﾃﾈ｡"),
+   L("goshu","うん。今もベッドでかぶってるよ。"),
+   L("mini","ﾌﾌ｡ｱｯﾀｶｲﾈ｡")]
+  :[L("mini","ｺﾞｼｭ､ﾕｷ､ﾂﾒﾀｲﾈ｡"),
+    L("goshu","うん。風邪を引かないようにね。")];
+ }
+ if(first&&f.soloBrother&&f.soloMother&&f.soloMini&&!f.soloAll){
+  f.soloAll=true;
+  lines.push(L("narr","弟も、お母様も、ミニうつろも、\nそれぞれの形で、昨夜の歌を支えていた。"));
+  lines.push(L("narr","ごしゅは、うつろの部屋の方を見た。\nそろそろ、準備が終わる頃だろう。"));
+ }
+ say(lines);save();
+}
+function soloReturn(){const f=F();
+ const all=f.soloBrother&&f.soloMother&&f.soloMini;
+ f.soloPart=false;f.soloDone=true;save();
+ const lines=[L("narr","ごしゅがうつろの部屋へ戻ると、\nうつろは配信の準備を終えたところだった。")];
+ if(all)lines.push("ごしゅ、みんなと話してきましたか？\nなんだか、いい顔をしてますね。");
+ else lines.push("ごしゅ、お待たせしました。\n配信の準備、できましたよ。");
+ lines.push("さあ、今夜の新年配信です。\nあの横動画をどうするか、\n一緒に決めましょう、ごしゅ。");
+ say(lines,endingChoice);
+}
+
 function endingChoice(){
  renderMenu("今夜の新年配信で、横動画をどうしますか？",[
   {label:"公開する（サプライズ映像として流す）",fn:()=>ending(true)},
@@ -1114,7 +1213,13 @@ function startGame(continued,ep){
  S.ep="yokodouga";selectedEp="yokodouga";
  try{updateEv();}catch(e){}
  confrontBgm=false;$("cmdTitle").textContent="コマンド";$("cmdList").innerHTML="";try{setLoc(S.loc||"room");}catch(e){}playBgm(S.loc||"room");
- if(continued){say(["捜査のつづきです、ごしゅ。",...hintLines()]);}
+ if(continued){const f=S.flags||{};
+  if(f.soloPart){if(!SOLO_LOCS.includes(S.loc))setLoc("corridor");
+   say([L("narr","ごしゅは一人で実家を回っている。\nうつろは部屋で新年配信の準備中だ。")]);}
+  else if(f.truth&&!f.ending&&f.soloDone){
+   say(["ごしゅ、お待たせしました。\nあの横動画をどうするか、\n一緒に決めましょう、ごしゅ。"],endingChoice);}
+  else if(f.truth&&!f.ending){startSoloPart();}
+  else say(["捜査のつづきです、ごしゅ。",...hintLines()]);}
  else say([
   L("narr","元日の朝。うつろは実家の豪邸に帰省している。今夜は、父と母が外出している隙に、\n実家の部屋から新年配信を行う予定だ。"),
   L("narr","大晦日の夜、うつろは洗面所の鏡の前に\nかたるへのメモを置いて、22時30分ごろ寝た。"),
