@@ -995,7 +995,7 @@ function startSoloPart(){const f=F();f.soloPart=true;save();
 }
 function soloMenu(){
  const items=[];
- if(S.loc==="room")items.push({label:"うつろの所へ戻る",fn:soloReturn});
+ if(S.loc==="room")items.push({label:"うつろの所へ戻る",fn:soloReturnConfirm});
  else if(S.loc==="living")items.push({label:"はなす",fn:()=>soloTalk("brother")});
  else if(S.loc==="kitchen")items.push({label:"はなす",fn:()=>soloTalk("mother")});
  else if(S.loc==="garden")items.push({label:"はなす",fn:()=>soloTalk("mini")});
@@ -1037,7 +1037,8 @@ function soloTalk(id){const f=F();
    L("mother","あら、照れてる？ ふふ。\nうつろちゃんのこと、よろしくね。"),
    L("mother","そうそう、昨夜の歌、\n台所まで聞こえたのよ。"),
    L("mother","声はうつろちゃんそのものなのに、\n歌い方がいつもと全然違ってね。\n母親の勘、というのかしら。\n……でも、とてもいい歌だったわ。"),
-   L("narr","お母様は穏やかに笑っている。\nごしゅは、ふと何かに気付いた気がした。\n……いや、気のせいだろう。"),
+   L("narr","お母様は穏やかに笑っている。"),
+   L("goshu","あれ？ 今……いや、やっぱりやめておこう。"),
    L("mother","今夜は私たち外出するけど、\nうつろちゃんをよろしくね、ごしゅさん。"),
    L("goshu","はい。任せてください。")]
   :[L("mother","ごしゅさん、お雑煮のおかわり、\nいつでも言ってね。"),
@@ -1062,6 +1063,11 @@ function soloTalk(id){const f=F();
   lines.push(L("narr","ごしゅは、うつろの部屋の方を見た。\nそろそろ、準備が終わる頃だろう。"));
  }
  say(lines);save();
+}
+function soloReturnConfirm(){
+ renderMenu("うつろの所へ戻りますか？",[
+  {label:"戻る",fn:soloReturn},
+  {label:"まだ回る",fn:soloMenu}]);
 }
 function soloReturn(){const f=F();
  const all=f.soloBrother&&f.soloMother&&f.soloMini;
