@@ -935,7 +935,7 @@ function confrontWithMove(id,body){
  confrontBgm=true;playSe("confront");playBgm("confront");
  const restore=()=>{confrontBgm=false;playBgm(S.loc);};
  if(origin===home){say(body,()=>{restore();mainMenu();});return;}
- say([PEOPLE[id].name+"は"+LOCS[home].name+"にいるはずです。行きましょう、ごしゅ。",L("narr",LOCS[home].name+"へ移動した。")],()=>{
+ say([CONFRONT_NAMES[id]+"は"+LOCS[home].name+"にいるはずです。行きましょう、ごしゅ。",L("narr",LOCS[home].name+"へ移動した。")],()=>{
   setLoc(home);
   say(body,()=>{confrontBgm=false;setLoc(origin);say([L("narr",LOCS[origin].name+"へ戻った。"),"元の場所に戻りました、ごしゅ。"]);});
  });
