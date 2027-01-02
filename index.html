@@ -903,8 +903,16 @@ function hintLines(){const f=F();
 }
 const CHATS=["あけましておめでとうございます、ごしゅ。今年もよろしくお願いします。","お母様、ごしゅを連れて帰ったことを喜んで、ちょくちょくからかってくるんです。","弟はわたくしの配信を知っていますけど、お母様は知らないんです。内緒ですよ、ごしゅ。","今夜の新年配信は、父と母が外出している隙に、この部屋から行います。","ごしゅぬいはベッドの上で羊の被り物をかぶっています。かわいいですね。"];
 function chat(){S.chat++;if(S.chat%2===1)say(hintLines());else say([CHATS[Math.floor(Math.random()*CHATS.length)]]);save();}
+const CONFRONT_NAMES={mini:"ミニうつろ",mother:"お母様",brother:"弟うつ郎君"};
 function confrontMenu(){
- subMenu("つきつけろ",Object.keys(PEOPLE).map(id=>({label:PEOPLE[id].name+"につきつける",fn:()=>confront(id)})));
+ const held=Object.keys(EV_NAMES).filter(k=>S.ev[k]);
+ if(!held.length){say(["つきつけるものが、まだありません、ごしゅ。先に調べて回りましょう。"]);return;}
+ subMenu("つきつける証拠",held.map(ev=>({label:EV_NAMES[ev],fn:()=>confrontTargetMenu(ev)})));
+}
+function confrontTargetMenu(ev){
+ renderMenu(EV_NAMES[ev]+"を誰に？",[
+  ...["mini","mother","brother"].map(id=>({label:CONFRONT_NAMES[id]+"につきつける",fn:()=>confront(id,ev)})),
+  {label:"もどる",fn:confrontMenu}],confrontMenu);
 }
 function confrontWithMove(id,body){
  const origin=S.loc,home=PEOPLE[id].home;
@@ -916,21 +924,30 @@ function confrontWithMove(id,body){
   say(body,()=>{confrontBgm=false;setLoc(origin);say([L("narr",LOCS[origin].name+"へ戻った。"),"元の場所に戻りました、ごしゅ。"]);});
  });
 }
-function confront(id){const f=F();
- if(id==="mini"&&S.ev.video&&!f.miniConfess){
+function confront(id,ev){const f=F();
+ if(id==="mini"&&ev==="video"&&!f.miniConfess){
   f.miniConfess=true;
   confrontWithMove(id,[L("narr","録画ファイルに映る羊の被り物を、ミニうつろにつきつけた。"),L("mini","……ﾋﾂｼﾞﾉｶﾌﾞﾘﾓﾉ､ｶｼﾀﾉ｡ﾅｲｼｮﾉﾔｸｿｸﾀﾞｯﾀﾉ｡"),"貸したのはミニうつろだったんですね。ありがとう、教えてくれて。"]);
- }else if(id==="mother"&&S.ev.costume&&!f.motherConfess){
+ }else if(id==="mother"&&ev==="costume"&&!f.motherConfess){
   f.motherConfess=true;
   confrontWithMove(id,[L("narr","衣装とメイク道具を、お母様につきつけた。"),L("mother","あら、それ。衣装、ちゃんと合ってた？ 親戚への挨拶動画のために用意したのよ。居間の飾り付けも頑張ったの。"),"え……？","……ありがとうございます、お母様。",L("narr","お母様はうつろの顔を見て、何か確かめるように小さくうなずいた。それ以上、何も言わなかった。")]);
- }else if(id==="brother"&&S.ev.video&&f.miniConfess&&f.motherConfess&&!f.brotherConfess){
+ }else if(id==="brother"&&ev==="video"&&f.miniConfess&&f.motherConfess&&!f.brotherConfess){
   f.brotherConfess=true;
   confrontWithMove(id,[L("narr","録画ファイルを、弟うつ郎君につきつけた。"),L("brother","……ごめん、あねち。録画の設定、手伝ったのは僕。詳しくないから手探りで、なんとか非公開に設定したんだ。"),L("brother","金髪のお嬢様キャラのサプライズ企画だって聞いてさ。「うつろさんには内緒ですわ」って、演技だと思って面白がって約束を守ってた。"),"……そうだったんだ。ありがとう。かたるさんのことは、知られていないみたいですね、ごしゅ。"]);
+ }else if((id==="mini"&&ev==="video"&&f.miniConfess)||(id==="mother"&&ev==="costume"&&f.motherConfess)||(id==="brother"&&ev==="video"&&f.brotherConfess)){
+  const again={
+   mini:[L("narr","真夜中の録画ファイルを、ミニうつろにつきつけた。"),L("mini","ｶｼﾀﾉﾊ､ﾜﾀｼ｡ﾓｳｲｯﾀﾖ｡"),"そうでしたね。ありがとう、ミニうつろ。"],
+   mother:[L("narr","衣装とメイク道具を、お母様につきつけた。"),L("mother","衣装、ちゃんと似合ってたでしょ？"),"え……？　はい、ありがとうございます、お母様。"],
+   brother:[L("narr","録画ファイルを、弟うつ郎君につきつけた。"),L("brother","録画の設定、手伝ったのは僕だってば、あねち。"),"そうでしたね。ありがとう。"]}[id];
+  confrontWithMove(id,again);
  }else{
   const rebut={brother:L("brother","あねち、それは違うよ。僕はピアノの音を聞いただけだって。"),
    mother:L("mother","うつろちゃん、それは違うと思うわよ。"),
    mini:L("mini","ｼﾗﾅｲ｡ﾁｶﾞｳﾖ｡")}[id];
-  const lines=[L("narr",PEOPLE[id].name+"につきつけた。"),{...rebut,se:"wrong"},"ちがうみたいです、ごしゅ。",...hintLines()];
+  const hint=(id==="brother"&&ev==="video"&&!f.miniConfess)?["ミニうつろに、録画ファイルをつきつけてみましょう、ごしゅ。"]
+   :(id==="brother"&&ev==="video"&&!f.motherConfess)?["お母様に、衣装とメイク道具をつきつけてみましょう、ごしゅ。"]
+   :hintLines();
+  const lines=[L("narr",EV_NAMES[ev]+"を、"+CONFRONT_NAMES[id]+"につきつけた。"),{...rebut,se:"wrong"},"ちがうみたいです、ごしゅ。",...hint];
   confrontWithMove(id,lines);
  }
  save();
