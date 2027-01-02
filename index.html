@@ -791,9 +791,9 @@ function examine(id){const f=F();
  case "pot":say(["お雑煮の鍋です。お母様が朝から用意してくれました。"]);break;
  case "fridge":say([L("narr","冷蔵庫を開けると、おせちがきれいに並んでいる。"),"今夜みんなで食べる分です、ごしゅ。楽しみですね。"]);break;
  case "cupboard":say(["食器棚です。来客用の器が並んでいます。"]);break;
- case "tree":say([L("narr","庭木に朝の光が当たっている。")]);break;
- case "lantern":say(["石灯籠です。雪は積もっていません。"]);break;
- case "gate":say([L("narr","玄関先に、深夜に外から入った跡はない。")]);break;
+ case "tree":say([L("narr","庭木の枝に、雪が積もっている。")]);break;
+ case "lantern":say(["石灯籠です。頭に雪が積もって、帽子みたいですね、ごしゅ。"]);break;
+ case "gate":say([L("narr","玄関先の雪に、深夜に外から入った足跡はない。")]);break;
  case "memo":
   if(!S.ev.memo){gainEv("memo");say([L("narr","鏡の前に、金色のペンで書かれたメモがある。"),L("kataru","あけましておめでとうございますわ、うつろさん。心配なさらないでください。昨夜のあれは、うつろさんの配信ではありませんでした。詳しくは、今夜の新年配信の後で。"),"かたるさんの字です。でも、手伝った人がどこまで知っているのか、心配で……。",L("narr","証拠「かたるさんからの返事のメモ」を手帳に記録した。")]);}
   else if(f.brotherConfess&&f.motherConfess&&f.miniConfess&&!f.truth){truthScene();}
