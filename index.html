@@ -870,7 +870,7 @@ function takeItem(id){const f=F();
  save();
 }
 function takeMenu(){
- const items=EXAMINE_TARGETS[S.loc].map(([label,id])=>({label:id==="plush"?"ごしゅぬい":label,fn:()=>takeItem(id)}));
+ const items=EXAMINE_TARGETS[S.loc].map(([label,id])=>({label:id==="plush"?"ごしゅぬい":id==="desk"?"机の上のメモ":label,fn:()=>takeItem(id)}));
  items.push({label:"捜査手帳を見る",fn:notebook});
  subMenu("とれ",items);
 }
