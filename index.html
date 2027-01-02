@@ -837,7 +837,10 @@ function moveMenu(){
  }})));
 }
 function takeMenu(){
- subMenu("とれ",[{label:"捜査手帳を見る",fn:notebook}]);
+ const items=[];
+ if(S.loc==="room")items.push({label:"ごしゅぬい",fn:()=>say(["ごしゅぬいは、ここでお留守番です、ごしゅ。羊の被り物もかぶってますし、連れて歩くわけにはいきません。"])});
+ items.push({label:"捜査手帳を見る",fn:notebook});
+ subMenu("とれ",items);
 }
 function notebook(){
  const got=Object.keys(EV_NAMES).filter(k=>S.ev[k]).map(k=>"・"+EV_NAMES[k]);
