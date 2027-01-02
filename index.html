@@ -886,9 +886,9 @@ function hintLines(){const f=F();
  if(!S.ev.piano)return[S.loc==="living"?"居間のピアノを調べましょう、ごしゅ。":"居間へ行って、ピアノを調べましょう、ごしゅ。"];
  if(!S.ev.testimony)return[S.loc==="living"?"弟うつ郎君に話を聞きましょう、ごしゅ。":"居間へ行って、弟うつ郎君に話を聞きましょう、ごしゅ。"];
  if(!S.ev.costume)return[S.loc==="corridor"?"廊下の衣装棚を調べましょう、ごしゅ。":"廊下へ行って、衣装棚を調べましょう、ごしゅ。"];
- if(!f.miniConfess)return["ミニうつろに、録画ファイルをつきつけてみましょう、ごしゅ。"];
- if(!f.motherConfess)return["お母様に、衣装とメイク道具をつきつけてみましょう、ごしゅ。"];
- if(!f.brotherConfess)return["弟うつ郎君に、録画ファイルをつきつけてみましょう、ごしゅ。"];
+ if(!f.miniConfess)return["録画の中でかぶっていた羊の被り物、あれは誰の物でしょうね、ごしゅ。"];
+ if(!f.motherConfess)return["あの衣装とメイク道具、家の中で用意できそうな人は誰でしょう、ごしゅ。"];
+ if(!f.brotherConfess)return["録画の設定を手伝えたのは、家の中の誰でしょうね、ごしゅ。"];
  return[S.loc==="wash"?"鏡の前のメモを読み直しましょう、ごしゅ。":"洗面所へ行って、鏡の前のメモを読み直しましょう、ごしゅ。"];
 }
 const CHATS=["あけましておめでとうございます、ごしゅ。今年もよろしくお願いします。","お母様、ごしゅを連れて帰ったことを喜んで、ちょくちょくからかってくるんです。","弟はわたくしの配信を知っていますけど、お母様は知らないんです。内緒ですよ、ごしゅ。"];
@@ -942,8 +942,8 @@ function confront(id,ev){const f=F();
    mother:!f.motherTalked?L("mother","うつろちゃん、あけましておめでとう。……それはなあに？"):L("mother","うつろちゃん、それは違うと思うわよ。"),
    mini:L("mini","ｼﾗﾅｲ｡ﾁｶﾞｳﾖ｡")}[id];
   const hint=(id==="brother"&&!S.ev.testimony)?["まず弟うつ郎君に、話を聞いてみましょう、ごしゅ。"]
-   :(id==="brother"&&ev==="video"&&!f.miniConfess)?["ミニうつろに、録画ファイルをつきつけてみましょう、ごしゅ。"]
-   :(id==="brother"&&ev==="video"&&!f.motherConfess)?["お母様に、衣装とメイク道具をつきつけてみましょう、ごしゅ。"]
+   :(id==="brother"&&ev==="video"&&!f.miniConfess)?["録画の中でかぶっていた羊の被り物、あれは誰の物でしょうね、ごしゅ。"]
+   :(id==="brother"&&ev==="video"&&!f.motherConfess)?["あの衣装とメイク道具、家の中で用意できそうな人は誰でしょう、ごしゅ。"]
    :hintLines();
   const lines=[L("narr",EV_NAMES[ev]+"を、"+CONFRONT_NAMES[id]+"につきつけた。"),{...rebut,se:"wrong"},"ちがうみたいです、ごしゅ。",...hint];
   confrontWithMove(id,lines);
