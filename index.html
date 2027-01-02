@@ -93,7 +93,7 @@ button.cmd:active{background:#1d4a9e}
 .delBtn.armed{background:#c92a42;color:#fff}
 @media (max-width:700px) and (orientation:portrait){
  #wrap{padding:4px;height:100dvh}
- #screen{grid-template-columns:1fr;grid-template-rows:34dvh auto 1fr;gap:8px;padding:8px}
+ #screen{grid-template-columns:1fr;grid-template-rows:34svh 176px minmax(0,1fr);gap:8px;padding:8px}
  #cmdList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
  button.cmd{font-size:16px;padding:9px 4px;text-align:center}
  button.cmd::before{content:""}
@@ -738,6 +738,16 @@ function drawRoom(){
  /* ごしゅぬいの丸い跡（ホコリの無い跡） */
  R(438,96,24,3,"#e8dcc8");R(432,99,6,3,"#e8dcc8");R(462,99,6,3,"#e8dcc8");R(438,102,24,2,"#d8c8ae");
 }
+function drawMini(x,y){/* ミニうつろ: ちっちゃいうつろ。カエルではない */
+ R(x+6,y,20,34,"#d8dce8"); /* 銀髪 */
+ R(x+10,y+4,12,12,"#ffe3d0"); /* 顔 */
+ R(x+12,y+9,3,3,"#333");R(x+18,y+9,3,3,"#333");
+ R(x+14,y+14,5,2,"#c96a7a");
+ R(x+8,y+18,16,16,"#2c2c3c"); /* メイド服 */
+ R(x+12,y+20,8,12,"#fff"); /* エプロン */
+ R(x+4,y+20,5,10,"#ffe3d0");R(x+23,y+20,5,10,"#ffe3d0");
+ R(x+10,y+34,5,8,"#ffe3d0");R(x+17,y+34,5,8,"#ffe3d0");
+ R(x+8,y+42,7,4,"#222");R(x+17,y+42,7,4,"#222");}
 function drawScene(loc){
  if(!ctx)return;ctx.clearRect(0,0,480,320);
  if(loc==="room"){sceneBase("#e3c6cf","#8a6a48");win(372,36,92,100);R(40,180,220,18,"#fff");R(40,198,220,44,"#f2d8e8");R(52,158,70,26,"#fff");frogPlush(150,140,2,true,true,true);door(276,66,74,166,"#7a4a2e");R(60,70,90,60,"#fdf6dd");R(70,82,70,6,"#f2a7c3");R(70,96,50,6,"#9ab4c9");return;}
@@ -745,7 +755,7 @@ function drawScene(loc){
  if(loc==="living"){sceneBase("#e8dcc0","#8a6a48");win(36,30,110,110);for(let i=0;i<8;i++)R(180+i*34,40+((i%2)*10),18,12,["#c94f4f","#e0b84f","#57b06a","#9fd8ff"][i%4]);R(150,150,240,16,"#222");R(170,166,200,60,"#2c2c34");R(186,176,168,18,"#fff");for(let i=0;i<14;i++)R(192+i*12,176,3,18,"#222");R(390,120,70,34,"#fff8e8");R(398,128,54,4,"#333");R(398,138,40,4,"#333");R(40,200,110,36,"#8e5a72");return;}
  if(loc==="study"){sceneBase("#c8b898","#6e5236");shelf(30,96,150,2);R(220,190,220,16,"#5e3f22");R(250,110,150,84,"#16233c");R(258,118,134,68,"#274a72");R(272,132,60,8,"#ffe66d");R(272,148,90,6,"#9fd8ff");R(360,158,16,16,"#c94f4f");win(400,30,64,84);return;}
  if(loc==="kitchen"){sceneBase("#f0e2c8","#9a7648");win(340,30,104,96);R(30,170,300,16,"#c9c9c9");R(30,186,300,56,"#8a7a5e");R(60,138,70,32,"#3c4654");R(76,128,38,12,"#5e6478");R(180,120,90,50,"#e8ecef");R(360,140,80,102,"#dfe9ec");R(360,176,80,4,"#9ab4ba");return;}
- if(loc==="garden"){R(0,0,480,200,"#a8d8f0");R(0,200,480,120,"#57b06a");R(396,26,44,44,"#ffe66d");R(60,90,18,110,"#6e4a28");R(24,40,90,70,"#2e7d4f");R(330,120,16,80,"#6e4a28");R(298,76,80,60,"#2e7d4f");R(200,170,44,54,"#9a9a9a");R(190,158,64,14,"#7a7a7a");frogPlush(120,238,1,false,false,true);return;}
+ if(loc==="garden"){R(0,0,480,200,"#a8d8f0");R(0,200,480,120,"#57b06a");R(396,26,44,44,"#ffe66d");R(60,90,18,110,"#6e4a28");R(24,40,90,70,"#2e7d4f");R(330,120,16,80,"#6e4a28");R(298,76,80,60,"#2e7d4f");R(200,170,44,54,"#9a9a9a");R(190,158,64,14,"#7a7a7a");drawMini(120,232);return;}
  if(loc==="wash"){sceneBase("#cfe4e8","#9ab4ba");for(let x=0;x<480;x+=40)R(x,0,2,232,"rgba(255,255,255,.5)");win(356,30,92,92);R(40,52,104,128,"#e8f4f8");R(48,60,88,112,"#bfe0ea");R(58,150,68,44,"#fff8e8");R(64,156,56,4,"#e0b84f");R(64,164,44,4,"#c9b8ff");R(196,180,104,62,"#e8ecef");R(330,196,80,46,"#c9a86a");R(344,184,52,16,"#fff");return;}
 }
 function setLoc(loc){S.loc=loc;$("locName").textContent=locName(loc,S.ep);try{drawScene(loc);}catch(e){}if(started&&!confrontBgm)playBgm(loc);save();}
@@ -765,12 +775,12 @@ function examineMenu(){
 }
 function examine(id){const f=F();
  switch(id){
- case "plush":say([L("narr","ベッドの上で、ごしゅぬいが羊の被り物をかぶって座っている。"),"ごしゅぬいは無事です、ごしゅ。事件の中心は、昨夜の録画の方です。"]);break;
+ case "plush":say([L("narr","ベッドの上で、ごしゅぬいが羊の被り物をかぶって座っている。"),"ごしゅぬいは、ここでお留守番ですね、ごしゅ。羊の被り物、似合ってます。"]);break;
  case "desk":say(["今夜の新年配信の準備メモです。父と母が外出している隙に、この部屋から配信する予定です。"]);break;
  case "rwin":say([L("narr","窓は閉まっている。外から入った跡はない。")]);break;
  case "photo":say([L("narr","家族写真が飾ってある。"),"お母様と弟と、わたくしです。……父とは、帰省中も顔を合わせていません。"]);break;
  case "costume":
-  if(!S.ev.costume){gainEv("costume");say([L("narr","衣装棚に、金髪のウィッグと制服のような服、メイク道具が揃っている。"),"これ、録画の中のお嬢様の衣装です……。お母様が用意したんでしょうか。",L("narr","証拠「衣装とメイク道具」を手帳に記録した。")]);}
+  if(!S.ev.costume){gainEv("costume");say([L("narr","衣装棚に、金髪のウィッグと制服のような服、メイク道具が揃っている。"),"これ、録画で着ていた衣装です……。お母様が用意したんでしょうか。",L("narr","証拠「衣装とメイク道具」を手帳に記録した。")]);}
   else say(["金髪のウィッグと制服のような服、メイク道具です。お母様に聞いてみましょう。"]);break;
  case "cdoor":say([L("narr","廊下のドアはどれも閉まっている。")]);break;
  case "piano":
@@ -812,7 +822,7 @@ function ask(id){const f=F();
  }else if(id==="mother"){
   if(!f.motherTalked){f.motherTalked=true;
    const lines=[L("narr","ごしゅはまだ部屋にいる。うつろと母だけだ。"),"お母さん、あけましておめでとう。",L("mother","うつろちゃんも、あけましておめでとう。"),L("narr","そこへ、ごしゅがやって来た。"),L("mother","ごしゅさんも、ゆっくりしていってね。うちの娘がねぇ……ふふ。"),"お母様、からかわないでください……。",L("mother","あら、ごしゅさんの前だと「お母様」なのね。"),"……お母様！",L("narr","お母様は、うつろの顔をじっと見て、小さくうなずいた。"),L("mother","……やっぱり…"),"え？ お母様、今何て……？",L("mother","なんでもないわよ。")];
-   if(S.ev.costume)lines.push(L("mother","衣装のことなら、親戚へ送る新年の挨拶動画のために用意したのよ。飾り付けも私がしたの。"));
+   if(S.ev.costume){lines.push(L("mother","衣装、ちゃんと合ってた？ 親戚への挨拶動画、楽しみにしてるわね。飾り付けも頑張ったのよ。"));lines.push("え……？");}
    say(lines);
   }else say([L("mother","うつろちゃん、お雑煮、温かいうちに食べてね。ごしゅさんもどうぞ。"),"ありがとうございます、お母様。"]);
  }else if(id==="mini"){
@@ -876,7 +886,7 @@ function confront(id){const f=F();
   confrontWithMove(id,[L("narr","録画ファイルに映る羊の被り物を、ミニうつろにつきつけた。"),L("mini","……ﾋﾂｼﾞﾉｶﾌﾞﾘﾓﾉ､ｶｼﾀﾉ｡ﾅｲｼｮﾉﾔｸｿｸﾀﾞｯﾀﾉ｡"),"貸したのはミニうつろだったんですね。ありがとう、教えてくれて。"]);
  }else if(id==="mother"&&S.ev.costume&&!f.motherConfess){
   f.motherConfess=true;
-  confrontWithMove(id,[L("narr","衣装とメイク道具を、お母様につきつけた。"),L("mother","あら、見つかっちゃった。親戚へ送る新年の挨拶動画のために用意したのよ。居間の飾り付けも私。"),"お母様が用意してくれたんですね。……ありがとうございます。",L("narr","お母様はうつろの顔を見て、何か確かめるように小さくうなずいた。それ以上、何も言わなかった。")]);
+  confrontWithMove(id,[L("narr","衣装とメイク道具を、お母様につきつけた。"),L("mother","あら、それ。衣装、ちゃんと合ってた？ 親戚への挨拶動画のために用意したのよ。居間の飾り付けも頑張ったの。"),"え……？","……ありがとうございます、お母様。",L("narr","お母様はうつろの顔を見て、何か確かめるように小さくうなずいた。それ以上、何も言わなかった。")]);
  }else if(id==="brother"&&S.ev.video&&f.miniConfess&&f.motherConfess&&!f.brotherConfess){
   f.brotherConfess=true;
   confrontWithMove(id,[L("narr","録画ファイルを、弟うつ郎君につきつけた。"),L("brother","……ごめん、あねち。録画の設定、手伝ったのは僕。詳しくないから手探りで、なんとか非公開に設定したんだ。"),L("brother","金髪のお嬢様キャラのサプライズ企画だって聞いてさ。「うつろさんには内緒ですわ」って、演技だと思って面白がって約束を守ってた。"),"……そうだったんだ。ありがとう。かたるさんのことは、知られていないみたいですね、ごしゅ。"]);
