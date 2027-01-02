@@ -763,20 +763,20 @@ function setLoc(loc){S.loc=loc;$("locName").textContent=locName(loc,S.ep);try{dr
 /* ---------- 真夜中の横動画 ---------- */
 const PEOPLE={brother:{name:"弟うつ郎君",home:"living"},mother:{name:"うつろ母",home:"kitchen"},mini:{name:"ミニうつろ",home:"garden"}};
 function isPresent(id){return PEOPLE[id]&&PEOPLE[id].home===S.loc;}
-function examineMenu(){
- const t={room:[["ベッドのごしゅぬい","plush"],["机","desk"],["窓","rwin"]],
+const EXAMINE_TARGETS={room:[["ベッドのごしゅぬい","plush"],["机","desk"],["窓","rwin"]],
  corridor:[["家族写真","photo"],["衣装棚","costume"],["ドア","cdoor"]],
  living:[["ピアノ","piano"],["飾り付け","deco"],["ソファ","sofa"]],
  study:[["パソコン","pc"],["本棚","books"],["机の引き出し","drawer"]],
- kitchen:[["お雑煮の鍋","pot"],["冷蔵庫","fridge"],["食器棚","cupboard"]],
+ kitchen:[["お雑煮の鍋","pot"],["冷蔵庫のおせち","fridge"],["食器棚","cupboard"]],
  garden:[["庭木","tree"],["石灯籠","lantern"],["玄関先","gate"]],
- wash:[["鏡の前のメモ","memo"],["ゴミ箱","trash"],["鏡","mirror"]]}[S.loc];
- subMenu("しらべろ",t.map(([label,id])=>({label,fn:()=>examine(id)})));
+ wash:[["鏡の前のメモ","memo"],["ゴミ箱","trash"],["鏡","mirror"]]};
+function examineMenu(){
+ subMenu("しらべろ",EXAMINE_TARGETS[S.loc].map(([label,id])=>({label,fn:()=>examine(id)})));
 }
 function examine(id){const f=F();
  switch(id){
  case "plush":say([L("narr","ベッドの上で、ごしゅぬいが羊の被り物をかぶって座っている。"),"ごしゅぬいは、ここでお留守番ですね、ごしゅ。羊の被り物、似合ってます。"]);break;
- case "desk":say(["今夜の新年配信の準備メモです。父と母が外出している隙に、この部屋から配信する予定です。"]);break;
+ case "desk":say([f.deskMemoTaken?"準備メモはポケットに入れました。今夜の新年配信は、父と母が外出している隙にこの部屋からです。":"今夜の新年配信の準備メモです。父と母が外出している隙に、この部屋から配信する予定です。"]);break;
  case "rwin":say([L("narr","窓は閉まっている。外から入った跡はない。")]);break;
  case "photo":say([L("narr","家族写真が飾ってある。"),"お母様と弟と、わたくしです。……父とは、帰省中も顔を合わせていません。"]);break;
  case "costume":
@@ -791,10 +791,15 @@ function examine(id){const f=F();
  case "pc":
   if(!S.ev.video){gainEv("video");say([L("narr","書斎のパソコンに「真夜中の横動画」という録画ファイルがある。0時00分開始、30分間。"),L("narr","金髪のお嬢様口調のうつろが挨拶し、居間のピアノで歌っている。羊の被り物も映っている。"),"公開はされていません。リスナーには届いていないみたいです。でも、かたるさんが録画ソフトの設定まで一人でできたとは思えません……。",L("narr","証拠「真夜中の録画ファイル」を手帳に記録した。")]);}
   else say(["「真夜中の横動画」です。非公開のまま残っています。"]);break;
- case "books":say([L("narr","書斎の本棚。昔の本が並んでいる。")]);break;
+ case "books":subMenu("本棚",[
+   {label:"家族のアルバム",fn:()=>say([L("narr","家族のアルバム。子どもの頃のうつろと弟が、庭で笑っている写真がある。"),"……恥ずかしいので、あまり見ないでください、ごしゅ。"])},
+   {label:"ピアノの楽譜集",fn:()=>say([L("narr","ピアノの楽譜集。何度も開いた跡があり、付箋が何枚も貼ってある。"),"子どもの頃、よく練習してました。昨夜の曲も、この中の一曲です。"])},
+   {label:"推理小説",fn:()=>say([L("narr","背表紙の色あせた推理小説。犯人の名前のページに、小さな折り目がついている。"),"弟の本ですね。犯人を先に知りたがるんです、あの子。"])},
+   {label:"国語辞典",fn:()=>say([L("narr","分厚い国語辞典。表紙に、うつろの名前が子どもの字で書いてある。"),"宿題で使ってました。今は調べ物ならパソコンですけど。"])},
+ ]);break;
  case "drawer":say(["引き出しの中は文房具だけです。"]);break;
  case "pot":say(["お雑煮の鍋です。お母様が朝から用意してくれました。"]);break;
- case "fridge":say(["冷蔵庫です。おせちが入っています。"]);break;
+ case "fridge":say([L("narr","冷蔵庫を開けると、おせちがきれいに並んでいる。"),"今夜みんなで食べる分です、ごしゅ。楽しみですね。"]);break;
  case "cupboard":say(["食器棚です。来客用の器が並んでいます。"]);break;
  case "tree":say([L("narr","庭木に朝の光が当たっている。")]);break;
  case "lantern":say(["石灯籠です。雪は積もっていません。"]);break;
@@ -836,9 +841,36 @@ function moveMenu(){
   setLoc(l);say([{room:"うつろの部屋です。ごしゅぬいがベッドに座っています。",corridor:"廊下です。",living:"居間です。弟うつ郎君がいます。",study:"書斎です。パソコンがあります。",kitchen:"台所です。お母様がいます。",garden:"庭です。ミニうつろがいます。",wash:"洗面所です。鏡の前はメモの受け渡し場所です。"}[l]]);
  }})));
 }
+const TAKE_MSGS={
+ plush:"ごしゅぬいは、ここでお留守番です、ごしゅ。羊の被り物もかぶってますし、連れて歩くわけにはいきません。",
+ rwin:"窓は持っていけません、ごしゅ。閉まってますし、外から入った跡もありません。",
+ photo:"家族写真はここに飾っておきましょう、ごしゅ。お母様が大事にしてるんです。",
+ costume:"衣装は持っていきません、ごしゅ。お母様に聞くまでは、ここに置いておきましょう。",
+ cdoor:"ドアは持っていけません、ごしゅ。家の一部です。",
+ piano:"ピアノは運べません、ごしゅ。昨夜の音が、まだここに残ってる気がします。",
+ deco:"飾り付けは外しません、ごしゅ。お母様が頑張って飾ってくれたんです。",
+ sofa:"ソファは持っていけません、ごしゅ。座って休むなら、後で一緒にどうぞ。",
+ pc:"パソコンごと持っていくわけにはいきません、ごしゅ。録画はここに残しておきましょう。",
+ books:"本は実家の物です、ごしゅ。勝手に持っていったら、お母様に怒られちゃいます。",
+ drawer:"文房具は置いておきましょう、ごしゅ。今は必要ありません。",
+ pot:"お雑煮の鍋は熱いです、ごしゅ。持っていったら火傷しちゃいます。",
+ fridge:"おせちは今夜みんなで食べる分です、ごしゅ。今つまみ食いはだめですよ。",
+ cupboard:"器は来客用です、ごしゅ。割ったら大変なので、置いておきましょう。",
+ tree:"庭木は持っていけません、ごしゅ。根っこごと掘るわけにもいきませんし。",
+ lantern:"石灯籠は重いです、ごしゅ。わたくし一人では運べません。",
+ gate:"玄関先は持っていく物じゃありません、ごしゅ。",
+ memo:"かたるさんのメモは、鏡の前に置いておきましょう、ごしゅ。ここが受け渡しの場所なんです。",
+ trash:"ゴミ箱の中身は持っていきません、ごしゅ。メイク落としのコットンですし……。",
+ mirror:"鏡は壁に付いてます、ごしゅ。外したらお母様に怒られちゃいます。"};
+function takeItem(id){const f=F();
+ if(id==="desk"){
+  if(f.deskMemoTaken)say(["準備メモはもうポケットに入ってます、ごしゅ。"]);
+  else{f.deskMemoTaken=true;say(["今夜の新年配信の準備メモ、ポケットに入れておきますね、ごしゅ。"]);}
+ }else say([TAKE_MSGS[id]||"それは持っていけません、ごしゅ。"]);
+ save();
+}
 function takeMenu(){
- const items=[];
- if(S.loc==="room")items.push({label:"ごしゅぬい",fn:()=>say(["ごしゅぬいは、ここでお留守番です、ごしゅ。羊の被り物もかぶってますし、連れて歩くわけにはいきません。"])});
+ const items=EXAMINE_TARGETS[S.loc].map(([label,id])=>({label:id==="plush"?"ごしゅぬい":label,fn:()=>takeItem(id)}));
  items.push({label:"捜査手帳を見る",fn:notebook});
  subMenu("とれ",items);
 }
@@ -848,6 +880,7 @@ function notebook(){
  if(f.miniConfess)notes.push("・ミニうつろは羊の被り物を貸した");
  if(f.motherConfess)notes.push("・お母様は挨拶動画の衣装を用意した");
  if(f.brotherConfess)notes.push("・弟は録画設定を手伝った（キャラ企画だと思っている）");
+ if(f.deskMemoTaken)notes.push("・新年配信の準備メモを持っている");
  const pages=[];
  if(!got.length&&!notes.length)pages.push("捜査手帳。\nまだ何も記録されていない。");
  else{
