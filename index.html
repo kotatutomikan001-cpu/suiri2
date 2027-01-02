@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>氷室うつろ推理劇場２ ～真夜中の横動画～</title>
-<meta name="description" content="真夜中に、うつろの知らない録画があった。ごしゅ探偵と相棒うつろの捜査が再び始まる。">
+<meta name="description" content="帰省先の実家で見つけた、真夜中の横動画。うつろとごしゅの捜査が再び始まる。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="氷室うつろ推理劇場２ ～真夜中の横動画～">
-<meta property="og:description" content="真夜中に、うつろの知らない録画があった。ごしゅ探偵と相棒うつろの捜査が再び始まる。">
+<meta property="og:description" content="帰省先の実家で見つけた、真夜中の横動画。うつろとごしゅの捜査が再び始まる。">
 <meta property="og:url" content="https://kotatutomikan001-cpu.github.io/suiri2/">
 <meta property="og:image" content="https://kotatutomikan001-cpu.github.io/suiri2/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="氷室うつろ推理劇場２ ～真夜中の横動画～">
-<meta name="twitter:description" content="真夜中に、うつろの知らない録画があった。ごしゅ探偵と相棒うつろの捜査が再び始まる。">
+<meta name="twitter:description" content="帰省先の実家で見つけた、真夜中の横動画。うつろとごしゅの捜査が再び始まる。">
 <meta name="twitter:image" content="https://kotatutomikan001-cpu.github.io/suiri2/ogp.jpg">
 <link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -165,7 +165,7 @@ if(v.bgmOn===false){a.removeAttribute("autoplay");a.pause();}}catch(e){}})();
  <div class="overlay" id="titleOv">
   <h1 id="titleLogo">氷室うつろ推理劇場２</h1>
   <div class="sub" id="epSub">～真夜中の横動画～</div>
-  <p id="epDesc">真夜中に、うつろの知らない録画があった。<br>ごしゅ探偵と相棒うつろの捜査が再び始まる。</p>
+  <p id="epDesc">帰省先の実家で見つけた、真夜中の横動画。<br>うつろとごしゅの捜査が再び始まる。</p>
   <button type="button" class="bigBtn" id="startBtn">捜査開始</button>
   <button type="button" class="bigBtn hidden" id="contBtn">つづきから（オートセーブ）</button>
   <button type="button" class="bigBtn" id="loadBtn">ロード（セーブデータ）</button>
@@ -1151,7 +1151,7 @@ function moveOv(d){const bs=ovButtons();if(bs.length<2)return;
 function refreshTitle(){
  selectedEp="yokodouga";
  $("epSub").textContent="～真夜中の横動画～";
- $("epDesc").innerHTML="真夜中に、うつろの知らない録画があった。<br>ごしゅ探偵と相棒うつろの捜査が再び始まる。";
+ $("epDesc").innerHTML="帰省先の実家で見つけた、真夜中の横動画。<br>うつろとごしゅの捜査が再び始まる。";
  const has=hasProgress(loadSave(selectedEp));
  $("contBtn").classList.toggle("hidden",!has);
  ovSel=has?1:0;paintOv();
