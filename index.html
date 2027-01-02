@@ -797,7 +797,7 @@ function examine(id){const f=F();
  case "memo":
   if(!S.ev.memo){gainEv("memo");say([L("narr","鏡の前に、金色のペンで書かれたメモがある。"),L("kataru","あけましておめでとうございますわ、うつろさん。心配なさらないでください。昨夜のあれは、うつろさんの配信ではありませんでした。詳しくは、今夜の新年配信の後で。"),"かたるさんの字です。でも、手伝った人がどこまで知っているのか、心配で……。",L("narr","証拠「かたるさんからの返事のメモ」を手帳に記録した。")]);}
   else if(f.brotherConfess&&f.motherConfess&&f.miniConfess&&!f.truth){truthScene();}
-  else say(["かたるさんのメモです。「うつろさんの配信ではありませんでした」……。手伝った人のことを確かめましょう、ごしゅ。"]);break;
+  else say([L("kataru","あけましておめでとうございますわ、うつろさん。心配なさらないでください。昨夜のあれは、うつろさんの配信ではありませんでした。詳しくは、今夜の新年配信の後で。"),"かたるさんのメモです。内容は変わっていませんね、ごしゅ。"]);break;
  case "trash":say([L("narr","ゴミ箱に、メイク落としのコットンが残っている。"),"真夜中に誰かがメイクをして、落としたんですね。"]);break;
  case "mirror":say(["鏡の前は、かたるさんとのメモの受け渡し場所です。"]);break;
  default:say(["特に何もありません、ごしゅ。"]);
@@ -943,9 +943,11 @@ function confront(id,ev){const f=F();
  save();
 }
 function truthScene(){const f=F();f.truth=true;confrontBgm=false;playBgm("wash");
- say([L("narr","洗面所。うつろとごしゅだけだ。メモを読み直す。"),
+ say([L("narr","洗面所。うつろとごしゅだけだ。鏡の前のメモは、朝のまま変わっていない。"),
   "「うつろさんの配信ではありませんでした」……かたるさんの録画だった、という意味ですね。",
-  L("narr","うつろの銀髪が金髪に変わった。パジャマのままだ。"),
+  L("narr","うつろは新しいメモを書いて、鏡の前に置いた。「みんなに聞きました。もう大丈夫です。かたるさん、ありがとう」"),
+  "……かたるさん、聞こえますか。もう、内緒にしなくて大丈夫ですよ。",
+  L("narr","少し待つと、うつろの銀髪が金髪に変わった。"),
   L("kataru","その通りですわ、ごしゅ様、うつろさん。録画したのは、わたくしです。"),
   L("kataru","いつもはメモの中でしか言葉を残せませんから。自分の声で、新年の挨拶と感謝を伝えたかったのですわ。"),
   L("kataru","うつ郎君には、お嬢様キャラクターの企画として手伝ってもらいました。お母様には、親戚への挨拶動画の衣装を用意してもらいました。わたくしの存在は、家族には知られておりませんわ。……そのはずですわ。"),
@@ -990,7 +992,10 @@ function ending(publish){const f=F();f.ending=publish?"publish":"keep";
   L("narr","――事件解決。誰も傷つかなかった。誰も悪くなかった。",null,true)
  ];
  S.cleared=true;clearSave();
- say(lines,startStaffRoll);
+ const moveBg=loc=>{S.loc=loc;$("locName").textContent=locName(loc,S.ep);try{drawScene(loc);}catch(e){}};
+ const cut=lines.findIndex(l=>l&&l.text&&l.text.includes("真夜中の廊下"));
+ moveBg("room");
+ say(lines.slice(0,cut),()=>{moveBg("corridor");say(lines.slice(cut),startStaffRoll);});
 }
 
 /* ---------- スタッフロール ---------- */
