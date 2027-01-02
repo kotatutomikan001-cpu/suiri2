@@ -891,8 +891,15 @@ function hintLines(){const f=F();
  if(!f.brotherConfess)return["弟うつ郎君に、録画ファイルをつきつけてみましょう、ごしゅ。"];
  return[S.loc==="wash"?"鏡の前のメモを読み直しましょう、ごしゅ。":"洗面所へ行って、鏡の前のメモを読み直しましょう、ごしゅ。"];
 }
-const CHATS=["あけましておめでとうございます、ごしゅ。今年もよろしくお願いします。","お母様、ごしゅを連れて帰ったことを喜んで、ちょくちょくからかってくるんです。","弟はわたくしの配信を知っていますけど、お母様は知らないんです。内緒ですよ、ごしゅ。","今夜の新年配信は、父と母が外出している隙に、この部屋から行います。","ごしゅぬいはベッドの上で羊の被り物をかぶっています。かわいいですね。"];
-function chat(){S.chat++;if(S.chat%2===1)say(hintLines());else say([CHATS[Math.floor(Math.random()*CHATS.length)]]);save();}
+const CHATS=["あけましておめでとうございます、ごしゅ。今年もよろしくお願いします。","お母様、ごしゅを連れて帰ったことを喜んで、ちょくちょくからかってくるんです。","弟はわたくしの配信を知っていますけど、お母様は知らないんです。内緒ですよ、ごしゅ。"];
+const CHATS_LOC={room:["今夜の新年配信は、父と母が外出している隙に、この部屋から行います。","ごしゅぬいはベッドの上で羊の被り物をかぶっています。かわいいですね。"],
+ corridor:["実家の廊下、懐かしいですね、ごしゅ。"],
+ living:["居間のピアノ、子どもの頃よく弾いてました。"],
+ study:["書斎のパソコン、弟が使ってるものです。"],
+ kitchen:["お雑煮のいい匂いがしますね、ごしゅ。お腹すきませんか。"],
+ garden:["秋田の雪、すごいでしょう、ごしゅ。寒くないですか。"],
+ wash:["鏡の前は、かたるさんとのメモの受け渡し場所なんです。"]};
+function chat(){S.chat++;if(S.chat%2===1)say(hintLines());else{const pool=[...CHATS,...(CHATS_LOC[S.loc]||[])];say([pool[Math.floor(Math.random()*pool.length)]]);}save();}
 const CONFRONT_NAMES={mini:"ミニうつろ",mother:"お母様",brother:"弟うつ郎君"};
 function confrontMenu(){
  const held=Object.keys(EV_NAMES).filter(k=>S.ev[k]);
