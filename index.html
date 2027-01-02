@@ -654,6 +654,8 @@ function sceneBase(wall,floor){R(0,0,480,320,wall);R(0,232,480,88,floor);
  for(let i=0;i<12;i++)R(i*44-20,232,3,88,"rgba(0,0,0,.18)");R(0,228,480,5,"rgba(0,0,0,.35)");}
 function win(x,y,w,h){R(x,y,w,h,"#2b3a67");R(x+4,y+4,w-8,h-8,"#a8d8f0");R(x+w/2-2,y,4,h,"#2b3a67");R(x,y+h/2-2,w,4,"#2b3a67");
  R(x+10,y+12,18,8,"#fff");R(x+w-34,y+26,22,8,"#fff");}
+let nightScene=false;
+function winNight(x,y,w,h){R(x,y,w,h,"#2b3a67");R(x+4,y+4,w-8,h-8,"#16233c");R(x+w-30,y+12,16,16,"#f7e8b0");for(let i=0;i<14;i++)R(x+8+(i*37)%(w-16),y+8+(i*23)%(h-20),3,3,"#fff");R(x+4,y+h-22,w-8,18,"#e8f0f8");R(x+w/2-2,y,4,h,"#2b3a67");R(x,y+h/2-2,w,4,"#2b3a67");}
 function door(x,y,w,h,c){R(x,y,w,h,c);R(x+6,y+6,w-12,h-12,"rgba(255,255,255,.14)");R(x+w-16,y+h/2,7,7,"#e8c85a");}
 function shelf(x,y,w,rows){for(let r=0;r<rows;r++){R(x,y+r*44,w,6,"#7a5230");
  for(let i=0;i<w/16-1;i++){const cols=["#c94f4f","#4f7ac9","#57b06a","#e0b84f","#9a6ac9","#e8e3d5"];R(x+6+i*16,y+r*44-30,11,30,cols[(i+r*2)%6]);}}}
@@ -741,7 +743,7 @@ function drawRoom(){
 function drawScene(loc){
  if(!ctx)return;ctx.clearRect(0,0,480,320);
  if(loc==="room"){sceneBase("#e3c6cf","#8a6a48");win(372,36,92,100);R(40,180,220,18,"#fff");R(40,198,220,44,"#f2d8e8");R(52,158,70,26,"#fff");frogPlush(150,140,2,true,true,true);door(276,66,74,166,"#7a4a2e");R(60,70,90,60,"#fdf6dd");R(70,82,70,6,"#f2a7c3");R(70,96,50,6,"#9ab4c9");return;}
- if(loc==="corridor"){sceneBase("#d9c9a8","#8a6a48");win(350,36,100,104);door(40,66,80,166,"#7a4a2e");door(150,66,80,166,"#7a4a2e");R(258,60,70,90,"#fdf6dd");R(268,72,50,34,"#a8d8f0");R(276,112,34,24,"#f2a7c3");R(258,168,70,64,"#6e4a28");R(266,176,20,40,"#f0d060");R(292,176,30,40,"#3c4a72");return;}
+ if(loc==="corridor"){sceneBase(nightScene?"#a89878":"#d9c9a8","#8a6a48");if(nightScene)winNight(350,36,100,104);else win(350,36,100,104);door(40,66,80,166,"#7a4a2e");door(150,66,80,166,"#7a4a2e");R(258,60,70,90,"#fdf6dd");R(268,72,50,34,"#a8d8f0");R(276,112,34,24,"#f2a7c3");R(258,168,70,64,"#6e4a28");R(266,176,20,40,"#f0d060");R(292,176,30,40,"#3c4a72");return;}
  if(loc==="living"){sceneBase("#e8dcc0","#8a6a48");win(36,30,110,110);for(let i=0;i<8;i++)R(180+i*34,40+((i%2)*10),18,12,["#c94f4f","#e0b84f","#57b06a","#9fd8ff"][i%4]);R(150,150,240,16,"#222");R(170,166,200,60,"#2c2c34");R(186,176,168,18,"#fff");for(let i=0;i<14;i++)R(192+i*12,176,3,18,"#222");R(390,120,70,34,"#fff8e8");R(398,128,54,4,"#333");R(398,138,40,4,"#333");R(40,200,110,36,"#8e5a72");return;}
  if(loc==="study"){sceneBase("#c8b898","#6e5236");shelf(30,96,150,2);R(220,190,220,16,"#5e3f22");R(250,110,150,84,"#16233c");R(258,118,134,68,"#274a72");R(272,132,60,8,"#ffe66d");R(272,148,90,6,"#9fd8ff");R(360,158,16,16,"#c94f4f");win(400,30,64,84);return;}
  if(loc==="kitchen"){sceneBase("#f0e2c8","#9a7648");win(340,30,104,96);R(30,170,300,16,"#c9c9c9");R(30,186,300,56,"#8a7a5e");R(60,138,70,32,"#3c4654");R(76,128,38,12,"#5e6478");R(180,120,90,50,"#e8ecef");R(360,140,80,102,"#dfe9ec");R(360,176,80,4,"#9ab4ba");return;}
@@ -1003,7 +1005,7 @@ function ending(publish){const f=F();f.ending=publish?"publish":"keep";
  const moveBg=loc=>{S.loc=loc;$("locName").textContent=locName(loc,S.ep);try{drawScene(loc);}catch(e){}};
  const cut=lines.findIndex(l=>l&&l.text&&l.text.includes("真夜中の廊下"));
  moveBg("room");
- say(lines.slice(0,cut),()=>{moveBg("corridor");say(lines.slice(cut),startStaffRoll);});
+ say(lines.slice(0,cut),()=>{nightScene=true;moveBg("corridor");say(lines.slice(cut),startStaffRoll);});
 }
 
 /* ---------- スタッフロール ---------- */
