@@ -1068,8 +1068,8 @@ function soloTalk(id){const f=F();
 }
 function soloReturnConfirm(){
  renderMenu("うつろの所へ戻りますか？",[
-  {label:"戻る",fn:soloReturn},
-  {label:"まだ回る",fn:soloMenu}]);
+  {label:"まだ回る",fn:soloMenu},
+  {label:"戻る",fn:soloReturn}]);
 }
 function soloReturn(){const f=F();
  const all=f.soloBrother&&f.soloMother&&f.soloMini;
